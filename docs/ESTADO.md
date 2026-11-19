@@ -46,16 +46,15 @@ Pendiente:
 - [ ] PC4: el usuario ve la pantalla en el emulador.
 
 Notas:
-- En el emulador sigue instalada la app MAUI vieja (`com.aurumpalace.hotel`, también se llama "Aurum Palace").
-  La nueva es `com.aurumpalace.reservas` (icono de corona dorada). Se puede desinstalar la vieja con permiso del usuario.
+- La app MAUI vieja (`com.aurumpalace.hotel`) se desinstaló del emulador (con permiso del usuario).
 - El icono y el logo son provisionales; el logo definitivo y los iconos ic_* van en la Fase 1 (PC3).
 
 ## Pendientes abiertos
-- Preguntas abiertas de la sección 9 de ESPECIFICACION.md (uid vs idusuario, ids, administrador vs is_admin,
-  reservas de clientes, ocupacion/cantidad, primer administrador).
-- Confirmar que la entrega es el 10 de diciembre.
+- Preguntas 1 a 6 respondidas (D21). Confirmar con el profesor la 3 (administrador vs is_admin), la 4 (quién hace
+  las reservas) y la 5 (ocupacion/cantidad); si cambia algo, se ajusta.
+- Confirmar que la entrega es el 10 de diciembre (el usuario lo dará después).
 - PC2: crear el proyecto de Firebase (base "ReservasHotel"); todavía no existe.
-- Integrantes: matrícula de David Matos, profesor, universidad y asignatura exactas.
+- Integrantes: matrícula de David Matos, profesor, universidad y asignatura exactas (el usuario los dará después).
 
 ## Siguiente paso
 Cerrar la Fase 0 (PC4) y empezar la Fase 1 con PC2 (consola de Firebase, guiado clic por clic).

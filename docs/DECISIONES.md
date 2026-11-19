@@ -84,3 +84,16 @@
 - Compila con MSBuild de VS 2022 (`SignAndroidPackage`), instala con `adb install -r` y abre la app con `adb shell am start`.
 - En Debug se incrustan los ensamblados en el APK (`EmbedAssembliesIntoApk = true`) para poder instalarlo con adb.
 - ABIs: `x86_64` (emulador) y `arm64-v8a` (teléfonos).
+
+## D21 — Respuestas a las preguntas abiertas 1 a 6 (19 nov 2026) — decisión del usuario
+- **Usuario de Auth ↔ `idusuario`:** el registro se guarda en `ReservasHotel/usuario/<uid>`; `idusuario` es un número
+  consecutivo. Por qué: así las reglas de Firebase pueden leer `is_admin` del usuario conectado sin agregar campos.
+- **Ids bigint:** el mayor id existente del nodo + 1 (sin nodos extra de contadores).
+- **`administrador` vs `is_admin`** *(confirmar con el profesor)*: `administrador` son las personas que dirigen
+  hoteles (FK de hotel); `is_admin` es el permiso para entrar a Mantenimiento, Reportes y Respaldo.
+- **Reservas** *(confirmar con el profesor)*: el administrador gestiona todas desde Mantenimiento.
+  "Mis reservas" para clientes es un extra opcional (está en la lista de recortes).
+- **`ocupacion` y `cantidad`** *(confirmar con el profesor)*: `ocupacion` = personas por habitación (≤ capacidad);
+  `cantidad` = habitaciones reservadas (la suma no supera `numhabitaciones`).
+- **Primer administrador:** el primer usuario registrado en la base queda con `is_admin = true`.
+- Si el profesor cambia algo de lo marcado "confirmar", se ajusta y se anota aquí.

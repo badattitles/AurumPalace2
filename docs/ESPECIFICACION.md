@@ -3,7 +3,7 @@
 > Versión 2 — 19 de noviembre de 2026. Reemplaza la especificación MAUI de la Fase 0 anterior.
 > Fuentes que mandan: `docs/Reservacion_Hotelera.docx` (documento del profesor) y la sección 14 de
 > `docs/TRASPASO_AurumPalace2.md`. La v1 (`referencia-v1/`) solo inspira lo visual y algunos patrones.
-> Lo marcado **[PENDIENTE]** espera respuesta del usuario o del profesor (ver "Preguntas abiertas").
+> Lo marcado **[CONFIRMAR CON EL PROFESOR]** está decidido (D21) pero se valida en clase; si cambia, se ajusta.
 
 ## 1. Objetivo
 App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar reservaciones en
@@ -48,14 +48,14 @@ App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar re
   - Validaciones: usuario de 3 a 20 caracteres sin espacios; nombres y apellidos de al menos 2 letras;
     correo válido; contraseña de al menos 8 caracteres; las dos contraseñas iguales; usuario y correo únicos.
   - Crea la cuenta en Firebase Auth y luego el registro en el nodo `usuario`
-    (`is_active = true`, `is_admin = false`, `fechacreacion = ahora`, `clave` = marcador, ver 4.1).
+    (`is_active = true`, `is_admin = false` —salvo el primer usuario de la base, que queda como administrador—, `fechacreacion = ahora`, `clave` = marcador, ver 4.1).
 - Un usuario con `is_active = false` no puede entrar (mensaje claro).
 
 ### 3.3 Menú principal estático (FlyoutPage)
 - Panel lateral fijo con encabezado (logo, nombre y rol del usuario) y estas opciones con iconos:
   - Inicio (ic_home): saludo según la hora y 3 indicadores: hoteles activos, reservas vigentes, llegadas de hoy.
   - Mantenimiento (ic_settings) — **solo `is_admin = true`**: abre el menú de los 6 mantenimientos.
-  - Mis reservas (ic_calendar) — para usuarios no administradores **[PENDIENTE pregunta 4]**.
+  - Mis reservas (ic_calendar) — para clientes. **Extra opcional** (está en la lista de recortes). El administrador gestiona todas las reservas desde Mantenimiento.
   - Reportes (ic_report) y Respaldo (ic_backup) — solo administradores.
   - Integrantes (ic_user): universidad, asignatura, sección, profesor, integrantes y tecnologías.
   - Cerrar sesión (ic_logout), con confirmación.
@@ -89,7 +89,7 @@ Raíz: `ReservasHotel/`. Nombres de nodo y de campo **exactos del documento**.
 
 | Nodo | Campos (tipo del documento → tipo en C#) | Clave del registro en Firebase |
 |---|---|---|
-| `usuario` | idusuario (bigint→long), usuario (string), nombres (string), apellidos (string), correo (string), clave (string), is_active (bool, true), is_admin (bool, false), fechacreacion (datetime→DateTime) | **[PENDIENTE pregunta 1]** propuesta: el uid de Firebase Auth |
+| `usuario` | idusuario (bigint→long), usuario (string), nombres (string), apellidos (string), correo (string), clave (string), is_active (bool, true), is_admin (bool, false), fechacreacion (datetime→DateTime) | el uid de Firebase Auth (`usuario/<uid>`); `idusuario` es un número consecutivo (D21) |
 | `administrador` | administrador_id (bigint→long), nombre (string), is_active (bool, true) | administrador_id |
 | `hotel` | idhotel (bigint→long), nombre, descripcion (string), categoria (tinyint→byte), domicilio, localidad, provincia, codpostal, telefono (string), administrador_id (FK → administrador) | idhotel |
 | `habitacion` | idhabitacion (bigint→long), nombre (string), capacidad (tinyint→byte) | idhabitacion |
@@ -98,7 +98,7 @@ Raíz: `ReservasHotel/`. Nombres de nodo y de campo **exactos del documento**.
 
 Convenciones:
 - Fechas en JSON como texto ISO 8601 (`2026-12-01T00:00:00`). Precios como número.
-- Los ids `bigint` se generan en la app **[PENDIENTE pregunta 2]** (propuesta: el mayor id del nodo + 1).
+- Los ids `bigint` se generan en la app: el mayor id del nodo + 1 (D21).
 - Las propiedades C# se llaman igual que los campos del documento, para que la correspondencia sea evidente.
 
 ### 4.1 Campo `usuario.clave`
@@ -109,8 +109,8 @@ No se guarda la contraseña real: la gestiona Firebase Auth. En `clave` se guard
 - Leer: cualquier usuario autenticado.
 - Escribir en `administrador`, `hotel`, `habitacion`, `TipoHabitacion` y en `usuario` de otros:
   solo si el usuario actual tiene `is_admin = true`.
-- `reserva`: el administrador escribe cualquiera; un cliente solo las suyas (si se aprueba la pregunta 4).
-- Esto es posible si el registro de `usuario` se guarda bajo la clave del uid (pregunta 1).
+- `reserva`: el administrador escribe cualquiera; un cliente solo las suyas (solo si se hace el extra "Mis reservas").
+- Es posible porque el registro de `usuario` se guarda bajo la clave del uid (D21).
 
 ## 5. Reglas de negocio (sección 14.3)
 Viven en clases probadas con xUnit, no en las vistas.
@@ -121,7 +121,7 @@ Viven en clases probadas con xUnit, no en las vistas.
    La suma de `cantidad` de las reservas que se cruzan, más la nueva, no puede superar
    `numhabitaciones` del TipoHabitacion.
 3. **Ocupación**: `ocupacion` (personas por habitación) va de 1 a `capacidad` de la habitación.
-   `cantidad` (habitaciones reservadas) es al menos 1. **[PENDIENTE pregunta 5]** sobre el significado.
+   `cantidad` (habitaciones reservadas) es al menos 1. **[CONFIRMAR CON EL PROFESOR]**
 4. **Calculadora de precio**: `precio = noches × TipoHabitacion.precio × cantidad`, redondeado a 2 decimales.
 5. **No eliminar**:
    - un hotel con tipos de habitación o reservas;
@@ -161,12 +161,12 @@ Descartado de la v1: check-in/check-out, ITBIS, cargo por servicio, configuraci�
 | Mantenimientos | 4 % | 6 CRUD completos con validaciones y reglas |
 | Navegación y reportes | 4 % | FlyoutPage estático, reporte con filtros, CSV y backup |
 
-## 9. Preguntas abiertas
-1. ¿Cómo se relaciona el usuario de Firebase Auth (uid, texto) con `usuario.idusuario` (bigint)?
-   Propuesta: guardar el registro en `usuario/<uid>` y mantener `idusuario` como número secuencial.
-2. ¿Cómo se generan los ids bigint? Propuesta: mayor id existente + 1 (sin nodos extra).
-3. ¿Qué diferencia hay entre el nodo `administrador` y `usuario.is_admin`? Propuesta: `administrador` son
-   las personas que administran hoteles (FK de hotel); `is_admin` es el permiso dentro de la app.
-4. ¿Un usuario normal (cliente) puede hacer reservas desde la app, o solo los administradores?
-5. ¿`ocupacion` = personas por habitación y `cantidad` = habitaciones reservadas? ¿O al revés?
-6. ¿Cómo se crea el primer administrador? Propuesta: el primer usuario registrado queda con `is_admin = true`.
+## 9. Preguntas abiertas — respondidas el 19 nov 2026 (ver D21)
+1. Usuario de Firebase Auth ↔ `idusuario`: el registro va en `usuario/<uid>`; `idusuario` es un número consecutivo. **Decidido.**
+2. Ids bigint: mayor id existente + 1. **Decidido.**
+3. `administrador` = personas que dirigen hoteles (FK de hotel); `is_admin` = permiso dentro de la app. **[CONFIRMAR CON EL PROFESOR]**
+4. El administrador gestiona todas las reservas desde Mantenimiento. "Mis reservas" para clientes es un extra opcional. **[CONFIRMAR CON EL PROFESOR]**
+5. `ocupacion` = personas por habitación; `cantidad` = habitaciones reservadas. **[CONFIRMAR CON EL PROFESOR]**
+6. El primer usuario registrado queda con `is_admin = true`; los demás, con `false`. **Decidido.**
+
+Siguen pendientes: fecha exacta de entrega (se asume 10 de diciembre) y datos de Integrantes.
