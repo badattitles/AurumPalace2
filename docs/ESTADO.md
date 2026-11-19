@@ -9,13 +9,14 @@ datos propio (6 nodos). La Fase 0 en MAUI se guardó en git (etiqueta `maui-fase
 se rehace en Xamarin.
 
 ## Fase actual
-**Fase 0 — Base Xamarin: EN CURSO** (jueves 19 nov). Falta el PC4 (el usuario ve la pantalla).
+**Fase 0 — Base Xamarin: TERMINADA** (jueves 19 nov; PC4 aprobado).
+**Fase 1 — Núcleo: EN CURSO** (empieza con PC2, consola de Firebase).
 
 ## Plan hasta el 10 de diciembre
 | Fechas | Fase | Resultado | Usuario | Estado |
 |---|---|---|---|---|
-| jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | **En curso** |
-| vie 20 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; navegación; tema, fuentes e iconos | PC2 Firebase, PC3 diseño y datos, PC4 | Pendiente |
+| jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | Hecho |
+| vie 20 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; navegación; tema, fuentes e iconos | PC2 Firebase, PC3 diseño y datos, PC4 | **En curso** |
 | dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage | PC4 | Pendiente |
 | mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Pendiente |
 | sáb 28 – lun 30 nov | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas | PC4 | Pendiente |
@@ -43,10 +44,11 @@ Hecho:
 - [x] Commit "fase-0: base Xamarin segun instrucciones del profesor".
 
 Pendiente:
-- [ ] PC4: el usuario ve la pantalla en el emulador.
+- [x] PC4: el usuario vio la pantalla en el emulador (aprobado el 19 nov).
 
 Notas:
 - La app MAUI vieja (`com.aurumpalace.hotel`) se desinstaló del emulador (con permiso del usuario).
+- Zona horaria del emulador: República Dominicana (UTC-4, sin horario de verano). Las fechas de reserva se manejan en hora local.
 - El icono y el logo son provisionales; el logo definitivo y los iconos ic_* van en la Fase 1 (PC3).
 
 ## Pendientes abiertos
@@ -57,4 +59,6 @@ Notas:
 - Integrantes: matrícula de David Matos, profesor, universidad y asignatura exactas (el usuario los dará después).
 
 ## Siguiente paso
-Cerrar la Fase 0 (PC4) y empezar la Fase 1 con PC2 (consola de Firebase, guiado clic por clic).
+Fase 1: PC2 en curso (el usuario crea el proyecto de Firebase guiado clic por clic y entrega la clave de API web y la URL de la base).
+Luego: Secrets.cs, los 6 modelos, servicios REST de Auth y Database, sesión, navegación; tema, fuentes e iconos (PC3).
+Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.
