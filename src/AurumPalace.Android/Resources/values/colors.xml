@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores nativos de Android (barra de estado, fondo de arranque e icono). Misma paleta que Resources/Colores.xaml. -->
+<resources>
+    <color name="navy">#0B1426</color>
+    <color name="navy_oscuro">#070D1A</color>
+    <color name="oro">#C9A227</color>
+</resources>

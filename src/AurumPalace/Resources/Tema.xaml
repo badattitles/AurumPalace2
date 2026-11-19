@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Tema de marca: UNICO lugar con colores, textos de marca, tamanos y estilos.
+     Va todo en un solo archivo y en este orden (colores, marca, estilos) porque en Xamarin.Forms
+     un estilo solo encuentra con StaticResource lo que se declaro antes en el mismo diccionario.
+     App.cs lo carga antes de abrir cualquier pagina. -->
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="AurumPalace.Resources.Tema">
+
+    <!-- Paleta Navy / Oro / Marfil (inspirada en la v1) -->
+    <Color x:Key="Navy">#0B1426</Color>
+    <Color x:Key="NavyMedio">#14213D</Color>
+    <Color x:Key="NavyClaro">#22355E</Color>
+    <Color x:Key="Oro">#C9A227</Color>
+    <Color x:Key="OroClaro">#E9CF7A</Color>
+    <Color x:Key="OroOscuro">#9C7A12</Color>
+    <Color x:Key="Marfil">#FAF7F0</Color>
+    <Color x:Key="Champana">#EADFC3</Color>
+    <Color x:Key="Blanco">#FFFFFF</Color>
+    <Color x:Key="TextoOscuro">#1C1C28</Color>
+    <Color x:Key="TextoGris">#6B7280</Color>
+    <Color x:Key="TextoSuave">#9CA3AF</Color>
+    <Color x:Key="Exito">#2E7D5B</Color>
+    <Color x:Key="Peligro">#B3261E</Color>
+    <Color x:Key="Advertencia">#C77D1A</Color>
+
+    <!-- Textos y tamanos de marca -->
+    <x:String x:Key="NombreApp">AURUM PALACE 2.0</x:String>
+    <x:String x:Key="LemaApp">Sistema de Reservación Hotelera</x:String>
+    <x:String x:Key="EstrellasApp">★ ★ ★ ★ ★</x:String>
+    <x:Double x:Key="TamanoTituloMarca">34</x:Double>
+    <x:Double x:Key="TamanoLema">20</x:Double>
+    <x:Double x:Key="TamanoEstrellas">18</x:Double>
+    <x:Double x:Key="TamanoTextoPequeno">13</x:Double>
+    <x:Double x:Key="AnchoFilete">120</x:Double>
+    <x:Double x:Key="GrosorFilete">2</x:Double>
+    <Thickness x:Key="MargenPantalla">32</Thickness>
+
+    <!-- Estilos -->
+    <Style x:Key="PaginaMarca" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource Navy}" />
+    </Style>
+    <Style x:Key="TituloMarca" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTituloMarca}" />
+        <Setter Property="TextColor" Value="{StaticResource Oro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="LemaMarca" TargetType="Label">
+        <Setter Property="FontFamily" Value="PlayfairItalic" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoLema}" />
+        <Setter Property="TextColor" Value="{StaticResource Champana}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="EstrellasMarca" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoEstrellas}" />
+        <Setter Property="TextColor" Value="{StaticResource OroClaro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="TextoEstado" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelRegular" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="FileteOro" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource Oro}" />
+        <Setter Property="HeightRequest" Value="{StaticResource GrosorFilete}" />
+        <Setter Property="WidthRequest" Value="{StaticResource AnchoFilete}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+</ResourceDictionary>

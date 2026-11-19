@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Proyecto compartido: aqui vive toda la app (Models, ViewModels, Views, Services).
+       .NET Standard 2.0 es lo que exige Xamarin.Forms 5 para compartir codigo con Android. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>AurumPalace</RootNamespace>
+    <AssemblyName>AurumPalace</AssemblyName>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2196" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.7.0" />
+  </ItemGroup>
+
+  <!-- Fuentes de marca (Cinzel y Playfair Display, licencia SIL OFL) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Fuentes\*.ttf" />
+  </ItemGroup>
+
+</Project>

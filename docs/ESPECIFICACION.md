@@ -1,225 +1,172 @@
-# Especificación — Aurum Palace 2.0
+# Especificación — Aurum Palace 2.0 (Sistema de Reservación Hotelera)
 
-> Fuente: la v1 en `referencia-v1/` (Xamarin.Forms) y la sección 2 de `docs/TRASPASO_AurumPalace2.md`.
-> Este documento describe **qué** hace la app; no contiene código de la v1.
-> Las mejoras de la v2 se marcan con **[v2]**.
+> Versión 2 — 19 de noviembre de 2026. Reemplaza la especificación MAUI de la Fase 0 anterior.
+> Fuentes que mandan: `docs/Reservacion_Hotelera.docx` (documento del profesor) y la sección 14 de
+> `docs/TRASPASO_AurumPalace2.md`. La v1 (`referencia-v1/`) solo inspira lo visual y algunos patrones.
+> Lo marcado **[PENDIENTE]** espera respuesta del usuario o del profesor (ver "Preguntas abiertas").
 
-## 1. Alcance
-- App Android de gestión de un hotel de lujo ("Aurum Palace").
-- Personal del hotel: inicia sesión, administra habitaciones, categorías, huéspedes, reservaciones y usuarios; consulta indicadores y reportes.
-- Backend: Firebase Authentication + Realtime Database por API REST (sin SDK). Timeout de 30 s.
+## 1. Objetivo
+App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar reservaciones en
+**varios hoteles**. Usa **Firebase Authentication** (correo y contraseña) para el acceso y
+**Firebase Realtime Database** (base "ReservasHotel") para guardar los datos.
 
-## 2. Roles y permisos
+## 2. Arquitectura (exigida por el documento)
+- Proyecto compartido .NET Standard 2.0 `AurumPalace` con las carpetas:
+  - `Models/`: las 6 entidades del documento, con los mismos nombres de campo.
+  - `ViewModels/`: lógica de presentación, validaciones, calculadora de precios y comandos (`ICommand`).
+    Cada ViewModel implementa `INotifyPropertyChanged` (a través de una clase base propia).
+  - `Views/`: páginas XAML. Cada `.xaml.cs` contiene **solo** `InitializeComponent()`.
+  - `Services/`: conexión REST a Firebase Auth y Realtime Database, sesión y navegación.
+  - `Behaviors/`: animaciones (Behaviors y TriggerActions), para no poner código en las vistas.
+  - `Resources/`: colores, estilos y textos de marca.
+- Proyecto `AurumPalace.Android` (Xamarin.Android, compila contra Android 13 / API 33).
+- Proyecto `AurumPalace.Tests` (xUnit): prueba modelos, validaciones, calculadora y reglas.
+- Firebase por API REST con `HttpClient` (sin SDK), como en la v1:
+  - Login `accounts:signInWithPassword`, registro `accounts:signUp`, recuperación `accounts:sendOobCode`,
+    renovación del token en `securetoken.googleapis.com/v1/token`; ante un 401 se renueva y se reintenta una vez.
+  - Datos: GET/PUT/PATCH/DELETE `<DatabaseUrl>/ReservasHotel/<nodo>/<clave>.json?auth=<token>`.
+  - Tiempo de espera de 30 s. Errores traducidos a mensajes claros en español.
+- La sesión (usuario actual, token) vive en un servicio único inyectado (`ISesionService`), no en estáticos sueltos.
 
-| Acción | Administrador | Gerente | Recepcionista | Concierge |
-|---|:-:|:-:|:-:|:-:|
-| Iniciar sesión, ver menú y KPI | ✓ | ✓ | ✓ | ✓ |
-| CRUD de Categorías, Habitaciones, Huéspedes | ✓ | ✓ | ✓ | ✓ |
-| CRUD de Reservaciones, check-in/out, cancelar | ✓ | ✓ | ✓ | ✓ |
-| Ver lista de Usuarios | ✓ | ✓ | ✓ (solo lectura) | ✓ (solo lectura) |
-| Crear, editar, eliminar Usuarios | ✓ | ✓ | ✗ | ✗ |
-| Cambiar parámetros del hotel | ✓ | ✓ | ✗ | ✗ |
-| Cargar datos demo | ✓ | ✓ | ✗ | ✗ |
-| Editar su propio perfil (nombre) y pedir cambio de contraseña | ✓ | ✓ | ✓ | ✓ |
+## 3. Pantallas
 
-- En la v1, "es administrador" = Administrador **o** Gerente.
-- El primer usuario que se registra en la base queda como **Administrador**; los siguientes, como **Recepcionista**.
-- Si un usuario no tiene perfil al iniciar sesión, se le crea uno (nombre sugerido a partir del correo: `maria.perez@x.com` → "Maria Perez").
-- Íconos por rol: Administrador 👑, Gerente 🎩, Recepcionista 🛎️, Concierge 🗝️.
-- **[v2]** Los permisos también se aplican en las reglas de Firebase (por rol), no solo en la app.
-- **[v2]** Pendiente de decidir (PC3): si Recepcionista/Concierge tienen límites extra (por ejemplo, no eliminar categorías). La v1 no los tiene.
+### 3.1 StartPage (bienvenida)
+- Fondo Navy, logo del hotel, nombre "AURUM PALACE", lema y estrellas en Oro.
+- Animación de entrada: el logo crece (escala 0.6 → 1) y aparece (opacidad 0 → 1); el texto sube
+  (desplazamiento) con un pequeño retraso. Hecho con un Behavior.
+- Al terminar la animación se habilita el botón "COMENZAR", que lleva a LoginRegisterPage
+  (comando del ViewModel). Si ya hay sesión guardada válida, entra directo al menú.
 
-## 3. Entidades y campos
+### 3.2 LoginRegisterPage (login y registro en la misma vista)
+- Una sola página con dos formularios superpuestos. Un interruptor "¿No tienes cuenta? Regístrate" /
+  "¿Ya tienes cuenta? Inicia sesión" cambia la propiedad `EsRegistro` del ViewModel.
+- Transición animada sin recargar la página: el formulario que sale hace fade + giro en Y y el que
+  entra aparece con fade (DataTrigger + TriggerActions).
+- Login: correo, contraseña (con ojo para mostrarla), "recordar correo" (Preferences),
+  "¿Olvidaste tu contraseña?" (envía correo de recuperación).
+- Registro: usuario, nombres, apellidos, correo, contraseña y confirmación.
+  - Validaciones: usuario de 3 a 20 caracteres sin espacios; nombres y apellidos de al menos 2 letras;
+    correo válido; contraseña de al menos 8 caracteres; las dos contraseñas iguales; usuario y correo únicos.
+  - Crea la cuenta en Firebase Auth y luego el registro en el nodo `usuario`
+    (`is_active = true`, `is_admin = false`, `fechacreacion = ahora`, `clave` = marcador, ver 4.1).
+- Un usuario con `is_active = false` no puede entrar (mensaje claro).
 
-Todas heredan de una entidad base con `Id` (texto; es la clave del registro en Firebase).
-Formato de Id: `PREFIJO-yyMMddHHmmssfff-NNN` (fecha UTC + número aleatorio 100–999).
-Prefijos: CAT, HAB, HUE, RES, USR. El Id de un Usuario es el `localId` (uid) de Firebase Auth.
+### 3.3 Menú principal estático (FlyoutPage)
+- Panel lateral fijo con encabezado (logo, nombre y rol del usuario) y estas opciones con iconos:
+  - Inicio (ic_home): saludo según la hora y 3 indicadores: hoteles activos, reservas vigentes, llegadas de hoy.
+  - Mantenimiento (ic_settings) — **solo `is_admin = true`**: abre el menú de los 6 mantenimientos.
+  - Mis reservas (ic_calendar) — para usuarios no administradores **[PENDIENTE pregunta 4]**.
+  - Reportes (ic_report) y Respaldo (ic_backup) — solo administradores.
+  - Integrantes (ic_user): universidad, asignatura, sección, profesor, integrantes y tecnologías.
+  - Cerrar sesión (ic_logout), con confirmación.
+- La opción seleccionada se muestra en el panel de detalle dentro de una NavigationPage.
 
-### Categoría (`categorias`)
-| Campo | Tipo | Regla |
+### 3.4 Mantenimientos (CRUD completo)
+Todos siguen el mismo patrón (inspirado en la v1, con un ViewModel base genérico):
+- Lista con encabezado, buscador (filtro por texto), botón "+ Agregar" y conteo de registros.
+- Formulario con botones GRABAR (nuevo), ACTUALIZAR (existente), ELIMINAR (con confirmación) y CANCELAR.
+- Mensajes de validación junto al campo y mensajes de éxito/error claros.
+
+| # | Mantenimiento | Icono | Campos en el formulario | Notas |
+|---|---|---|---|---|
+| 1 | Usuarios | ic_user | usuario, nombres, apellidos, correo, is_active, is_admin | No se crea la contraseña aquí (se registra en LoginRegisterPage). Correo de solo lectura al editar. Un usuario no puede eliminarse, desactivarse ni quitarse `is_admin` a sí mismo. |
+| 2 | Administradores | ic_admin | nombre, is_active | Personas que administran hoteles (ver pregunta 3). |
+| 3 | Hoteles | ic_hotel | nombre, descripcion, categoria (1–5 estrellas), domicilio, localidad, provincia, codpostal, telefono, administrador | El administrador se elige en un Picker con los administradores activos. |
+| 4 | Habitaciones | ic_bed | nombre, capacidad (1–10) | Es el **tipo genérico** de habitación (Sencilla, Doble, Suite…), compartido por los hoteles. |
+| 5 | Tipo de Habitación | ic_door | hotel, habitacion, descripcion, precio, numhabitaciones (1–255) | Asocia un hotel con una habitación. Hotel y habitación no se cambian al editar (son la clave). |
+| 6 | Reservas | ic_calendar | hotel, tipo de habitación, fechainicio, fechafin, ocupacion, cantidad, nombretomador, cliente | El precio lo calcula la app (sección 5). Muestra la disponibilidad antes de grabar. |
+
+### 3.5 Reportes y respaldo
+- **Reporte de reservas**: filtros por hotel, rango de fechas (se cruza con la estadía) y cliente
+  (texto sobre nombretomador o el usuario). Lista con hotel, habitación, fechas, noches, cantidad y precio.
+  Totales: número de reservas, noches y monto. Orden por fechainicio descendente (historial).
+- **Exportar**: el resultado filtrado a CSV y compartirlo (Xamarin.Essentials Share).
+- **Respaldo (backup)**: descarga los 6 nodos y guarda un archivo JSON con fecha y hora
+  (`ReservasHotel_aaaammdd_hhmm.json`), y permite compartirlo. Restaurar desde el archivo es opcional (se puede recortar).
+
+## 4. Datos en Firebase Realtime Database
+Raíz: `ReservasHotel/`. Nombres de nodo y de campo **exactos del documento**.
+
+| Nodo | Campos (tipo del documento → tipo en C#) | Clave del registro en Firebase |
 |---|---|---|
-| Nombre | texto | Obligatorio, mín. 3 letras, único (sin distinguir mayúsculas) |
-| Descripcion | texto | Opcional |
-| TarifaBase | decimal | > 0 |
-| CapacidadMaxima | entero | ≥ 1 |
-| Icono | emoji | Uno de: 👑 💎 🌴 🌊 🌺 ⭐ 🏖️ 🛏️ (por defecto 👑) |
-| Activa | bool | Por defecto verdadero |
-Calculado (no se guarda): cantidad de habitaciones, "Desde US$ X / noche".
+| `usuario` | idusuario (bigint→long), usuario (string), nombres (string), apellidos (string), correo (string), clave (string), is_active (bool, true), is_admin (bool, false), fechacreacion (datetime→DateTime) | **[PENDIENTE pregunta 1]** propuesta: el uid de Firebase Auth |
+| `administrador` | administrador_id (bigint→long), nombre (string), is_active (bool, true) | administrador_id |
+| `hotel` | idhotel (bigint→long), nombre, descripcion (string), categoria (tinyint→byte), domicilio, localidad, provincia, codpostal, telefono (string), administrador_id (FK → administrador) | idhotel |
+| `habitacion` | idhabitacion (bigint→long), nombre (string), capacidad (tinyint→byte) | idhabitacion |
+| `TipoHabitacion` | hotel_id (FK → hotel), habitacion_id (FK → habitacion), descripcion (string), precio (decimal), numhabitaciones (tinyint→byte) | compuesta: `"<hotel_id>_<habitacion_id>"` |
+| `reserva` | idreserva (bigint→long), fechainicio, fechafin (datetime→DateTime), precio (decimal), ocupacion (tinyint→byte), nombretomador (string), cantidad (int), cliente_id (FK → usuario.idusuario), hotel_id + habitacion_id (FK → TipoHabitacion) | idreserva |
 
-### Habitación (`habitaciones`)
-| Campo | Tipo | Regla |
+Convenciones:
+- Fechas en JSON como texto ISO 8601 (`2026-12-01T00:00:00`). Precios como número.
+- Los ids `bigint` se generan en la app **[PENDIENTE pregunta 2]** (propuesta: el mayor id del nodo + 1).
+- Las propiedades C# se llaman igual que los campos del documento, para que la correspondencia sea evidente.
+
+### 4.1 Campo `usuario.clave`
+No se guarda la contraseña real: la gestiona Firebase Auth. En `clave` se guarda el marcador fijo
+`"gestionada por Firebase Auth"`. Se explica al profesor y en el informe técnico.
+
+### 4.2 Reglas de seguridad de la base (se publican en la Fase 6, con permiso del usuario)
+- Leer: cualquier usuario autenticado.
+- Escribir en `administrador`, `hotel`, `habitacion`, `TipoHabitacion` y en `usuario` de otros:
+  solo si el usuario actual tiene `is_admin = true`.
+- `reserva`: el administrador escribe cualquiera; un cliente solo las suyas (si se aprueba la pregunta 4).
+- Esto es posible si el registro de `usuario` se guarda bajo la clave del uid (pregunta 1).
+
+## 5. Reglas de negocio (sección 14.3)
+Viven en clases probadas con xUnit, no en las vistas.
+1. **Fechas**: `fechafin` debe ser posterior a `fechainicio`; noches = días entre ambas (mínimo 1).
+   No se crean reservas con `fechainicio` en el pasado.
+2. **Disponibilidad**: dos reservas del mismo hotel y habitación se cruzan si
+   `inicioA < finB` y `inicioB < finA` (el día de salida queda libre para otra entrada).
+   La suma de `cantidad` de las reservas que se cruzan, más la nueva, no puede superar
+   `numhabitaciones` del TipoHabitacion.
+3. **Ocupación**: `ocupacion` (personas por habitación) va de 1 a `capacidad` de la habitación.
+   `cantidad` (habitaciones reservadas) es al menos 1. **[PENDIENTE pregunta 5]** sobre el significado.
+4. **Calculadora de precio**: `precio = noches × TipoHabitacion.precio × cantidad`, redondeado a 2 decimales.
+5. **No eliminar**:
+   - un hotel con tipos de habitación o reservas;
+   - una habitación con tipos de habitación o reservas;
+   - un TipoHabitacion con reservas;
+   - un administrador asignado a algún hotel (se sugiere desactivarlo);
+   - un usuario a sí mismo (ni desactivarse ni quitarse `is_admin`).
+   - un usuario con reservas.
+6. **Acceso**: `is_active = false` no inicia sesión. Solo `is_admin = true` entra a Mantenimiento, Reportes y Respaldo.
+7. **Unicidad**: `usuario` y `correo` únicos; `nombre` de hotel único; `nombre` de habitación único;
+   un solo TipoHabitacion por par hotel + habitación.
+8. Hotel: `categoria` de 1 a 5; teléfono con 7 a 15 dígitos. Precio del TipoHabitacion mayor que 0.
+
+Descartado de la v1: check-in/check-out, ITBIS, cargo por servicio, configuración del hotel, categorías, huéspedes y los 4 roles.
+
+## 6. Identidad visual (inspirada en la v1)
+- Paleta: Navy `#0B1426`, NavyMedio `#14213D`, NavyClaro `#22355E`, Oro `#C9A227`, OroClaro `#E9CF7A`,
+  OroOscuro `#9C7A12`, Marfil `#FAF7F0` (fondo), Champaña `#EADFC3`, texto oscuro `#1C1C28`, gris `#6B7280`,
+  éxito `#2E7D5B`, peligro `#B3261E`, advertencia `#C77D1A`.
+- Fuentes: Cinzel (títulos) y Playfair Display Italic (lemas), licencia SIL OFL.
+- Iconos vectoriales de Android: ic_hotel, ic_bed, ic_door, ic_calendar, ic_user, ic_admin, ic_report,
+  ic_backup, ic_home, ic_settings, ic_logout.
+- Todos los colores, tamaños y textos de marca viven en `Resources/` (ningún color en C# ni en una vista).
+
+## 7. Entregables (documento, sección 5)
+- Código fuente en GitHub con credenciales de prueba (un administrador y un cliente).
+- CRUDs funcionales de las 6 entidades; módulo de reportes y backup.
+- Informe técnico: portada, capturas de StartPage, Login/Registro animado, Mantenimientos y Reportes,
+  enlace al repositorio y credenciales de prueba.
+
+## 8. Evaluación (20 %) y cómo la cubrimos
+| Criterio | Peso | Cómo lo cubrimos |
 |---|---|---|
-| Numero | texto | Obligatorio, **único** |
-| Piso | entero | 0 a 200 |
-| CategoriaId / CategoriaNombre | texto | Obligatorio (se guarda el nombre copiado) |
-| PrecioNoche | decimal | > 0 |
-| Capacidad | entero | ≥ 1 |
-| Vista | texto | Vista al mar, Frente a la playa, Piscina, Jardín tropical, Campo de golf, Ciudad |
-| Estado | texto | Disponible, Ocupada, Limpieza, Mantenimiento (por defecto Disponible) |
-| Descripcion | texto | Opcional |
+| Arquitectura MVVM | 4 % | Carpetas exigidas, `.xaml.cs` solo con InitializeComponent, ICommand, INotifyPropertyChanged, animaciones en Behaviors |
+| Firebase | 4 % | Login/registro/recuperación por REST; CRUD de los 6 nodos |
+| UI/UX y animaciones | 4 % | Paleta Navy/Oro, iconos hoteleros, animaciones en StartPage y LoginRegisterPage |
+| Mantenimientos | 4 % | 6 CRUD completos con validaciones y reglas |
+| Navegación y reportes | 4 % | FlyoutPage estático, reporte con filtros, CSV y backup |
 
-### Huésped (`huespedes`)
-| Campo | Tipo | Regla |
-|---|---|---|
-| NombreCompleto | texto | Obligatorio |
-| TipoDocumento | texto | Cédula o Pasaporte |
-| Documento | texto | Obligatorio, **único** |
-| Nacionalidad | texto | Obligatorio |
-| Telefono | texto | Opcional; si se escribe: 7–20 caracteres de dígitos, espacio, + - ( ) |
-| Correo | texto | Opcional; si se escribe: formato válido |
-| EsVip | bool | — |
-| Preferencias | texto | Opcional |
-| FechaRegistro | fecha | Automática |
-Calculado: iniciales (avatar), cantidad de estadías.
-
-### Reservación (`reservaciones`)
-| Campo | Tipo | Nota |
-|---|---|---|
-| Codigo | texto | Legible: `RSV-yyMMdd-NNNN` |
-| HuespedId / HuespedNombre | texto | Nombre copiado |
-| HabitacionId / HabitacionNumero / CategoriaNombre | texto | Copiados |
-| FechaEntrada / FechaSalida | fecha | Solo la parte de fecha |
-| Noches | entero | Calculado |
-| Adultos / Ninos | entero | Adultos ≥ 1, Niños ≥ 0 |
-| PrecioNoche, Subtotal, Impuestos, CargoServicio, Total | decimal | Calculados |
-| Estado | texto | Confirmada, Check-in, Check-out, Cancelada |
-| Observaciones | texto | Opcional |
-| CreadoPor | texto | Correo del usuario que la creó |
-| FechaRegistro | fecha | Automática |
-| FechaCheckIn / FechaCheckOut | fecha opcional | Se llenan al hacer check-in / check-out |
-
-### Usuario (`Usuarios`)
-| Campo | Tipo | Regla |
-|---|---|---|
-| NombreCompleto | texto | Obligatorio, mín. 3 letras |
-| Correo | texto | Válido y único |
-| Rol | texto | Uno de los 4 roles |
-| Activo | bool | Por defecto verdadero |
-| FechaRegistro | fecha | Automática |
-Al crear un usuario, el Administrador/Gerente asigna una **contraseña temporal** (mín. 8). La app crea la cuenta en Firebase Auth y el perfil.
-**[v2]** Crear la cuenta del nuevo usuario sin cambiar la sesión del administrador actual.
-
-### Configuración del hotel (`configuracion`, un solo registro)
-| Campo | Por defecto | Regla |
-|---|---|---|
-| PorcentajeItbis | 18 | 0 a 100 |
-| PorcentajeServicio | 10 | 0 a 100 |
-| HoraCheckIn | 15:00 | HH:mm |
-| HoraCheckOut | 12:00 | HH:mm |
-| Moneda | US$ | US$, RD$, € |
-| ActualizadoPor / FechaActualizacion | — | Automáticos |
-
-### Integrante (no se guarda en Firebase)
-Nombre, Matrícula, Responsabilidad. Datos fijos en la app (ver sección 7).
-
-## 4. Reglas de negocio
-
-### Reservaciones
-1. **Activa** = Confirmada o Check-in.
-2. Flujo de estados: Confirmada → Check-in → Check-out, o Confirmada → Cancelada.
-3. Solo se edita una reservación **Confirmada**. En Check-in no se edita ni se elimina ("El huésped está hospedado. Registra primero el check-out.").
-4. La fecha de salida debe ser posterior a la de entrada.
-5. Una reservación nueva no puede empezar antes de hoy.
-6. Estadía máxima: 60 noches.
-7. Al menos 1 adulto. Adultos + niños ≤ capacidad de la habitación.
-8. No se reserva una habitación en Mantenimiento.
-9. **Sin cruce de fechas**: no puede haber otra reservación activa de la misma habitación con `entradaA < salidaB` y `entradaB < salidaA` (el día de salida de una puede ser el de entrada de otra). El mensaje indica el código y fechas de la reserva que choca.
-10. Cálculo: `noches = días entre fechas (mín. 0)`; `subtotal = precio × noches`; `ITBIS = subtotal × %ITBIS`; `servicio = subtotal × %servicio`; `total = subtotal + ITBIS + servicio`. Cada importe se redondea a 2 decimales (mitades hacia arriba). Los porcentajes salen de Configuración.
-11. **Check-in**: solo desde una Confirmada; no antes de la fecha de entrada; no si la habitación está Ocupada o en Mantenimiento. Deja la reserva en Check-in (guarda la hora) y la habitación en **Ocupada**.
-12. **Check-out**: solo desde Check-in. Deja la reserva en Check-out (guarda la hora) y la habitación en **Limpieza**.
-13. **Cancelar**: solo desde Confirmada; pide confirmación.
-
-### Habitaciones
-14. El número es único.
-15. No se puede sacar de "Ocupada" una habitación con una reserva en Check-in (se hace con el check-out).
-16. No se elimina una habitación con reservas activas.
-17. Requiere que exista al menos una categoría.
-
-### Categorías
-18. Nombre único. No se elimina si tiene habitaciones: se sugiere marcarla inactiva.
-
-### Huéspedes
-19. Documento único. No se elimina un huésped con reservas activas.
-
-### Usuarios
-20. Un usuario no puede eliminarse, desactivarse ni cambiar su propio rol.
-21. Un usuario desactivado no puede iniciar sesión ("Tu usuario está desactivado. Contacta al administrador del hotel.").
-
-### Configuración
-22. Porcentajes entre 0 y 100. Solo Administrador o Gerente cambia parámetros o carga datos demo.
-23. Los datos demo (categorías, habitaciones, huéspedes, reservaciones) solo se cargan si esas tablas están vacías, y piden confirmación. **[v2]** Además es un punto de control antes de cargarlos en la base real.
-
-### Formatos
-- Moneda: símbolo + `#,##0.00` (ej. `US$ 1,250.00`). Fecha: `dd/MM/yyyy`.
-- Entrada de números tolerante: acepta `1250`, `1,250.50`, `1250,50`, `US$ 1,250`.
-- Saludo: antes de 12 h "Buenos días", antes de 19 h "Buenas tardes", si no "Buenas noches".
-- Correo válido: `algo@algo.algo` sin espacios.
-
-## 5. Pantallas
-
-| # | Pantalla | Contenido y comportamiento |
-|---|---|---|
-| 1 | **Entrada** | Bienvenida animada; el logo "late" cada 3 s. Botones a Login y Registro. |
-| 2 | **Login** | Correo y contraseña; ojo para ver la contraseña; "recordar correo" (preferencias del teléfono); enlace "¿Olvidaste tu contraseña?" que pide el correo y envía el enlace de recuperación (mensaje neutro: "si el correo está registrado..."). Valida correo y contraseña vacíos y formato. |
-| 3 | **Registro** | Nombre (mín. 3), correo válido, contraseña (mín. 8) y confirmación iguales, aceptar términos (con texto de términos). Al terminar, mensaje de bienvenida y vuelta al login. |
-| 4 | **Menú principal** | Saludo según la hora, nombre, rol con ícono y correo. 3 KPI: habitaciones Disponibles, reservas activas, llegadas hoy (Confirmadas con entrada hoy); "—" si falla la carga. Accesos: Mantenimiento, Reportes, Configuración, Integrantes. Cerrar sesión con confirmación. |
-| 5 | **Menú de mantenimiento** | Accesos a los 5 CRUD. **[v2]** con su ViewModel. |
-| 6–10 | **CRUD** Categorías, Habitaciones, Huéspedes, Reservaciones, Usuarios | Forma común: encabezado, botón "➕ AGREGAR NUEVO/A …", filtro (estado y/o texto), lista con tarjetas (íconos y color por estado), formulario con **GRABAR / ACTUALIZAR / ELIMINAR / CANCELAR**; eliminar pide confirmación; mensajes de éxito/error. Genérico para las 5 entidades. |
-| 8b | Reservaciones (extra) | Botones Check-in, Check-out y Cancelar reservación según el estado; resumen del cálculo en vivo (noches, subtotal, ITBIS %, servicio %, total). |
-| 10b | Usuarios (extra) | Aviso "🔒 solo consulta" para roles sin permiso. Campo de contraseña temporal solo al crear. |
-| 11 | **Menú de reportes** | Accesos a Panel ejecutivo y Reporte de reservaciones. |
-| 12 | **Panel ejecutivo** | Total de habitaciones y % ocupación (Ocupadas / total); barras por estado de habitación; reservas activas; llegadas hoy; salidas hoy (Check-in con salida hoy); huéspedes (total y VIP); ingresos del mes (por mes de entrada) y totales; tarifa promedio (subtotal / noches); ingresos por categoría (barras); top 3 mejores huéspedes. Las **canceladas no cuentan** en ingresos. Botón compartir (texto). |
-| 13 | **Reporte de reservaciones** | Filtros: estado, búsqueda (huésped, código, nº habitación), rango de fechas de entrada (por defecto el mes actual). Totales: cantidad, noches, ingresos (sin canceladas). Detalle de una reserva al tocarla. Compartir como texto. |
-| 14 | **Configuración** | Perfil (nombre editable, rol, correo); cambiar contraseña (envía enlace al correo); parámetros del hotel (ITBIS, servicio, horarios, moneda) editables solo por Admin/Gerente; cargar datos demo; versión de la app. |
-| 15 | **Integrantes** | Universidad, asignatura, sección, profesor, nombre del proyecto, integrantes (iniciales, nombre, matrícula, responsabilidad) y tecnologías usadas. |
-
-Orden de recorte si hay retraso (traspaso, sección 5): compartir reporte → animaciones → mejores huéspedes → ingresos por categoría.
-
-## 6. Firebase
-
-### Autenticación (REST)
-| Operación | Endpoint |
-|---|---|
-| Login | POST `identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=<ApiKey>` |
-| Registro | POST `…/accounts:signUp?key=<ApiKey>` |
-| Recuperar contraseña | POST `…/accounts:sendOobCode?key=<ApiKey>` (`requestType: PASSWORD_RESET`) |
-| Renovar token | POST `securetoken.googleapis.com/v1/token?key=<ApiKey>` |
-Ante una respuesta 401 (token vencido) se renueva el token y se reintenta **una vez**. Los errores de Firebase (EMAIL_NOT_FOUND, INVALID_PASSWORD, EMAIL_EXISTS, etc.) se traducen a mensajes en español.
-
-### Realtime Database
-- URL: `<DatabaseUrl>/aurum_palace/<nodo>/<id>.json?auth=<idToken>`. Operaciones GET, PUT, DELETE.
-- Consulta liviana `shallow=true` para saber si un nodo tiene registros.
-
-```
-aurum_palace/
-  Usuarios/<uid>          (ojo: con mayúscula, igual que la v1)
-  categorias/<CAT-…>
-  habitaciones/<HAB-…>
-  huespedes/<HUE-…>
-  reservaciones/<RES-…>
-  configuracion           (un solo objeto)
-```
-
-- Reglas v1: `auth != null` (cualquier usuario autenticado lee y escribe todo).
-- **[v2]** Reglas por rol: leer requiere usuario activo; `Usuarios` y `configuracion` solo los escribe Admin/Gerente (salvo el propio perfil sin cambiar rol/activo); validaciones básicas de campos. Publicarlas es un punto de control.
-- **[v2]** ApiKey y DatabaseUrl fuera del código versionado (`Secrets.cs` en `.gitignore`). La v1 las tenía escritas en el código.
-
-## 7. Identidad visual
-- Paleta: Navy `#0B1426`, Navy medio `#14213D`, Navy claro `#22355E`; Oro `#C9A227`, Oro claro `#E9CF7A`, Oro oscuro `#9C7A12`; Marfil (fondo) `#FAF7F0`, Champaña `#EADFC3`; texto `#1C1C28` / gris `#6B7280`.
-- Estados: Éxito `#2E7D5B`, Peligro `#B3261E`, Advertencia `#C77D1A`, Info `#2F5D9B`.
-  - Habitación: Disponible verde ✓, Ocupada rojo ●, Limpieza azul ✨, Mantenimiento ámbar 🔧.
-  - Reserva: Confirmada azul 📅, Check-in verde 🛎️, Check-out gris 🔑, Cancelada rojo ✖.
-- Fuentes: Cinzel (regular y negrita) para títulos, Playfair Italic para acentos. Licencia OFL (incluida en la v1).
-- Emojis como íconos. Logo `logo_hotel.png`.
-- **[v2]** Ningún color fuera de `Resources/Styles`.
-
-## 8. Datos de la pantalla Integrantes
-- Universidad: Universidad O&M (según la v1; **confirmar**).
-- Asignatura: Programación de Dispositivos Móviles (506146) (según la v1; **confirmar**).
-- Sección 0707 · Cuatrimestre septiembre–diciembre 2026.
-- Profesor: **PENDIENTE**.
-- Integrantes: Oliver Tejeda (24-SISN-1-042); David Matos (matrícula **PENDIENTE**).
-- Tecnologías v2: .NET 10, .NET MAUI 10, C#, XAML, MVVM (CommunityToolkit), Firebase Authentication y Realtime Database, xUnit.
-
-## 9. Lecciones de la v1 que la v2 corrige
-Colores fuera de la paleta · sesión en variables estáticas · menú de mantenimiento sin ViewModel · reglas de Firebase abiertas · cero pruebas · documentación con números de línea · `MainPage.xaml` sobrante · claves de Firebase escritas en el código.
+## 9. Preguntas abiertas
+1. ¿Cómo se relaciona el usuario de Firebase Auth (uid, texto) con `usuario.idusuario` (bigint)?
+   Propuesta: guardar el registro en `usuario/<uid>` y mantener `idusuario` como número secuencial.
+2. ¿Cómo se generan los ids bigint? Propuesta: mayor id existente + 1 (sin nodos extra).
+3. ¿Qué diferencia hay entre el nodo `administrador` y `usuario.is_admin`? Propuesta: `administrador` son
+   las personas que administran hoteles (FK de hotel); `is_admin` es el permiso dentro de la app.
+4. ¿Un usuario normal (cliente) puede hacer reservas desde la app, o solo los administradores?
+5. ¿`ocupacion` = personas por habitación y `cantidad` = habitaciones reservadas? ¿O al revés?
+6. ¿Cómo se crea el primer administrador? Propuesta: el primer usuario registrado queda con `is_admin = true`.

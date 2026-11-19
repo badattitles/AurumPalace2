@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono provisional de la app: corona dorada sobre fondo Navy (vectorial, sin imagenes PNG). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="48dp"
+        android:height="48dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
+    <path android:fillColor="@color/navy"
+          android:pathData="M54,4 A50,50 0 1,1 53.9,4 Z" />
+    <path android:fillColor="@color/oro"
+          android:pathData="M24,72 L24,40 L39,55 L54,30 L69,55 L84,40 L84,72 Z" />
+    <path android:fillColor="@color/oro"
+          android:pathData="M24,78 L84,78 L84,84 L24,84 Z" />
+</vector>

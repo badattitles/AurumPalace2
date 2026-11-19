@@ -1,42 +1,86 @@
 # Decisiones — Aurum Palace 2.0
 
 > Cada decisión: fecha, qué se decidió y por qué. Cambiar el stack requiere una entrada nueva aprobada.
+> Las decisiones marcadas **REEMPLAZADA** se conservan como historial; ya no se aplican.
 
-## D1 — Abandonar Xamarin.Forms (18 nov 2026)
+## D1 — Abandonar Xamarin.Forms (18 nov 2026) — REEMPLAZADA por D12
 - Xamarin.Forms no tiene soporte desde el 1 de mayo de 2024.
 - Visual Studio 2026 ya no abre proyectos Xamarin; solo VS 2022 17.14.
 
-## D2 — Stack: .NET 10 (LTS) + .NET MAUI 10 (18 nov 2026; confirmada 19 nov)
+## D2 — Stack: .NET 10 (LTS) + .NET MAUI 10 (18 nov 2026; confirmada 19 nov) — REEMPLAZADA por D12
 - C#, XAML, MVVM con CommunityToolkit.Mvvm y CommunityToolkit.Maui, Shell, inyección de dependencias.
-- Firebase Authentication + Realtime Database por API REST con HttpClient (sin SDK).
+- Firebase Authentication + Realtime Database por API REST con HttpClient (sin SDK). *(Esto se conserva en D12.)*
 - Solo Android (`net10.0-android`). Pruebas con xUnit.
-- MAUI 10 tiene soporte hasta el 11 de mayo de 2027.
 
-## D3 — Descartar .NET 11 / MAUI 11 (18 nov 2026)
-- Salió el 10 de noviembre de 2026 (soporte hasta mayo de 2028): demasiado nuevo, las librerías aún se ajustan.
+## D3 — Descartar .NET 11 / MAUI 11 (18 nov 2026) — REEMPLAZADA por D12 (ya no se usa MAUI)
 
-## D4 — Arquitectura (18 nov 2026)
-- `src/AurumPalace.Core` (lógica testeable, sin MAUI) + `src/AurumPalace.App` (MAUI) + `tests/AurumPalace.Core.Tests` + `docs/` + `referencia-v1/` (solo lectura).
+## D4 — Arquitectura Core + App + Tests (18 nov 2026) — REEMPLAZADA por D15
+- `src/AurumPalace.Core` + `src/AurumPalace.App` (MAUI) + `tests/AurumPalace.Core.Tests`.
 
-## D5 — IDE (18 nov 2026)
-- Visual Studio 2026 Community con la carga ".NET Multi-platform App UI development". Claude Code en la terminal.
+## D5 — IDE Visual Studio 2026 (18 nov 2026) — REEMPLAZADA por D12
+- Ahora se compila con el MSBuild de Visual Studio 2022 17.14 (Xamarin). Claude Code sigue en la terminal.
 
-## D6 — Fijar el SDK 10.0.404 con global.json (19 nov 2026)
-- VS 2026 (18.12) trae por defecto el SDK 11.0.100 y la carga MAUI de .NET 11 no está instalada.
-- `global.json` en la raíz: `{ "sdk": { "version": "10.0.404", "rollForward": "latestFeature" } }`. No borrarlo.
+## D6 — Fijar el SDK 10.0.404 con global.json (19 nov 2026) — REEMPLAZADA por D16
 
-## D7 — Emulador Android 14 (API 34) (19 nov 2026)
-- AVD `AurumPalace_API34` (Pixel 6, Google APIs, x86_64). Sirve tanto para MAUI 10 como para el Plan B.
+## D7 — Emulador Android 14 (API 34) (19 nov 2026) — vigente
+- AVD `AurumPalace_API34` (Pixel 6, Google APIs, x86_64). Ejecuta apps de Xamarin.Android sin problema.
 
-## D8 — Plan B sigue disponible (19 nov 2026)
-- PC0 pendiente. Si el profesor exige Xamarin.Forms: VS 2022 17.14 (no desinstalar ni actualizar), sección 8 del traspaso.
+## D8 — Plan B disponible (19 nov 2026) — CUMPLIDA: se activó (D12)
 
-## D9 — Calendario comprimido (19 nov 2026)
-- El arranque se retrasó un día: la Fase 0 se hace el jueves 19. Se comprimen las fases 1 y 2; se respeta la lista de recortes.
+## D9 — Calendario comprimido a 7 días (19 nov 2026) — REEMPLAZADA por D14
 
-## D10 — Git solo local por ahora (19 nov 2026)
-- Sin repositorio remoto. `user.name` / `user.email` se configuran solo en este repositorio (sin `--global`).
+## D10 — Git solo local por ahora (19 nov 2026) — vigente
+- Sin repositorio remoto. El documento pide GitHub para la entrega: se crea en la Fase 7 con el usuario.
 
-## D11 — referencia-v1/ fuera de git (19 nov 2026)
-- La v1 trae su ApiKey y URL de Firebase escritas en el código. Para no versionar claves, `referencia-v1/` va en `.gitignore`.
-- Sigue en el disco como referencia de solo lectura.
+## D11 — referencia-v1/ fuera de git (19 nov 2026) — vigente
+- La v1 trae su ApiKey y URL de Firebase escritas en el código. `referencia-v1/` va en `.gitignore`.
+
+---
+
+## D12 — Plataforma Xamarin.Forms (Plan B) (19 nov 2026) — decisión del usuario
+- El documento del profesor (`docs/Reservacion_Hotelera.docx`) exige Xamarin.Forms y MVVM.
+- Stack: Xamarin.Forms 5.0.0.2196 + Xamarin.Essentials 1.7.0, C#, XAML, solo Android.
+- Compilación con el MSBuild de VS 2022 17.14 (los proyectos Xamarin.Android no compilan con `dotnet build`).
+- La solución MAUI se guarda en git con la etiqueta `maui-fase0-respaldo` y se quitó del árbol de trabajo.
+
+## D13 — Modelo de datos del documento, al pie de la letra (19 nov 2026) — decisión del usuario
+- 6 nodos: `usuario`, `administrador`, `hotel`, `habitacion`, `TipoHabitacion`, `reserva`, en la base "ReservasHotel".
+- Se abandona el modelo de la v1 (categorías, huéspedes, configuración, 4 roles, check-in/out, ITBIS).
+- Las propiedades C# se llaman igual que los campos del documento (`idusuario`, `is_active`…), para que el
+  profesor vea la correspondencia uno a uno. Las clases van en PascalCase (`Usuario`, `TipoHabitacion`).
+- Agregar un campo extra exige aprobación del usuario (ver preguntas abiertas en ESPECIFICACION.md).
+
+## D14 — Entrega el 10 de diciembre de 2026 (19 nov 2026) — decisión del usuario
+- Mes pendiente de confirmar; se asume diciembre. Congelar funciones el 6 de diciembre.
+
+## D15 — Estructura de la solución Xamarin (19 nov 2026)
+- `src/AurumPalace/` (.NET Standard 2.0) con `Models/`, `ViewModels/`, `Views/`, `Services/`, `Behaviors/`, `Resources/`.
+- `src/AurumPalace.Android/` (Xamarin.Android, `TargetFrameworkVersion` v13.0 = API 33, minSdk 21).
+- `tests/AurumPalace.Tests/` (xUnit, net9.0) referencia directamente al proyecto compartido.
+- Solución `AurumPalace.sln` (formato clásico, que VS 2022 abre).
+
+## D16 — global.json fijado en el SDK 9.0.321 (19 nov 2026)
+- Sin él, `dotnet` y el MSBuild de VS 2022 tomarían el SDK 11, que VS 17.14 no soporta.
+- `{ "sdk": { "version": "9.0.321", "rollForward": "latestPatch" } }`. No borrarlo.
+
+## D17 — MVVM con clases propias, sin CommunityToolkit.Mvvm (19 nov 2026)
+- `VistaModeloBase` implementa `INotifyPropertyChanged` a mano y los comandos usan `Command` de Xamarin.Forms.
+- Por qué: el documento evalúa explícitamente `INotifyPropertyChanged` e `ICommand`; escribirlos a la vista
+  facilita la exposición y evita generadores de código que exigen C# moderno sobre .NET Standard 2.0.
+
+## D18 — Ninguna lógica en el code-behind (19 nov 2026)
+- Cada `.xaml.cs` solo llama a `InitializeComponent()`. El ViewModel se asigna en el XAML
+  (`<ContentPage.BindingContext>`) y las animaciones van en Behaviors/TriggerActions.
+- `App` es una clase C# normal (`App.cs`, sin XAML): es el punto de arranque, como `Program.cs`.
+  Carga el tema y abre la primera página. Se probó declarar la página inicial en `App.xaml`
+  (`<Application.MainPage>`), pero la página se creaba antes que los estilos y la app se cerraba.
+
+## D20 — Un solo archivo de tema: `Resources/Tema.xaml` (19 nov 2026)
+- Colores, textos de marca, tamaños y estilos van juntos y en ese orden.
+- Por qué: en Xamarin.Forms, un diccionario de estilos fusionado aparte no encuentra con `StaticResource`
+  los colores de otro diccionario hermano (la app se cerraba con "StaticResource not found for key Navy").
+
+## D19 — Ejecución con `ejecutar.ps1` (19 nov 2026)
+- Compila con MSBuild de VS 2022 (`SignAndroidPackage`), instala con `adb install -r` y abre la app con `adb shell am start`.
+- En Debug se incrustan los ensamblados en el APK (`EmbedAssembliesIntoApk = true`) para poder instalarlo con adb.
+- ABIs: `x86_64` (emulador) y `arm64-v8a` (teléfonos).

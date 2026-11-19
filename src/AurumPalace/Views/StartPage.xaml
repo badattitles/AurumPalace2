@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- StartPage: pantalla de bienvenida con la marca. El ViewModel se asigna aqui, no en el code-behind. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.StartPage"
+             x:DataType="vm:StartViewModel"
+             Style="{StaticResource PaginaMarca}"
+             Title="{Binding Titulo}"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.BindingContext>
+        <vm:StartViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout VerticalOptions="Center" Padding="{StaticResource MargenPantalla}" Spacing="16">
+        <Label Text="{StaticResource EstrellasApp}" Style="{StaticResource EstrellasMarca}" />
+        <Label Text="{StaticResource NombreApp}" Style="{StaticResource TituloMarca}" />
+        <BoxView Style="{StaticResource FileteOro}" />
+        <Label Text="{StaticResource LemaApp}" Style="{StaticResource LemaMarca}" />
+        <Label Text="{Binding Estado}" Style="{StaticResource TextoEstado}" />
+    </StackLayout>
+</ContentPage>

@@ -277,3 +277,84 @@ con el emulador ya abierto.
 - Una fase por sesion. Al cerrar cada tarea deja `docs/ESTADO.md` al dia, para que una sesion
   nueva retome sin releer todo el codigo.
 - Si la sesion se corta por limite de uso, el usuario la retoma con `claude --continue`.
+
+## 14. Nuevas instrucciones del profesor (19 de noviembre de 2026) — MANDAN SOBRE TODO LO ANTERIOR
+
+> El profesor asigno proyectos especificos. El nuestro es "Sistema de Reservacion Hotelera".
+> El documento oficial esta en `docs/Reservacion_Hotelera.docx`. Si algo de las secciones 1 a 13
+> contradice esta seccion o ese documento, manda esta seccion y el documento.
+
+### 14.1 Decisiones del usuario (19/11/2026)
+- **Plataforma: Xamarin.Forms (se activa el Plan B de la seccion 8).** El documento lo exige.
+  (Solo como referencia: Matos conto en un audio que el profesor comento que "todos usan MAUI";
+  no cambia nada, seguimos el documento.)
+- **Modelo de datos: el del documento, al pie de la letra** (6 nodos, mismos nombres y campos).
+  Se abandona el modelo de la v1 (categorias, huespedes, configuracion, 4 roles).
+- **Campo `usuario.clave`: NO se guarda la contrasena real.** Firebase Auth gestiona la contrasena;
+  en `clave` se guarda un marcador fijo ("gestionada por Firebase Auth") o un hash. Se le explicara
+  al profesor en la proxima clase y en el informe tecnico.
+- **Entrega: 10 de diciembre de 2026** (ya no el 25 de noviembre). PENDIENTE confirmar el mes.
+- La solucion MAUI de la Fase 0 se conserva SOLO como respaldo en git (etiqueta), no se usa.
+
+### 14.2 Requisitos del documento (resumen fiel)
+- Arquitectura MVVM estricta: **ninguna logica en el code-behind (.xaml.cs)**. Todo con Data Binding,
+  ICommand e INotifyPropertyChanged en los ViewModels. Las animaciones van en Behaviors/Triggers,
+  no en el code-behind.
+- Carpetas obligatorias: `Models/`, `ViewModels/` (logica de presentacion, validaciones,
+  calculadoras de precios, comandos), `Views/` (XAML), `Services/` (Firebase Auth y Realtime Database).
+- Firebase Authentication (registro e inicio de sesion por correo y contrasena) y Firebase Realtime
+  Database (CRUD en tiempo real) — por REST como en la v1.
+- Pantallas:
+  - **StartPage**: logo o marca + animaciones de entrada (escala, opacidad o desplazamiento) antes
+    de pasar a la autenticacion.
+  - **LoginRegisterPage**: login y registro en la MISMA vista, con transicion animada (fade,
+    despliegue o rotacion) para alternar, sin recargar la pantalla.
+  - **Menu principal estatico** (FlyoutPage, TabbedPage o panel fijo). Recomendado: FlyoutPage.
+  - **Mantenimiento** (CRUD completo): Usuarios, Administradores, Hoteles, Habitaciones,
+    Tipo de Habitacion (asociacion Hotel-Habitacion), Reservas.
+  - **Reportes y respaldo**: consulta e historial de reservas con filtro por hotel, rango de fechas
+    o cliente, y exportacion/backup de los registros.
+  - Iconos tematicos: ic_hotel, ic_bed, ic_calendar, ic_user, ic_report, etc.
+- Nodos de Firebase (base "ReservasHotel"), campos exactos:
+  - `usuario`: idusuario (bigint), usuario, nombres, apellidos, correo, clave, is_active (bool, true),
+    is_admin (bool, false), fechacreacion (datetime).
+  - `administrador`: administrador_id (bigint), nombre, is_active (bool, true).
+  - `hotel`: idhotel (bigint), nombre, descripcion, categoria (tinyint), domicilio, localidad,
+    provincia, codpostal, telefono, administrador_id (FK administrador).
+  - `habitacion`: idhabitacion (bigint), nombre, capacidad (tinyint).
+  - `TipoHabitacion`: hotel_id (FK hotel), habitacion_id (FK habitacion), descripcion,
+    precio (decimal), numhabitaciones (tinyint). Clave primaria compuesta hotel_id + habitacion_id.
+  - `reserva`: idreserva (bigint), fechainicio, fechafin (datetime), precio (decimal),
+    ocupacion (tinyint), nombretomador, cantidad (int), cliente_id (FK usuario),
+    hotel_id y habitacion_id (FK TipoHabitacion).
+- Entregables: codigo fuente; CRUDs funcionales; modulo de reportes y backup; **informe tecnico**
+  (portada, capturas de StartPage, Login/Registro animado, Mantenimientos y Reportes, enlace al
+  repositorio GitHub con credenciales de prueba).
+- Evaluacion (20 %): MVVM 4 % · Firebase 4 % · UI/UX y animaciones 4 % · Mantenimientos 4 % ·
+  Navegacion y reportes 4 %.
+
+### 14.3 Reglas de negocio que se conservan (no las pide el documento, pero dan solidez)
+- No reservar la misma habitacion/tipo en un hotel con fechas que se crucen si no quedan
+  habitaciones libres (`numhabitaciones` del TipoHabitacion).
+- `ocupacion` no puede superar la `capacidad` de la habitacion.
+- Calculadora de precio: noches x precio del TipoHabitacion x cantidad.
+- No eliminar: hotel con tipos de habitacion o reservas; habitacion o TipoHabitacion con reservas;
+  administrador asignado a un hotel; un usuario a si mismo.
+- Usuario con is_active = false no inicia sesion. Solo is_admin = true entra a Mantenimiento.
+- Se descartan de la v1: check-in/check-out, ITBIS, cargo por servicio, configuracion del hotel.
+
+### 14.4 Entorno para el Plan B (ya validado en la seccion 13)
+- Visual Studio 2022 17.14 con Xamarin (Xamarin.Android 13.2.2) — NO actualizar ni tocar.
+- Compilar con el MSBuild.exe de VS 2022 (`C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe`);
+  los proyectos Xamarin.Android no compilan con `dotnet build`.
+- Xamarin.Android apunta como maximo a Android 13 (API 33). La plataforma android-33 ya esta
+  instalada. El emulador `AurumPalace_API34` (Android 14) ejecuta la app sin problema.
+- `global.json`: VS 2022 17.14 NO soporta el SDK 10. Si hace falta global.json, fijarlo en
+  **9.0.321** (la banda de VS 17.14). Las pruebas xUnit corren con `dotnet test`.
+- Crear `ejecutar.ps1` que compile con MSBuild, instale con adb y abra la app en el emulador en un
+  solo comando.
+
+### 14.5 Calendario nuevo (PENDIENTE confirmar mes: se asume 10 de diciembre)
+- Hay unas 3 semanas. Rehacer la Fase 0 en Xamarin, luego fases cortas con PC4 al cierre de cada una.
+- Congelar funciones el 6 de diciembre. Del 7 al 9: informe tecnico, capturas, repositorio en
+  GitHub, APK para los telefonos de Matos y ensayo.

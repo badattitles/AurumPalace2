@@ -483,7 +483,7 @@ $RECYCLE.BIN/
 
 # ===== Aurum Palace 2.0 =====
 # Claves de Firebase: nunca al repositorio (ver CLAUDE.md, "Secretos")
-src/AurumPalace.App/Secrets.cs
+**/Secrets.cs
 
 # v1 de referencia: solo lectura y contiene claves de Firebase escritas en el código
 referencia-v1/
