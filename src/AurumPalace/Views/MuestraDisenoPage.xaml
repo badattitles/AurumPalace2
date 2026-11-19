@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- MuestraDisenoPage: pantalla temporal del PC3 para elegir el logo y revisar los iconos.
+     Todo sale del ViewModel por Data Binding; las imagenes son los dibujos vectoriales del proyecto Android. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.MuestraDisenoPage"
+             x:DataType="vm:MuestraDisenoViewModel"
+             Style="{StaticResource PaginaMarca}"
+             Title="{Binding Titulo}"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.BindingContext>
+        <vm:MuestraDisenoViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenMuestra}" Spacing="14">
+            <Label Text="{StaticResource NombreApp}" Style="{StaticResource TituloMarca}" />
+            <Label Text="{Binding Titulo}" Style="{StaticResource LemaMarca}" />
+            <BoxView Style="{StaticResource FileteOro}" />
+
+            <Label Text="Logo: elige una opción" Style="{StaticResource TituloSeccion}" />
+            <FlexLayout Wrap="Wrap" JustifyContent="SpaceEvenly" BindableLayout.ItemsSource="{Binding Logos}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ElementoMuestra">
+                        <StackLayout WidthRequest="{StaticResource AnchoLogoMuestra}" Spacing="6">
+                            <Image Source="{Binding Recurso}"
+                                   WidthRequest="{StaticResource TamanoLogoMuestra}"
+                                   HeightRequest="{StaticResource TamanoLogoMuestra}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="{Binding Uso}" Style="{StaticResource TextoMuestra}" />
+                        </StackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <Label Text="Iconos" Style="{StaticResource TituloSeccion}" />
+            <Frame Style="{StaticResource TarjetaMuestra}">
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceEvenly" BindableLayout.ItemsSource="{Binding Iconos}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ElementoMuestra">
+                            <StackLayout WidthRequest="{StaticResource AnchoIconoMuestra}" Padding="0,8" Spacing="4">
+                                <Image Source="{Binding Recurso}"
+                                       WidthRequest="{StaticResource TamanoIconoMuestra}"
+                                       HeightRequest="{StaticResource TamanoIconoMuestra}"
+                                       HorizontalOptions="Center" />
+                                <Label Text="{Binding Recurso}" Style="{StaticResource TextoEstado}" FontSize="{StaticResource TamanoTextoIcono}" />
+                                <Label Text="{Binding Uso}" Style="{StaticResource TextoMuestra}" />
+                            </StackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -67,5 +67,10 @@ Notas:
 Fase 1 - hecho: PC2 (proyecto aurumpalace2, Auth correo/contrasena, base us-central1 en modo bloqueado; clave y URL en Secrets.cs).
 Fase 1 - hecho: 6 modelos, servicios REST de Auth y Database, sesion, registro de servicios; 27 pruebas en verde.
 Fase 1 - reglas publicadas y verificadas por REST (19 nov): (1) sin sesion -> 401; (2) con sesion ReservasHotel.json -> 200 null (vacia); (3) escribir hotel sin ser admin -> 401. El primer intento de publicacion no se habia guardado (la consola seguia en modo bloqueado); el usuario volvio a publicar. Cuentas temporales de prueba borradas.
-Luego: publicar reglas (el usuario las pega en la consola), iconos ic_* y logo (PC3), PC4 de la Fase 1. La navegacion se hace en la Fase 2 junto con las pantallas.
+Fase 1 - PC3 en revision (19 nov): 11 iconos ic_* y 3 opciones de logo (A Corona, B Escudo AP, C Palacio),
+vectoriales en el proyecto Android. Pantalla temporal MuestraDisenoPage (App.cs la abre mientras dure el PC3).
+Captura: docs/capturas/pc3-muestra-diseno.png. 29 pruebas en verde.
+Esperando: que el usuario elija el logo y apruebe los iconos.
+Luego: el logo elegido pasa a ser el icono de la app (ic_launcher) y la pantalla de bienvenida vuelve a abrir
+primero; PC4 de la Fase 1. La navegacion se hace en la Fase 2 junto con las pantallas.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

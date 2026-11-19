@@ -23,7 +23,9 @@ namespace AurumPalace
         {
             RegistrarServicios();
             Resources.MergedDictionaries.Add(new Tema());
-            MainPage = new StartPage();
+            // Temporal para el PC3 (aprobacion de diseno): abre la muestra de logo e iconos.
+            // Al aprobarse vuelve a StartPage; en la Fase 2 la navegacion decide la primera pantalla.
+            MainPage = new MuestraDisenoPage();
         }
 
         /// <summary>

@@ -117,3 +117,14 @@
 ## D25 - Token: renovacion preventiva y reintento ante 401 (19 nov 2026)
 - Si al token le queda menos de 1 minuto, se renueva antes de llamar. Si Firebase responde 401, se renueva
   y se reintenta una sola vez; si vuelve a fallar, se muestra el error traducido.
+
+## D26 - Iconos y logo vectoriales en el proyecto Android (19 nov 2026)
+- Iconos `ic_*` y opciones de logo como dibujos vectoriales XML en `Resources/drawable` (sin PNG): se ven
+  nitidos en cualquier pantalla y toman el color `oro` de `colors.xml` (ningun color en C# ni en las vistas).
+- Trazos de los iconos basados en Material Icons de Google (licencia Apache 2.0); se cita en el informe.
+- Las vistas los usan por nombre (`Source="ic_hotel"`). Una prueba comprueba que cada nombre usado existe.
+- Pantalla temporal `MuestraDisenoPage` para el PC3; App.cs la abre solo mientras se aprueba el diseno.
+
+## D27 - Resumen de cada tarea en docs/ULTIMO_RESUMEN.md (19 nov 2026)
+- Pedido por el usuario: el resumen final de cada tarea se escribe tambien en docs/ULTIMO_RESUMEN.md
+  (reemplaza al anterior). Agregado como paso 7 del ciclo en CLAUDE.md.

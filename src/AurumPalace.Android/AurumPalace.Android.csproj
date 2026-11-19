@@ -72,7 +72,7 @@
   <ItemGroup>
     <AndroidResource Include="Resources\values\colors.xml" />
     <AndroidResource Include="Resources\values\styles.xml" />
-    <AndroidResource Include="Resources\drawable\ic_launcher.xml" />
+    <AndroidResource Include="Resources\drawable\*.xml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AurumPalace\AurumPalace.csproj">

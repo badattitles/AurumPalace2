@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo, opcion B "Escudo AP": escudo con el monograma A P y una estrella. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="120dp"
+        android:height="120dp"
+        android:viewportWidth="120"
+        android:viewportHeight="120">
+    <path android:strokeColor="@color/oro" android:strokeWidth="3"
+          android:pathData="M60,8 L100,22 L100,58 C100,84 82,102 60,112 C38,102 20,84 20,58 L20,22 Z" />
+    <path android:strokeColor="@color/oro" android:strokeWidth="1"
+          android:pathData="M60,15 L94,27 L94,58 C94,80 79,96 60,105 C41,96 26,80 26,58 L26,27 Z" />
+    <path android:strokeColor="@color/oro" android:strokeWidth="5" android:strokeLineJoin="miter"
+          android:pathData="M33,84 L47,42 L61,84 M38,70 L56,70" />
+    <path android:strokeColor="@color/oro" android:strokeWidth="5"
+          android:pathData="M68,84 L68,42 L77,42 A11,11 0 0,1 77,64 L68,64" />
+    <path android:fillColor="@color/oro"
+          android:pathData="M60,22 L62.4,28.6 L69.5,28.6 L63.8,32.8 L66,39.5 L60,35.4 L54,39.5 L56.2,32.8 L50.5,28.6 L57.6,28.6 Z" />
+</vector>

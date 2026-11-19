@@ -66,6 +66,8 @@ Especificacion: docs/ESPECIFICACION.md. referencia-v1/ es solo lectura: inspirat
 4. Si algo falla, diagnostica y corrige tu (hasta 3 intentos con hipotesis distintas); despues explica el bloqueo en lenguaje simple.
 5. Commit en espanol: "fase-N: que se hizo".
 6. Actualiza docs/ESTADO.md (hecho / pendiente / siguiente) y anota las decisiones en docs/DECISIONES.md.
+7. Escribe el resumen final de la tarea (que cambio, como probarlo, que sigue) tambien en
+   docs/ULTIMO_RESUMEN.md, reemplazando el anterior.
 
 ## Puntos de control: detente y pide al usuario
 PC2 consola de Firebase · PC3 aprobacion de diseno y datos · PC4 prueba al cierre de cada fase · PC5 entrega.
