@@ -16,7 +16,7 @@ se rehace en Xamarin.
 | Fechas | Fase | Resultado | Usuario | Estado |
 |---|---|---|---|---|
 | jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | Hecho |
-| vie 20 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; navegación; tema, fuentes e iconos | PC2 Firebase, PC3 diseño y datos, PC4 | **En curso** |
+| jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; navegación; tema, fuentes e iconos | PC2 Firebase, PC3 diseño y datos, PC4 | **En curso** |
 | dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage | PC4 | Pendiente |
 | mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Pendiente |
 | sáb 28 – lun 30 nov | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas | PC4 | Pendiente |
@@ -51,16 +51,21 @@ Notas:
 - Zona horaria del emulador: República Dominicana (UTC-4, sin horario de verano). Las fechas de reserva se manejan en hora local.
 - El icono y el logo son provisionales; el logo definitivo y los iconos ic_* van en la Fase 1 (PC3).
 
+## Notas para la Fase 6 (pedidas por el usuario el 19 nov)
+- Agregar reglas `.validate` basicas en docs/reglas-firebase.json: tipos y rangos de campos (por ejemplo categoria 1-5,
+  capacidad 1-10, precio > 0, fechas como texto ISO, is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobacion.
+- Informe tecnico: documentar que cualquier usuario con sesion puede leer el nodo `usuario` (incluidos los correos).
+
 ## Pendientes abiertos
 - Preguntas 1 a 6 respondidas (D21). Confirmar con el profesor la 3 (administrador vs is_admin), la 4 (quién hace
   las reservas) y la 5 (ocupacion/cantidad); si cambia algo, se ajusta.
 - Confirmar que la entrega es el 10 de diciembre (el usuario lo dará después).
-- PC2 hecho (20 nov). Reglas de seguridad propuestas en docs/reglas-firebase.json, pendientes de aprobacion.
+- PC2 hecho (19 nov). Reglas de docs/reglas-firebase.json aprobadas y publicadas por el usuario (19 nov). VERIFICACION FALLIDA: una cuenta con sesion tambien recibe "Permission denied" al leer ReservasHotel. Pendiente revisar con el usuario que quedo en la pestana Reglas.
 - Integrantes: matrícula de David Matos, profesor, universidad y asignatura exactas (el usuario los dará después).
 
 ## Siguiente paso
 Fase 1 - hecho: PC2 (proyecto aurumpalace2, Auth correo/contrasena, base us-central1 en modo bloqueado; clave y URL en Secrets.cs).
 Fase 1 - hecho: 6 modelos, servicios REST de Auth y Database, sesion, registro de servicios; 27 pruebas en verde.
-Fase 1 - ESPERANDO: aprobacion del usuario de docs/reglas-firebase.json (NO publicadas; la base sigue bloqueada).
+Fase 1 - reglas publicadas (19 nov). Verificacion: (1) sin sesion se rechaza = OK; (2) con sesion la lectura se rechaza = FALLA (en diagnostico); (3) escribir hotel sin ser admin se rechaza = OK. Cuenta temporal borrada.
 Luego: publicar reglas (el usuario las pega en la consola), iconos ic_* y logo (PC3), PC4 de la Fase 1. La navegacion se hace en la Fase 2 junto con las pantallas.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.
