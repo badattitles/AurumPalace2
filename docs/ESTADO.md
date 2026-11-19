@@ -60,12 +60,12 @@ Notas:
 - Preguntas 1 a 6 respondidas (D21). Confirmar con el profesor la 3 (administrador vs is_admin), la 4 (quién hace
   las reservas) y la 5 (ocupacion/cantidad); si cambia algo, se ajusta.
 - Confirmar que la entrega es el 10 de diciembre (el usuario lo dará después).
-- PC2 hecho (19 nov). Reglas de docs/reglas-firebase.json aprobadas y publicadas por el usuario (19 nov). VERIFICACION FALLIDA: una cuenta con sesion tambien recibe "Permission denied" al leer ReservasHotel. Pendiente revisar con el usuario que quedo en la pestana Reglas.
+- PC2 hecho (19 nov). Reglas de docs/reglas-firebase.json publicadas y verificadas (19 nov).
 - Integrantes: matrícula de David Matos, profesor, universidad y asignatura exactas (el usuario los dará después).
 
 ## Siguiente paso
 Fase 1 - hecho: PC2 (proyecto aurumpalace2, Auth correo/contrasena, base us-central1 en modo bloqueado; clave y URL en Secrets.cs).
 Fase 1 - hecho: 6 modelos, servicios REST de Auth y Database, sesion, registro de servicios; 27 pruebas en verde.
-Fase 1 - reglas publicadas (19 nov). Verificacion: (1) sin sesion se rechaza = OK; (2) con sesion la lectura se rechaza = FALLA (en diagnostico); (3) escribir hotel sin ser admin se rechaza = OK. Cuenta temporal borrada.
+Fase 1 - reglas publicadas y verificadas por REST (19 nov): (1) sin sesion -> 401; (2) con sesion ReservasHotel.json -> 200 null (vacia); (3) escribir hotel sin ser admin -> 401. El primer intento de publicacion no se habia guardado (la consola seguia en modo bloqueado); el usuario volvio a publicar. Cuentas temporales de prueba borradas.
 Luego: publicar reglas (el usuario las pega en la consola), iconos ic_* y logo (PC3), PC4 de la Fase 1. La navegacion se hace en la Fase 2 junto con las pantallas.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.
