@@ -33,7 +33,7 @@ Hecho:
 
 Pendiente:
 - [x] Solución creada (Core, App, Tests), compila sin advertencias, 1 prueba en verde y se ve "Aurum Palace 2.0" en el emulador.
-- [ ] git inicializado y commit "fase-0: estructura inicial".
+- [x] git inicializado y commit "fase-0: estructura inicial".
 - [ ] PC4 de la Fase 0: el usuario ve la pantalla en el emulador.
 
 ## Pendientes abiertos (no bloquean la Fase 0)
