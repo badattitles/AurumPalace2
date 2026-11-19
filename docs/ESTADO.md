@@ -4,7 +4,8 @@
 > Una sesión nueva empieza leyendo este archivo.
 
 ## Fase actual
-**Fase 0 — Estructura inicial: EN CURSO** (día 2, jueves 19 nov; el arranque se retrasó un día).
+**Fase 0 — Estructura inicial: TERMINADA** (jueves 19 nov).
+**Fase 1 — Núcleo: SIGUIENTE** (jueves 19 nov, empieza con PC2 y PC3).
 
 ## Plan de 7 días (ajustado al calendario real)
 Las fases 1 y 2 se comprimen para recuperar el día perdido.
@@ -34,7 +35,7 @@ Hecho:
 Pendiente:
 - [x] Solución creada (Core, App, Tests), compila sin advertencias, 1 prueba en verde y se ve "Aurum Palace 2.0" en el emulador.
 - [x] git inicializado y commit "fase-0: estructura inicial".
-- [ ] PC4 de la Fase 0: el usuario ve la pantalla en el emulador.
+- [x] PC4 de la Fase 0: el usuario vio la pantalla en el emulador (aprobado el 19 nov).
 
 ## Pendientes abiertos (no bloquean la Fase 0)
 - PC0: Matos pregunta al profesor si acepta .NET MAUI (si exige Xamarin → Plan B, traspaso sección 8).
