@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AurumPalace.App/AurumPalace.App.csproj" />
+    <Project Path="src/AurumPalace.Core/AurumPalace.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AurumPalace.Core.Tests/AurumPalace.Core.Tests.csproj" />
+  </Folder>
+</Solution>
