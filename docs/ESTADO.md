@@ -55,10 +55,12 @@ Notas:
 - Preguntas 1 a 6 respondidas (D21). Confirmar con el profesor la 3 (administrador vs is_admin), la 4 (quién hace
   las reservas) y la 5 (ocupacion/cantidad); si cambia algo, se ajusta.
 - Confirmar que la entrega es el 10 de diciembre (el usuario lo dará después).
-- PC2: crear el proyecto de Firebase (base "ReservasHotel"); todavía no existe.
+- PC2 hecho (20 nov). Reglas de seguridad propuestas en docs/reglas-firebase.json, pendientes de aprobacion.
 - Integrantes: matrícula de David Matos, profesor, universidad y asignatura exactas (el usuario los dará después).
 
 ## Siguiente paso
-Fase 1: PC2 en curso (el usuario crea el proyecto de Firebase guiado clic por clic y entrega la clave de API web y la URL de la base).
-Luego: Secrets.cs, los 6 modelos, servicios REST de Auth y Database, sesión, navegación; tema, fuentes e iconos (PC3).
+Fase 1 - hecho: PC2 (proyecto aurumpalace2, Auth correo/contrasena, base us-central1 en modo bloqueado; clave y URL en Secrets.cs).
+Fase 1 - hecho: 6 modelos, servicios REST de Auth y Database, sesion, registro de servicios; 27 pruebas en verde.
+Fase 1 - ESPERANDO: aprobacion del usuario de docs/reglas-firebase.json (NO publicadas; la base sigue bloqueada).
+Luego: publicar reglas (el usuario las pega en la consola), iconos ic_* y logo (PC3), PC4 de la Fase 1. La navegacion se hace en la Fase 2 junto con las pantallas.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

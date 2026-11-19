@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ReservasHotel": {
+      ".read": "auth != null",
+      "usuario": {
+        "$uid": {
+          ".write": "auth != null && ((root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true) || (auth.uid === $uid && ((!data.exists() && (newData.child('is_admin').val() === false || !root.child('ReservasHotel/usuario').exists())) || (data.exists() && newData.exists() && newData.child('is_admin').val() === data.child('is_admin').val() && newData.child('is_active').val() === data.child('is_active').val()))))"
+        }
+      },
+      "administrador": {
+        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
+      },
+      "hotel": {
+        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
+      },
+      "habitacion": {
+        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
+      },
+      "TipoHabitacion": {
+        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
+      },
+      "reserva": {
+        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
+      }
+    }
+  }
+}
