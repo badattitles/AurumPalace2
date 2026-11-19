@@ -97,3 +97,23 @@
   `cantidad` = habitaciones reservadas (la suma no supera `numhabitaciones`).
 - **Primer administrador:** el primer usuario registrado en la base queda con `is_admin = true`.
 - Si el profesor cambia algo de lo marcado "confirmar", se ajusta y se anota aquí.
+
+## D22 - Secretos en src/AurumPalace/Configuracion/Secrets.cs (20 nov 2026)
+- `Secrets.cs` (ApiKey y DatabaseUrl) esta en `.gitignore` (regla `**/Secrets.cs`); la plantilla
+  `Secrets.example.cs` si se versiona y no se compila. En otra computadora: copiar la plantilla y llenarla.
+
+## D23 - Servicios con DependencyService de Xamarin.Forms (20 nov 2026)
+- `App.cs` crea una sola instancia de cada servicio (sesion, Auth, base de datos) y la registra con
+  `DependencyService.RegisterSingleton`. Por que: los ViewModels se crean en el XAML (constructor sin
+  parametros), asi que piden los servicios al DependencyService; las pruebas les pasan servicios falsos por
+  un segundo constructor. No hay variables estaticas sueltas con la sesion.
+- Un solo `HttpClient` con tiempo maximo de 30 s.
+
+## D24 - JSON con Newtonsoft.Json 13.0.3 (20 nov 2026)
+- Fechas como `yyyy-MM-ddTHH:mm:ss` en hora local (Republica Dominicana), sin zona. Campos nulos no se envian.
+- Propiedades auxiliares (`IdFirebase`, `ClaveFirebase`, `NombreCompleto`) llevan `[JsonIgnore]`: viven en
+  memoria y NUNCA se guardan, asi los nodos tienen solo los campos del documento (no son campos extra).
+
+## D25 - Token: renovacion preventiva y reintento ante 401 (20 nov 2026)
+- Si al token le queda menos de 1 minuto, se renueva antes de llamar. Si Firebase responde 401, se renueva
+  y se reintenta una sola vez; si vuelve a fallar, se muestra el error traducido.

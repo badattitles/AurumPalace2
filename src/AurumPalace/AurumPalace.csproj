@@ -19,6 +19,19 @@
   <ItemGroup>
     <PackageReference Include="Xamarin.Forms" Version="5.0.0.2196" />
     <PackageReference Include="Xamarin.Essentials" Version="1.7.0" />
+    <!-- Convierte los modelos a JSON y de vuelta, para hablar con Firebase por REST -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- La plantilla de secretos no se compila (Secrets.cs real esta en .gitignore) -->
+  <ItemGroup>
+    <Compile Remove="Configuracion\Secrets.example.cs" />
+    <None Include="Configuracion\Secrets.example.cs" />
+  </ItemGroup>
+
+  <!-- Las pruebas pueden ver las clases internas (por ejemplo, la configuracion) -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AurumPalace.Tests" />
   </ItemGroup>
 
   <!-- Fuentes de marca (Cinzel y Playfair Display, licencia SIL OFL) -->
