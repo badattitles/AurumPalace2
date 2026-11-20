@@ -12,7 +12,8 @@ se rehace en Xamarin.
 **Fase 0 — Base Xamarin: TERMINADA** (jueves 19 nov; PC4 aprobado).
 **Fase 1 — Núcleo: TERMINADA** (viernes 20 nov; PC4 aprobado).
 **Fase 2 — Acceso: TERMINADA** (viernes 20 nov; PC4 aprobado).
-**Fase 3 — Mantenimientos I: EN CURSO** (vie 20 nov).
+**Fase 3 — Mantenimientos I: TERMINADA** (vie 20 nov; PC4 aprobado).
+**Fase 4 — Mantenimientos II: EN CURSO** (vie 20 nov).
 
 ## Plan hasta el 10 de diciembre (entrega CONFIRMADA)
 Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 pierde 1.
@@ -22,9 +23,9 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
 | jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | Hecho |
 | jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; tema, fuentes, logo e iconos | PC2, PC3, PC4 | Hecho |
 | dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | Hecho |
-| mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | **En curso** (adelantada) |
-| sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | Pendiente |
-| mié 2 – vie 4 dic | Fase 5 Reportes y respaldo | Reporte con filtros (hotel, fechas, cliente), CSV, backup JSON; pantalla Inicio con indicadores; Integrantes | PC4 | Pendiente |
+| mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Hecho (adelantada) |
+| sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | **En curso** (adelantada) |
+| mié 2 – vie 4 dic | Fase 5 Reportes y respaldo | Reporte con filtros (hotel, fechas, cliente), CSV, backup JSON; pantalla Inicio con indicadores; Integrantes | PC4 | **En curso** (adelantada) |
 | sáb 5 – dom 6 dic | Fase 6 Pulido | Reglas de Firebase por rol (incluye `reserva` de clientes, D29), `.validate`, datos demo, revisión de MVVM, pruebas. **Congelar funciones el 6** | PC4, permiso para reglas y datos demo | Pendiente |
 | lun 7 – mié 9 dic | Fase 7 Entrega | Informe técnico con capturas, repositorio GitHub, APK para teléfonos, ensayo | PC5 | Pendiente |
 | jue 10 dic | Entrega | — | — | — |
@@ -106,8 +107,9 @@ Hecho (vie 20 nov):
 - [x] App instalada en el emulador; abre sin errores. Las pantallas de Mantenimiento no se revisaron por dentro: hace falta iniciar sesión (lo hace el usuario).
 
 Pendiente:
-- [ ] PC4 de la Fase 3: el usuario prueba en el emulador los 4 mantenimientos contra la base real.
-- [ ] Capturas de Mantenimiento para el informe (después del PC4).
+- [x] PC4 (20 nov) aprobado por el usuario: crear administrador, habitación y hotel; habitación repetida, teléfono "123", buscador; eliminar administrador con hotel bloqueado; desactivarse a sí mismo bloqueado.
+- [x] Datos creados por el usuario en la base real (Jaime Jorge, Aurum Palace Punta Cana...) se quedan como datos de demostración.
+- [x] Capturas: docs/capturas/fase3-mantenimiento.png y fase3-lista-hoteles.png. Faltan el formulario de hotel y las listas de Habitaciones y Administradores (la sesión se cerró al tomarlas; se toman en el PC4 de la Fase 4). La lista de Usuarios no se captura para el repo porque muestra los correos de acceso.
 
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
@@ -116,6 +118,7 @@ Pendiente:
 - Informe técnico: documentar que cualquier usuario con sesión puede leer el nodo `usuario` (incluidos los correos)
   y las reservas de otros; y justificar el marcador de `usuario.clave` (D28).
 - Evaluar si exigir la verificación del correo al registrarse (Firebase no la verifica). **Decidir con el usuario** (D33).
+- Pulido visual pedido en el PC4 de la Fase 3: (1) botones - / + del Stepper de estrellas sin estilo (grises): darles el estilo de la app; (2) el Picker muestra "CANCEL" en inglés (texto de Android; revisar en un teléfono en español); (3) desactivar el corrector ortográfico en Descripción del hotel.
 
 ## Pendientes abiertos
 - Con el profesor: D21 punto 3 (administrador vs is_admin) y punto 5 (ocupacion/cantidad).
@@ -123,7 +126,7 @@ Pendiente:
   Falta solo el nombre oficial de la asignatura.
 
 ## Siguiente paso
-Fase 3: esperar el PC4 del usuario (prueba los 4 mantenimientos en el emulador). Luego Fase 4: Tipo de habitación, Reservas y "Mis reservas".
+Fase 4: Tipo de habitación, Reservas (disponibilidad, ocupación, calculadora) y "Mis reservas" para clientes. Sin escribir en la base real.
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
 Después de cada punto de control: commit y git push.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.
