@@ -437,4 +437,13 @@
         <Setter Property="TextColor" Value="{StaticResource Oro}" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
+    <!-- Mensaje de lista vacia (reemplaza al EmptyView de CollectionView, D37): se oculta cuando es null -->
+    <Style x:Key="TextoListaVacia" TargetType="Label" BasedOn="{StaticResource TextoPagina}">
+        <Setter Property="Margin" Value="{StaticResource MargenPantalla}" />
+        <Style.Triggers>
+            <Trigger TargetType="Label" Property="Text" Value="{x:Null}">
+                <Setter Property="IsVisible" Value="False" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>

@@ -148,7 +148,10 @@ Hecho (D36):
 - [x] Integrantes: proyecto, universidad y asignatura ("Pendiente de confirmar"), sección 707, profesor,
       integrantes con matrícula y tecnologías.
 - [x] Corregido: sin internet la app se cerraba (excepción de Android no atrapada). Ahora muestra "No hay conexión".
-- [x] 220 pruebas en verde (Firebase y archivos simulados). Nada escrito en la base real.
+- [x] Corregido en el PC4 (D37): Reportes se cerraba al desactivar "Filtrar por fechas" (CollectionView con
+      EmptyView rellenada fila por fila). Mismo arreglo en todas las listas de mantenimiento y "Mis reservas".
+      Si el filtro no encuentra nada, dice "No hay reservas en esas fechas.".
+- [x] 227 pruebas en verde (Firebase y archivos simulados). Nada escrito en la base real.
 
 Pendiente:
 - [ ] **Restaurar respaldo: NO implementado (punto de control).** Propuesta para que el usuario decida:
@@ -173,6 +176,8 @@ Pendiente:
   oro claro sobre oro (casi invisible) y se puede tocar (cambia de año): darle color Navy; (5) el título del Picker
   ("Elige el hotel") sale gris claro: oscurecerlo un poco; (6) CANCEL / OK en inglés en el calendario y el Picker
   (texto de Android): se revisa junto con la nota (2).
+- Pulido pedido en el PC4 de la Fase 5: (7) al pulsar ENTRAR o REGISTRARME, ocultar el teclado y mostrar el mensaje
+  de error encima del botón (hoy queda al final de la pantalla y el teclado lo tapa).
 
 ## Pendientes abiertos
 - Con el profesor: D21 punto 3 (administrador vs is_admin) y punto 5 (ocupacion/cantidad).

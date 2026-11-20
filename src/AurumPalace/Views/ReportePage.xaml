@@ -60,11 +60,11 @@
                 <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
                                    Style="{StaticResource IndicadorOro}" />
                 <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" />
+                <!-- Sin EmptyView a proposito (D37): con EmptyView + Header, Android se cerraba al cambiar de
+                     "sin resultados" a "con resultados". El mensaje vive aqui y se oculta cuando hay filas. -->
+                <Label Text="{Binding MensajeVacio}" Style="{StaticResource TextoListaVacia}" />
             </StackLayout>
         </CollectionView.Header>
-        <CollectionView.EmptyView>
-            <Label Text="{Binding TextoVacio}" Style="{StaticResource TextoPagina}" Margin="{StaticResource MargenPantalla}" />
-        </CollectionView.EmptyView>
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="vm:FilaMantenimiento">
                 <ContentView Padding="{StaticResource SeparacionFila}">

@@ -257,3 +257,24 @@
 - Error corregido (venia de la Fase 1): sin internet, Android lanza sus propias excepciones (por ejemplo
   Java.Net.UnknownHostException) y no HttpRequestException; la app se cerraba (paso el 20 nov a las 6:26 p.m. en el
   emulador). Ahora cualquier falla de red muestra "No hay conexión a internet...". Prueba automatica incluida.
+
+## D37 - Listas sin EmptyView y reemplazadas de una vez (20 nov 2026)
+- Fallo del PC4 de la Fase 5: en Reportes la app se cerraba al desactivar "Filtrar por fechas" (y, en el segundo
+  cierre del logcat, al cambiar de hotel). Causa exacta (logcat, 23:17 y 23:19 hora del emulador):
+  `IllegalStateException: Observer RecyclerViewDataObserver was not registered`, en
+  `ItemsViewRenderer.UpdateEmptyViewVisibility -> RecyclerView.swapAdapter`, llamado desde
+  `ReporteViewModel.Aplicar -> ObservableCollection.Add`. La lista pasaba de vacia (EmptyView visible) a llena
+  con Clear + Add fila por fila; con el primer Add, Xamarin.Forms 5 cambia el adaptador del EmptyView por el de
+  las filas mientras Android aun reciclaba las vistas del anterior (cabecera incluida). Es un fallo conocido del
+  renderer de CollectionView en Android con EmptyView + Header.
+- Hipotesis evaluadas: (1) EmptyView + Add fila por fila al pasar de vacio a lleno: CONFIRMADA por la traza;
+  (2) la cabecera (con el interruptor) dentro de la CollectionView se recicla en medio del toque: agrava (1), se
+  elimina al quitar el EmptyView; (3) cambios desde otro hilo: descartada (todo ocurre en el hilo principal).
+- Correccion: ninguna CollectionView usa EmptyView; el mensaje de lista vacia es una etiqueta propia (MensajeVacio)
+  que se oculta cuando hay filas. Las filas ya no son ObservableCollection: el ViewModel entrega una lista nueva
+  entera en cada filtro (un solo aviso). Aplicado en Reportes y en ListaMantenimientoPage (los 6 mantenimientos y
+  "Mis reservas", que tenian el mismo patron con el buscador).
+- Mensajes: Reportes dice "No hay reservas en esas fechas." / "No hay reservas con esos filtros." / "Todavía no hay
+  reservas."; los mantenimientos dicen su TextoVacio o "Nada coincide con «...»." si es por el buscador.
+- Pruebas: ListasSinCierreTests reproduce las dos secuencias (fechas y hotel) y la del buscador, y una prueba revisa
+  que ninguna pagina use EmptyView ni ningun ViewModel use ObservableCollection.

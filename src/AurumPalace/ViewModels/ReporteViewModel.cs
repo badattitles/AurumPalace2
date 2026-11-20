@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -32,6 +31,8 @@ namespace AurumPalace.ViewModels
         private Dictionary<long, string> _nombresHabitaciones = new Dictionary<long, string>();
         private Dictionary<long, string> _nombresClientes = new Dictionary<long, string>();
         private List<Reserva> _resultado = new List<Reserva>();
+        private IReadOnlyList<FilaMantenimiento> _filas = new List<FilaMantenimiento>();
+        private string _mensajeVacio;
 
         private IReadOnlyList<string> _opcionesHotel = new[] { TodosLosHoteles };
         private int _indiceHotel;
@@ -67,7 +68,15 @@ namespace AurumPalace.ViewModels
             LimpiarCommand = new Command(Limpiar);
         }
 
-        public ObservableCollection<FilaMantenimiento> Filas { get; } = new ObservableCollection<FilaMantenimiento>();
+        /// <summary>
+        /// Filas del reporte. Es una lista que se REEMPLAZA entera en cada filtro (no una ObservableCollection que
+        /// se vacia y se llena fila por fila): asi la CollectionView de Android recibe un solo cambio.
+        /// </summary>
+        public IReadOnlyList<FilaMantenimiento> Filas
+        {
+            get => _filas;
+            private set => EstablecerPropiedad(ref _filas, value);
+        }
 
         /// <summary>"Todos los hoteles" y luego cada hotel por nombre.</summary>
         public IReadOnlyList<string> OpcionesHotel
@@ -157,7 +166,31 @@ namespace AurumPalace.ViewModels
             private set => EstablecerPropiedad(ref _mensajeError, value);
         }
 
-        public string TextoVacio => "No hay reservas con esos filtros.";
+        /// <summary>Explica por que la lista esta vacia (null si hay resultados o si ya se muestra un error de fechas).</summary>
+        public string MensajeVacio
+        {
+            get => _mensajeVacio;
+            private set => EstablecerPropiedad(ref _mensajeVacio, value);
+        }
+
+        public const string SinReservas = "Todavía no hay reservas.";
+        public const string SinReservasEnFechas = "No hay reservas en esas fechas.";
+        public const string SinReservasConFiltros = "No hay reservas con esos filtros.";
+
+        private string TextoSinResultados(bool filtraFechas)
+        {
+            if (ErrorFechas != null)
+            {
+                return null;
+            }
+
+            if (_reservas.Count == 0)
+            {
+                return SinReservas;
+            }
+
+            return filtraFechas ? SinReservasEnFechas : SinReservasConFiltros;
+        }
 
         public ICommand CargarCommand { get; }
         public ICommand ExportarCommand { get; }
@@ -255,11 +288,10 @@ namespace AurumPalace.ViewModels
                 ? new List<Reserva>()
                 : ReglasReporte.Filtrar(_reservas, new FiltroReporte { HotelId = HotelElegido(), Desde = desde, Hasta = hasta, Cliente = Cliente }, _usuarios);
 
-            Filas.Clear();
-            foreach (var r in _resultado)
-            {
-                Filas.Add(CrearFila(r));
-            }
+            // Se entrega una lista NUEVA de una sola vez (nunca Clear + Add uno por uno): en Android, la
+            // CollectionView se cerraba al pasar de "sin resultados" a "con resultados" agregando filas sueltas.
+            Filas = _resultado.Select(CrearFila).ToList();
+            MensajeVacio = Filas.Count > 0 ? null : TextoSinResultados(desde != null);
 
             var totales = ReglasReporte.Totales(_resultado);
             TextoTotales = $"{Formato.Cantidad(totales.Reservas, "reserva", "reservas")} · " +

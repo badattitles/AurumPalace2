@@ -40,15 +40,14 @@
             <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" />
             <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
                                Style="{StaticResource IndicadorOro}" />
+            <!-- Sin EmptyView a proposito (D37): el mensaje de lista vacia vive aqui y se oculta cuando hay filas. -->
+            <Label Text="{Binding MensajeVacio}" Style="{StaticResource TextoListaVacia}" />
         </StackLayout>
 
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Filas}"
                         SelectionMode="Single"
                         SelectedItem="{Binding FilaSeleccionada, Mode=TwoWay}">
-            <CollectionView.EmptyView>
-                <Label Text="{Binding TextoVacio}" Style="{StaticResource TextoPagina}" Margin="{StaticResource MargenPantalla}" />
-            </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:FilaMantenimiento">
                     <ContentView Padding="{StaticResource SeparacionFila}">

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -17,6 +16,8 @@ namespace AurumPalace.ViewModels
     public abstract class ListaMantenimientoViewModel : VistaModeloBase
     {
         private List<FilaMantenimiento> _todas = new List<FilaMantenimiento>();
+        private IReadOnlyList<FilaMantenimiento> _filas = new List<FilaMantenimiento>();
+        private string _mensajeVacio;
         private string _busqueda;
         private string _conteo;
         private string _mensajeError;
@@ -43,8 +44,25 @@ namespace AurumPalace.ViewModels
         /// <summary>Lo que se muestra cuando la lista esta vacia.</summary>
         public abstract string TextoVacio { get; }
 
-        /// <summary>Filas que se ven, ya filtradas por el buscador.</summary>
-        public ObservableCollection<FilaMantenimiento> Filas { get; } = new ObservableCollection<FilaMantenimiento>();
+        /// <summary>
+        /// Filas que se ven, ya filtradas por el buscador. Se REEMPLAZA la lista entera (no Clear + Add fila por
+        /// fila): en Android la CollectionView se cerraba al pasar de vacia a llena con cambios sueltos (D37).
+        /// </summary>
+        public IReadOnlyList<FilaMantenimiento> Filas
+        {
+            get => _filas;
+            private set => EstablecerPropiedad(ref _filas, value);
+        }
+
+        /// <summary>
+        /// Por que la lista esta vacia: TextoVacio si no hay registros, o "nada coincide" si es por el buscador.
+        /// null cuando hay filas (la etiqueta se oculta). Reemplaza al EmptyView de la CollectionView (D37).
+        /// </summary>
+        public string MensajeVacio
+        {
+            get => _mensajeVacio;
+            private set => EstablecerPropiedad(ref _mensajeVacio, value);
+        }
 
         /// <summary>Texto del buscador: filtra por titulo y detalle, sin importar acentos ni mayusculas.</summary>
         public string Busqueda
@@ -137,11 +155,10 @@ namespace AurumPalace.ViewModels
                 ? _todas
                 : _todas.Where(f => Formato.ParaBuscar(f.Titulo + " " + f.Detalle).Contains(texto)).ToList();
 
-            Filas.Clear();
-            foreach (var fila in visibles)
-            {
-                Filas.Add(fila);
-            }
+            Filas = visibles.ToList();
+            MensajeVacio = Filas.Count > 0 ? null
+                : _todas.Count == 0 ? TextoVacio
+                : $"Nada coincide con «{Busqueda.Trim()}».";
 
             var total = Formato.Cantidad(_todas.Count, "registro", "registros");
             Conteo = texto.Length == 0 ? total : $"{visibles.Count} de {total}";
