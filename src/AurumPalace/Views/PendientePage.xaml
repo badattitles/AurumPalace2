@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- PendientePage: pantalla provisional de las secciones que llegan en fases siguientes.
+     Su PendienteViewModel lo asigna NavegacionService, porque cambia segun la seccion elegida. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.PendientePage"
+             x:DataType="vm:PendienteViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <StackLayout VerticalOptions="Center" Padding="{StaticResource MargenPantalla}" Spacing="16">
+        <Frame Style="{StaticResource CirculoIcono}">
+            <Image Source="{Binding Icono}"
+                   WidthRequest="{StaticResource TamanoIconoPendiente}"
+                   HeightRequest="{StaticResource TamanoIconoPendiente}" />
+        </Frame>
+        <Label Text="{Binding Titulo}" Style="{StaticResource TituloPagina}" />
+        <Label Text="{Binding Mensaje}" Style="{StaticResource TextoPagina}" />
+    </StackLayout>
+</ContentPage>

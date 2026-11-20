@@ -47,6 +47,16 @@ namespace AurumPalace.ViewModels
             return true;
         }
 
+        /// <summary>
+        /// Devuelve el servicio recibido por el constructor (pruebas) o, si no hay, el registrado en
+        /// el DependencyService de la app. Se pide al usarlo, no al crear el ViewModel, porque las
+        /// vistas crean sus ViewModels en XAML con el constructor sin parametros.
+        /// </summary>
+        protected static T Servicio<T>(ref T campo) where T : class
+        {
+            return campo ?? (campo = Xamarin.Forms.DependencyService.Get<T>());
+        }
+
         /// <summary>Avisa a la vista que una propiedad cambio (util para propiedades calculadas).</summary>
         protected void NotificarCambio([CallerMemberName] string nombrePropiedad = null)
         {

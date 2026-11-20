@@ -159,3 +159,24 @@
 - Reglas (Fase 6, se muestran y se publican solo con aprobacion): un cliente puede crear una reserva nueva con su
   propio `cliente_id`, pero no cambiar ni borrar una que ya existe.
 - "Mis reservas" es lista + alta; sin editar ni eliminar. Se descarta el medio dia extra que costaba editar/cancelar.
+
+## D30 - Acceso: registro en dos pasos con "deshacer" (20 nov 2026)
+- AccesoService une Firebase Auth y el nodo usuario. Registro: 1) crea la cuenta en Auth; 2) lee el nodo usuario
+  (para revisar que el nombre de usuario no se repita y calcular idusuario = mayor + 1); 3) guarda usuario/<uid>.
+- Si el paso 2 o 3 falla, se borra la cuenta recien creada en Auth (`accounts:delete`), para no dejar cuentas
+  sin datos. Por eso IAuthService tiene EliminarCuentaAsync (solo para deshacer).
+- El primer usuario de la base queda con is_admin = true (D21). Las reglas publicadas solo lo permiten si el nodo
+  usuario todavia no existe.
+- Login: si la cuenta no tiene registro en usuario, o tiene is_active = false, no entra y la sesion se cierra.
+
+## D31 - Navegacion, dialogos y preferencias como servicios (20 nov 2026)
+- INavegacionService, IDialogoService e IPreferenciasService viven en Services/. Las implementaciones que crean
+  paginas o muestran dialogos (NavegacionService, DialogoService) viven en Views/: son las unicas que conocen paginas.
+- Los ViewModels piden los servicios al usarlos (VistaModeloBase.Servicio), porque las vistas los crean en XAML con
+  el constructor sin parametros; las pruebas pasan servicios falsos por el otro constructor.
+- Las secciones de fases futuras abren PendientePage ("Esta sección llega en la Fase N").
+
+## D32 - Sesion guardada al reabrir la app: se pospone (20 nov 2026)
+- La especificacion 3.1 dice "si ya hay sesion guardada valida, entra directo al menu". Exige guardar el refresh
+  token en SecureStorage. Se pospone a la Fase 6 (pulido) y entra en la lista de recortes. Por ahora, cada vez
+  que se abre la app se inicia sesion.

@@ -11,7 +11,7 @@ se rehace en Xamarin.
 ## Fase actual
 **Fase 0 — Base Xamarin: TERMINADA** (jueves 19 nov; PC4 aprobado).
 **Fase 1 — Núcleo: TERMINADA** (viernes 20 nov; PC4 aprobado).
-**Fase 2 — Acceso: por empezar** cuando el usuario confirme que vio el repositorio en GitHub.
+**Fase 2 — Acceso: EN CURSO** (vie 20 nov). Registro listo; esperando el PRIMER REGISTRO REAL del usuario.
 
 ## Plan hasta el 10 de diciembre (entrega CONFIRMADA)
 Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 pierde 1.
@@ -20,7 +20,7 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
 |---|---|---|---|---|
 | jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | Hecho |
 | jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; tema, fuentes, logo e iconos | PC2, PC3, PC4 | Hecho |
-| dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | Pendiente |
+| dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | **En curso** |
 | mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Pendiente |
 | sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | Pendiente |
 | mié 2 – vie 4 dic | Fase 5 Reportes y respaldo | Reporte con filtros (hotel, fechas, cliente), CSV, backup JSON; pantalla Inicio con indicadores; Integrantes | PC4 | Pendiente |
@@ -31,7 +31,8 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
 - Nunca se recortan (lo que evalúa el documento y lo confirmado por el profesor): login y registro con Firebase,
   StartPage y LoginRegisterPage animadas, menú estático, los 6 CRUD, reglas de reserva y calculadora,
   reporte con filtros y backup, **"Mis reservas" para clientes**.
-- Si hay retraso, se recorta en este orden: restaurar backup → exportar CSV → indicadores de Inicio → recordar correo.
+- Si hay retraso, se recorta en este orden: restaurar backup → exportar CSV → indicadores de Inicio →
+  sesión guardada al reabrir (D32).
 
 ### Impacto de D29 (reservas de clientes), estimado el 20 nov
 - Pantalla "Mis reservas": lista filtrada por `cliente_id` y alta de reserva con el cliente fijo; reutiliza el
@@ -65,6 +66,23 @@ Notas:
 - Teléfono de prueba de David Matos: Android 13 (API 33). Coincide con el máximo del proyecto.
 - Logos B y C borrados con permiso del usuario (20 nov); quedan en el historial de git.
 
+## Fase 2 — detalle (vie 20 nov)
+Hecho:
+- [x] StartPage animada con Behavior (logo crece y aparece; texto sube; luego aparece COMENZAR).
+- [x] LoginRegisterPage: login y registro en la misma vista; transición con DataTrigger + TriggerAction (giro en Y y fundido).
+      Mostrar contraseña, recordar correo (Preferences), "¿Olvidaste tu contraseña?" (correo de Firebase).
+- [x] Validaciones (ValidadorAcceso) con mensajes debajo de cada campo.
+- [x] AccesoService: registro en dos pasos con "deshacer" (D30); primer usuario = administrador; is_active = false no entra.
+- [x] Menú FlyoutPage por rol (admin: Mantenimiento, Reportes, Respaldo; cliente: Mis reservas), Inicio con saludo,
+      Integrantes, Cerrar sesión con confirmación. Secciones futuras abren una pantalla provisional (D31).
+- [x] 83 pruebas en verde, TODAS con Firebase simulado (AuthFalso, BaseDatosFalsa). Ninguna cuenta real creada.
+- [x] Revisado en el emulador SIN registrar a nadie: bienvenida, login, registro y errores de validación.
+      Capturas: docs/capturas/fase2-bienvenida.png, fase2-login.png, fase2-registro.png, fase2-registro-validacion.png.
+
+Pendiente:
+- [ ] El usuario hace el PRIMER REGISTRO REAL desde el emulador (quedará como administrador).
+- [ ] Luego: probar login, menú de administrador, cerrar sesión y PC4 de la Fase 2.
+- [ ] Probar un cliente (segundo registro) cuando el usuario lo autorice.
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
@@ -78,8 +96,9 @@ Notas:
   oficial de la asignatura.
 
 ## Siguiente paso
+Fase 2: esperar el primer registro real del usuario (será el administrador). No crear cuentas de prueba en la base real.
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
 Antes de subir se verificó que Secrets.cs y referencia-v1/ no están en el índice ni en ningún commit, y que la clave de API no aparece en el historial.
-NO empezar la Fase 2 hasta que el usuario confirme que vio el repositorio en GitHub.
+Después de cada punto de control: commit y git push.
 Luego Fase 2 (acceso y navegación).
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

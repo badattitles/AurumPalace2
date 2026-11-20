@@ -35,6 +35,9 @@ namespace AurumPalace.Services
         public Task EnviarRecuperacionAsync(string correo) =>
             EnviarAsync<object>("sendOobCode", new { requestType = "PASSWORD_RESET", email = correo });
 
+        public Task EliminarCuentaAsync(string idToken) =>
+            EnviarAsync<object>("delete", new { idToken });
+
         public Task<RespuestaAuth> RenovarTokenAsync(string refreshToken)
         {
             var formulario = new FormUrlEncodedContent(new Dictionary<string, string>

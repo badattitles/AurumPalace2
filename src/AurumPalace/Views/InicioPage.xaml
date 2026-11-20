@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- InicioPage: saludo segun la hora y el rol. Los indicadores se agregan en la Fase 5. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.InicioPage"
+             x:DataType="vm:InicioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.BindingContext>
+        <vm:InicioViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout VerticalOptions="Center" Padding="{StaticResource MargenPantalla}" Spacing="16">
+        <Image Source="{StaticResource LogoApp}"
+               WidthRequest="{StaticResource TamanoLogoAcceso}"
+               HeightRequest="{StaticResource TamanoLogoAcceso}"
+               HorizontalOptions="Center" />
+        <Label Text="{Binding SaludoTexto}" Style="{StaticResource TituloPagina}" />
+        <BoxView Style="{StaticResource FileteOro}" />
+        <Label Text="{Binding Rol}" Style="{StaticResource TextoPagina}" />
+        <Label Text="Abre el menú (☰) para ver las opciones." Style="{StaticResource TextoPagina}" />
+    </StackLayout>
+</ContentPage>

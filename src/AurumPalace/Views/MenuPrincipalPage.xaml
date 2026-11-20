@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- MenuPrincipalPage: menu estatico (especificacion 3.3). Panel lateral fijo con logo, nombre y rol;
+     las opciones dependen del rol y salen de MenuPrincipalViewModel. El detalle empieza en Inicio. -->
+<FlyoutPage xmlns="http://xamarin.com/schemas/2014/forms"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+            xmlns:views="clr-namespace:AurumPalace.Views"
+            x:Class="AurumPalace.Views.MenuPrincipalPage"
+            FlyoutLayoutBehavior="Popover">
+
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menú" Style="{StaticResource PaginaMenu}" x:DataType="vm:MenuPrincipalViewModel">
+            <ContentPage.BindingContext>
+                <vm:MenuPrincipalViewModel />
+            </ContentPage.BindingContext>
+
+            <StackLayout Spacing="0">
+                <StackLayout Padding="{StaticResource MargenPantalla}" Spacing="6">
+                    <Image Source="{StaticResource LogoApp}"
+                           WidthRequest="{StaticResource TamanoLogoMenu}"
+                           HeightRequest="{StaticResource TamanoLogoMenu}"
+                           HorizontalOptions="Center" />
+                    <Label Text="{Binding NombreUsuario}" Style="{StaticResource NombreMenu}" />
+                    <Label Text="{Binding Rol}" Style="{StaticResource RolMenu}" />
+                    <BoxView Style="{StaticResource FileteOro}" Margin="0,8,0,0" />
+                </StackLayout>
+
+                <CollectionView ItemsSource="{Binding Opciones}"
+                                SelectionMode="Single"
+                                SelectedItem="{Binding OpcionSeleccionada, Mode=TwoWay}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OpcionMenu">
+                            <Grid Style="{StaticResource FilaMenu}" ColumnDefinitions="Auto,*">
+                                <Image Source="{Binding Icono}"
+                                       WidthRequest="{StaticResource TamanoIconoMenu}"
+                                       HeightRequest="{StaticResource TamanoIconoMenu}" />
+                                <Label Grid.Column="1" Text="{Binding Texto}" Style="{StaticResource TextoMenu}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+
+    <FlyoutPage.Detail>
+        <NavigationPage>
+            <x:Arguments>
+                <views:InicioPage />
+            </x:Arguments>
+        </NavigationPage>
+    </FlyoutPage.Detail>
+</FlyoutPage>

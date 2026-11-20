@@ -42,6 +42,10 @@ namespace AurumPalace
             DependencyService.RegisterSingleton<ISesionService>(sesion);
             DependencyService.RegisterSingleton<IAuthService>(auth);
             DependencyService.RegisterSingleton<IBaseDatosService>(baseDatos);
+            DependencyService.RegisterSingleton<IAccesoService>(new AccesoService(auth, baseDatos, sesion));
+            DependencyService.RegisterSingleton<IPreferenciasService>(new PreferenciasService());
+            DependencyService.RegisterSingleton<INavegacionService>(new NavegacionService());
+            DependencyService.RegisterSingleton<IDialogoService>(new DialogoService());
         }
     }
 }

@@ -18,6 +18,15 @@ namespace AurumPalace.Services
         /// <summary>Codigo propio cuando se pide algo que exige sesion y no la hay.</summary>
         public const string SinSesion = "SIN_SESION";
 
+        /// <summary>Codigo propio: la cuenta existe en Auth pero no tiene registro en el nodo usuario.</summary>
+        public const string SinPerfil = "SIN_PERFIL";
+
+        /// <summary>Codigo propio: el usuario tiene is_active = false.</summary>
+        public const string CuentaInactiva = "CUENTA_INACTIVA";
+
+        /// <summary>Codigo propio: ya existe ese nombre de usuario.</summary>
+        public const string UsuarioRepetido = "USUARIO_REPETIDO";
+
         public const string MensajeGenerico = "Ocurrió un error inesperado. Inténtalo de nuevo.";
 
         private static readonly Dictionary<string, string> Mensajes = new Dictionary<string, string>
@@ -46,6 +55,9 @@ namespace AurumPalace.Services
             [SinConexion] = "No hay conexión a internet. Revisa la red e inténtalo de nuevo.",
             [TiempoAgotado] = "Firebase tardó demasiado en responder. Inténtalo de nuevo.",
             [SinSesion] = "Debes iniciar sesión para continuar.",
+            [SinPerfil] = "Tu cuenta no tiene datos de usuario. Habla con un administrador.",
+            [CuentaInactiva] = "Tu cuenta está desactivada. Habla con un administrador.",
+            [UsuarioRepetido] = "Ese nombre de usuario ya está en uso. Elige otro.",
         };
 
         /// <summary>

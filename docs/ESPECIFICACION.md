@@ -36,7 +36,7 @@ App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar re
 - Animación de entrada: el logo crece (escala 0.6 → 1) y aparece (opacidad 0 → 1); el texto sube
   (desplazamiento) con un pequeño retraso. Hecho con un Behavior.
 - Al terminar la animación se habilita el botón "COMENZAR", que lleva a LoginRegisterPage
-  (comando del ViewModel). Si ya hay sesión guardada válida, entra directo al menú.
+  (comando del ViewModel). Si ya hay sesión guardada válida, entra directo al menú (pospuesto a la Fase 6, D32).
 
 ### 3.2 LoginRegisterPage (login y registro en la misma vista)
 - Una sola página con dos formularios superpuestos. Un interruptor "¿No tienes cuenta? Regístrate" /

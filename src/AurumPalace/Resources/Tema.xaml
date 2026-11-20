@@ -23,6 +23,10 @@
     <Color x:Key="Exito">#2E7D5B</Color>
     <Color x:Key="Peligro">#B3261E</Color>
     <Color x:Key="Advertencia">#C77D1A</Color>
+    <!-- Versiones claras para leerse bien sobre fondo Navy -->
+    <Color x:Key="PeligroClaro">#F2B8B5</Color>
+    <Color x:Key="ExitoClaro">#A8DCC2</Color>
+    <Color x:Key="Transparente">Transparent</Color>
 
     <!-- Textos y tamanos de marca -->
     <x:String x:Key="NombreApp">AURUM PALACE 2.0</x:String>
@@ -38,6 +42,15 @@
     <x:Double x:Key="AnchoFilete">120</x:Double>
     <x:Double x:Key="GrosorFilete">2</x:Double>
     <Thickness x:Key="MargenPantalla">32</Thickness>
+    <Thickness x:Key="MargenFormulario">24,32</Thickness>
+    <Thickness x:Key="MargenOpcionMenu">20,12</Thickness>
+    <x:Double x:Key="TamanoLogoAcceso">84</x:Double>
+    <x:Double x:Key="TamanoLogoMenu">64</x:Double>
+    <x:Double x:Key="TamanoIconoMenu">24</x:Double>
+    <x:Double x:Key="TamanoIconoPendiente">72</x:Double>
+    <x:Double x:Key="TamanoTituloFormulario">22</x:Double>
+    <x:Double x:Key="TamanoTexto">16</x:Double>
+    <x:Double x:Key="AltoBoton">50</x:Double>
 
     <!-- Estilos -->
     <Style x:Key="PaginaMarca" TargetType="ContentPage">
@@ -71,5 +84,140 @@
         <Setter Property="HeightRequest" Value="{StaticResource GrosorFilete}" />
         <Setter Property="WidthRequest" Value="{StaticResource AnchoFilete}" />
         <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!-- Formularios (LoginRegisterPage) -->
+    <Style x:Key="TituloFormulario" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTituloFormulario}" />
+        <Setter Property="TextColor" Value="{StaticResource Oro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="TarjetaFormulario" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource NavyMedio}" />
+        <Setter Property="BorderColor" Value="{StaticResource NavyClaro}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="HasShadow" Value="False" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+    <Style x:Key="EtiquetaCampo" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource Champana}" />
+    </Style>
+    <Style x:Key="Campo" TargetType="Entry">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
+        <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoGris}" />
+    </Style>
+    <!-- Los mensajes se ocultan cuando no hay texto, para no dejar huecos en el formulario -->
+    <Style x:Key="TextoError" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource PeligroClaro}" />
+        <Style.Triggers>
+            <Trigger TargetType="Label" Property="Text" Value="{x:Null}">
+                <Setter Property="IsVisible" Value="False" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="TextoExito" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource ExitoClaro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Style.Triggers>
+            <Trigger TargetType="Label" Property="Text" Value="{x:Null}">
+                <Setter Property="IsVisible" Value="False" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="TextoOpcion" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource Champana}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="CasillaOro" TargetType="CheckBox">
+        <Setter Property="Color" Value="{StaticResource Oro}" />
+    </Style>
+    <Style x:Key="BotonPrincipal" TargetType="Button">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Oro}" />
+        <Setter Property="TextColor" Value="{StaticResource Navy}" />
+        <Setter Property="CornerRadius" Value="25" />
+        <Setter Property="HeightRequest" Value="{StaticResource AltoBoton}" />
+    </Style>
+    <Style x:Key="BotonEnlace" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Transparente}" />
+        <Setter Property="TextColor" Value="{StaticResource OroClaro}" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextTransform" Value="None" />
+    </Style>
+    <Style x:Key="IndicadorOro" TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{StaticResource Oro}" />
+    </Style>
+
+    <!-- Menu principal y paginas internas -->
+    <Style TargetType="NavigationPage">
+        <Setter Property="BarBackgroundColor" Value="{StaticResource Navy}" />
+        <Setter Property="BarTextColor" Value="{StaticResource Oro}" />
+    </Style>
+    <Style x:Key="PaginaMenu" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource Navy}" />
+    </Style>
+    <Style x:Key="PaginaInterna" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource Marfil}" />
+    </Style>
+    <Style x:Key="NombreMenu" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
+        <Setter Property="TextColor" Value="{StaticResource Oro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="RolMenu" TargetType="Label">
+        <Setter Property="FontFamily" Value="PlayfairItalic" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource Champana}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="FilaMenu" TargetType="Grid">
+        <Setter Property="Padding" Value="{StaticResource MargenOpcionMenu}" />
+        <Setter Property="ColumnSpacing" Value="16" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="EstadosComunes">
+                    <VisualState x:Name="Normal">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource Navy}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Selected">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource NavyClaro}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    <Style x:Key="TextoMenu" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
+        <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="TituloPagina" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTituloFormulario}" />
+        <Setter Property="TextColor" Value="{StaticResource Navy}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="CirculoIcono" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource Navy}" />
+        <Setter Property="CornerRadius" Value="48" />
+        <Setter Property="HasShadow" Value="False" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="TextoPagina" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
+        <Setter Property="TextColor" Value="{StaticResource TextoGris}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 </ResourceDictionary>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- LoginRegisterPage: login y registro en la MISMA vista (especificacion 3.2). Los dos formularios estan
+     superpuestos en un Grid; cuando cambia EsRegistro, los DataTriggers lanzan TransicionFormularioAction:
+     el que sale gira y se desvanece, el que entra aparece girando. Sin codigo en el code-behind. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
+             x:Class="AurumPalace.Views.LoginRegisterPage"
+             x:DataType="vm:LoginRegisterViewModel"
+             Style="{StaticResource PaginaMarca}"
+             Title="{Binding Titulo}"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.BindingContext>
+        <vm:LoginRegisterViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenFormulario}" Spacing="16">
+            <Image Source="{StaticResource LogoApp}"
+                   WidthRequest="{StaticResource TamanoLogoAcceso}"
+                   HeightRequest="{StaticResource TamanoLogoAcceso}"
+                   HorizontalOptions="Center" />
+            <Label Text="{StaticResource NombreApp}" Style="{StaticResource NombreMenu}" />
+
+            <Grid>
+                <!-- Formulario de LOGIN -->
+                <Frame Style="{StaticResource TarjetaFormulario}">
+                    <Frame.Triggers>
+                        <DataTrigger TargetType="Frame" Binding="{Binding EsRegistro}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <b:TransicionFormularioAction Mostrar="False" />
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <b:TransicionFormularioAction Mostrar="True" />
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Frame.Triggers>
+                    <StackLayout Spacing="8">
+                        <Label Text="Iniciar sesión" Style="{StaticResource TituloFormulario}" />
+
+                        <Label Text="Correo" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Correo}" Placeholder="nombre@dominio.com" Keyboard="Email"
+                               Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorCorreo}" Style="{StaticResource TextoError}" />
+
+                        <Label Text="Contraseña" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Contrasena}" IsPassword="{Binding OcultarContrasena}"
+                               Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorContrasena}" Style="{StaticResource TextoError}" />
+
+                        <StackLayout Orientation="Horizontal">
+                            <CheckBox IsChecked="{Binding MostrarContrasena}" Style="{StaticResource CasillaOro}" />
+                            <Label Text="Mostrar contraseña" Style="{StaticResource TextoOpcion}" />
+                        </StackLayout>
+                        <StackLayout Orientation="Horizontal">
+                            <CheckBox IsChecked="{Binding RecordarCorreo}" Style="{StaticResource CasillaOro}" />
+                            <Label Text="Recordar mi correo" Style="{StaticResource TextoOpcion}" />
+                        </StackLayout>
+
+                        <Button Text="ENTRAR" Style="{StaticResource BotonPrincipal}" Command="{Binding IniciarSesionCommand}" />
+                        <Button Text="¿Olvidaste tu contraseña?" Style="{StaticResource BotonEnlace}" Command="{Binding RecuperarCommand}" />
+                        <Button Text="¿No tienes cuenta? Regístrate" Style="{StaticResource BotonEnlace}" Command="{Binding CambiarModoCommand}" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Formulario de REGISTRO (empieza oculto) -->
+                <Frame Style="{StaticResource TarjetaFormulario}" IsVisible="False">
+                    <Frame.Triggers>
+                        <DataTrigger TargetType="Frame" Binding="{Binding EsRegistro}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <b:TransicionFormularioAction Mostrar="True" />
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <b:TransicionFormularioAction Mostrar="False" />
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Frame.Triggers>
+                    <StackLayout Spacing="8">
+                        <Label Text="Crear cuenta" Style="{StaticResource TituloFormulario}" />
+
+                        <Label Text="Usuario" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Usuario}" Placeholder="de 3 a 20 caracteres, sin espacios" Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorUsuario}" Style="{StaticResource TextoError}" />
+
+                        <Label Text="Nombres" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Nombres}" Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorNombres}" Style="{StaticResource TextoError}" />
+
+                        <Label Text="Apellidos" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Apellidos}" Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorApellidos}" Style="{StaticResource TextoError}" />
+
+                        <Label Text="Correo" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Correo}" Placeholder="nombre@dominio.com" Keyboard="Email" Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorCorreo}" Style="{StaticResource TextoError}" />
+
+                        <Label Text="Contraseña" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Contrasena}" IsPassword="{Binding OcultarContrasena}"
+                               Placeholder="al menos 8 caracteres" Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorContrasena}" Style="{StaticResource TextoError}" />
+
+                        <Label Text="Confirmar contraseña" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Text="{Binding Confirmacion}" IsPassword="{Binding OcultarContrasena}" Style="{StaticResource Campo}" />
+                        <Label Text="{Binding ErrorConfirmacion}" Style="{StaticResource TextoError}" />
+
+                        <StackLayout Orientation="Horizontal">
+                            <CheckBox IsChecked="{Binding MostrarContrasena}" Style="{StaticResource CasillaOro}" />
+                            <Label Text="Mostrar contraseña" Style="{StaticResource TextoOpcion}" />
+                        </StackLayout>
+
+                        <Button Text="REGISTRARME" Style="{StaticResource BotonPrincipal}" Command="{Binding RegistrarCommand}" />
+                        <Button Text="¿Ya tienes cuenta? Inicia sesión" Style="{StaticResource BotonEnlace}" Command="{Binding CambiarModoCommand}" />
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}" Style="{StaticResource IndicadorOro}" />
+            <Label Text="{Binding MensajeError}" Style="{StaticResource TextoError}" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding MensajeExito}" Style="{StaticResource TextoExito}" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -5,6 +5,8 @@
         <item name="colorPrimary">@color/navy</item>
         <item name="colorPrimaryDark">@color/navy_oscuro</item>
         <item name="colorAccent">@color/oro</item>
+        <!-- Linea de los campos de texto en dorado (sin esto casi no se ve sobre Navy) -->
+        <item name="colorControlNormal">@color/oro</item>
         <item name="android:windowBackground">@color/navy</item>
     </style>
 </resources>

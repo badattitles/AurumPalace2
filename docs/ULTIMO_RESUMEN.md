@@ -1,21 +1,29 @@
 # Último resumen — viernes 20 de noviembre de 2026
 
-## Tarea: cierre de la Fase 1 y respaldo en GitHub
+## Tarea: Fase 2 (acceso) — registro listo, esperando tu primer registro real
 
 ### Qué cambió
-- Fase 1 TERMINADA (PC4 aprobado por el usuario).
-- Antes de subir se revisó el historial completo:
-  - `git ls-files`: ni Secrets.cs ni referencia-v1/. Solo está la plantilla Secrets.example.cs (sin clave real).
-  - `git log --all --name-only`: tampoco aparecen en ningún commit.
-  - La clave de API de Firebase no aparece en ningún commit.
-- Repositorio privado: https://github.com/badattitles/AurumPalace2
-  (rama main y etiqueta maui-fase0-respaldo). La rama local y la de GitHub están sincronizadas.
+- Bienvenida animada: el logo crece y aparece, el texto sube y al final aparece el botón COMENZAR.
+- Login y registro en la misma pantalla. Al cambiar de uno a otro, el formulario gira y se desvanece.
+- Login: mostrar contraseña, recordar correo y "¿Olvidaste tu contraseña?".
+- Registro: usuario, nombres, apellidos, correo, contraseña y confirmación, con mensajes debajo de cada campo.
+- El PRIMER usuario que se registre queda como administrador. Los siguientes quedan como clientes.
+- Si el registro falla a medias, la app borra la cuenta recién creada (no quedan cuentas sin datos).
+- Un usuario desactivado no puede entrar.
+- Menú lateral según el rol, Inicio con saludo y Cerrar sesión con confirmación.
+  Las secciones de fases futuras muestran "Esta sección llega en la Fase N".
+- 83 pruebas en verde, todas con Firebase simulado. NO se creó ninguna cuenta real.
+- Capturas: docs/capturas/fase2-bienvenida.png, fase2-login.png, fase2-registro.png, fase2-registro-validacion.png.
 
-### Cómo comprobarlo
-1. Abre https://github.com/badattitles/AurumPalace2 con tu cuenta.
-2. Verás las carpetas src, tests y docs, y el último commit de hoy.
-3. Comprueba que NO existe src/AurumPalace/Configuracion/Secrets.cs ni la carpeta referencia-v1.
+### Cómo probarlo en el emulador (tu primer registro real)
+1. Abre la app "Aurum Palace" en el emulador (ya está instalada).
+2. Espera la animación y toca COMENZAR.
+3. Toca "¿No tienes cuenta? Regístrate".
+4. Llena tus datos reales: usuario, nombres, apellidos, correo y una contraseña de al menos 8 caracteres (dos veces).
+5. Toca REGISTRARME. Debe abrirse el menú con tu nombre y el rol "Administrador".
+6. Abre el menú (☰): verás Inicio, Mantenimiento, Reportes, Respaldo, Integrantes y Cerrar sesión.
+7. Toca "Cerrar sesión", confirma y vuelve a entrar con tu correo y contraseña.
 
 ### Qué sigue
-- Tú: confirma que viste el repositorio en GitHub.
-- Yo: con tu confirmación empiezo la Fase 2 (bienvenida animada, login y registro, menú).
+- Tú: haz el registro y dime qué viste (o el mensaje de error, si sale alguno).
+- Yo: después reviso que tu registro quedó bien en la base y cerramos el PC4 de la Fase 2.

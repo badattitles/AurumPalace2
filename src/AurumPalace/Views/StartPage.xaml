@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- StartPage: pantalla de bienvenida con la marca. El ViewModel se asigna aqui, no en el code-behind. -->
+<!-- StartPage: bienvenida animada (especificacion 3.1). El logo crece y aparece; el texto sube con retraso;
+     al final aparece el boton COMENZAR. Las animaciones son Behaviors; la navegacion, un comando del ViewModel. -->
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
              x:Class="AurumPalace.Views.StartPage"
              x:DataType="vm:StartViewModel"
              Style="{StaticResource PaginaMarca}"
@@ -17,11 +19,29 @@
         <Image Source="{StaticResource LogoApp}"
                WidthRequest="{StaticResource TamanoLogoBienvenida}"
                HeightRequest="{StaticResource TamanoLogoBienvenida}"
-               HorizontalOptions="Center" />
-        <Label Text="{StaticResource EstrellasApp}" Style="{StaticResource EstrellasMarca}" />
-        <Label Text="{StaticResource NombreApp}" Style="{StaticResource TituloMarca}" />
-        <BoxView Style="{StaticResource FileteOro}" />
-        <Label Text="{StaticResource LemaApp}" Style="{StaticResource LemaMarca}" />
-        <Label Text="{Binding Estado}" Style="{StaticResource TextoEstado}" />
+               HorizontalOptions="Center">
+            <Image.Behaviors>
+                <b:AnimacionEntradaBehavior EscalaInicial="0.6" Duracion="900" />
+            </Image.Behaviors>
+        </Image>
+
+        <StackLayout Spacing="16">
+            <StackLayout.Behaviors>
+                <b:AnimacionEntradaBehavior Retraso="500" Desplazamiento="40" Duracion="800" />
+            </StackLayout.Behaviors>
+            <Label Text="{StaticResource EstrellasApp}" Style="{StaticResource EstrellasMarca}" />
+            <Label Text="{StaticResource NombreApp}" Style="{StaticResource TituloMarca}" />
+            <BoxView Style="{StaticResource FileteOro}" />
+            <Label Text="{StaticResource LemaApp}" Style="{StaticResource LemaMarca}" />
+        </StackLayout>
+
+        <StackLayout Spacing="12" Margin="0,24,0,0">
+            <StackLayout.Behaviors>
+                <b:AnimacionEntradaBehavior Retraso="1300" Desplazamiento="20" Duracion="500"
+                                            AlTerminar="{Binding AnimacionTerminadaCommand}" />
+            </StackLayout.Behaviors>
+            <Button Text="COMENZAR" Style="{StaticResource BotonPrincipal}" Command="{Binding ComenzarCommand}" />
+            <Label Text="{Binding Estado}" Style="{StaticResource TextoEstado}" />
+        </StackLayout>
     </StackLayout>
 </ContentPage>
