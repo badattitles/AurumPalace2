@@ -180,3 +180,11 @@
 - La especificacion 3.1 dice "si ya hay sesion guardada valida, entra directo al menu". Exige guardar el refresh
   token en SecureStorage. Se pospone a la Fase 6 (pulido) y entra en la lista de recortes. Por ahora, cada vez
   que se abre la app se inicia sesion.
+
+## D33 - Cuentas reales, profesor y verificacion del correo (20 nov 2026) - datos del usuario
+- Profesor: Daniel Germán C. Elvin. Va en Integrantes y en la portada del informe. Falta el nombre oficial de la asignatura.
+- Existen 2 cuentas reales: el administrador (Oliver, idusuario 1) y un cliente de prueba para el profesor
+  (idusuario 2, alias "+dgerman" del correo de Oliver). Las credenciales van en el informe tecnico (Fase 7),
+  NUNCA en el repositorio.
+- Las cuentas se recrearon el 20 nov porque los correos se escribieron mal: Firebase no verifica el correo al registrar.
+- Fase 6: evaluar si exigir la verificacion del correo (correo de confirmacion de Firebase). Se decide con el usuario.

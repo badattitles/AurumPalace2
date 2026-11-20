@@ -11,7 +11,8 @@ se rehace en Xamarin.
 ## Fase actual
 **Fase 0 — Base Xamarin: TERMINADA** (jueves 19 nov; PC4 aprobado).
 **Fase 1 — Núcleo: TERMINADA** (viernes 20 nov; PC4 aprobado).
-**Fase 2 — Acceso: EN CURSO** (vie 20 nov). Registro listo; esperando el PRIMER REGISTRO REAL del usuario.
+**Fase 2 — Acceso: TERMINADA** (viernes 20 nov; PC4 aprobado).
+**Fase 3 — Mantenimientos I: EN CURSO** (vie 20 nov).
 
 ## Plan hasta el 10 de diciembre (entrega CONFIRMADA)
 Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 pierde 1.
@@ -20,8 +21,8 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
 |---|---|---|---|---|
 | jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | Hecho |
 | jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; tema, fuentes, logo e iconos | PC2, PC3, PC4 | Hecho |
-| dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | **En curso** |
-| mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Pendiente |
+| dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | Hecho |
+| mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | **En curso** (adelantada) |
 | sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | Pendiente |
 | mié 2 – vie 4 dic | Fase 5 Reportes y respaldo | Reporte con filtros (hotel, fechas, cliente), CSV, backup JSON; pantalla Inicio con indicadores; Integrantes | PC4 | Pendiente |
 | sáb 5 – dom 6 dic | Fase 6 Pulido | Reglas de Firebase por rol (incluye `reserva` de clientes, D29), `.validate`, datos demo, revisión de MVVM, pruebas. **Congelar funciones el 6** | PC4, permiso para reglas y datos demo | Pendiente |
@@ -79,26 +80,33 @@ Hecho:
 - [x] Revisado en el emulador SIN registrar a nadie: bienvenida, login, registro y errores de validación.
       Capturas: docs/capturas/fase2-bienvenida.png, fase2-login.png, fase2-registro.png, fase2-registro-validacion.png.
 
-Pendiente:
-- [ ] El usuario hace el PRIMER REGISTRO REAL desde el emulador (quedará como administrador).
-- [ ] Luego: probar login, menú de administrador, cerrar sesión y PC4 de la Fase 2.
-- [ ] Probar un cliente (segundo registro) cuando el usuario lo autorice.
+- [x] PC4 (20 nov) probado por el usuario en el emulador:
+      administrador (el usuario): is_admin true, idusuario 1, menú de administrador;
+      cliente de prueba para el profesor: is_admin false, idusuario 2, menú de cliente (Inicio, Mis reservas, Integrantes, Cerrar sesión);
+      contraseña incorrecta en ambas: "Correo o contraseña incorrectos.".
+- [x] Cuentas reales: 2 (ver D33). Las credenciales van en el informe técnico (Fase 7), nunca en el repo.
+
+## Fase 3 — Mantenimientos I (desde vie 20 nov)
+Reglas del usuario para esta fase:
+- NO escribir datos en la base real (hoteles, habitaciones, etc.). Las pruebas automáticas van con Firebase simulado.
+- Las pruebas contra la base real las hace el usuario en el emulador en el PC4.
+- Commit y git push al cerrar cada punto de control.
+
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
 - Reglas de `reserva` para clientes (D29): solo CREAR reservas nuevas con su propio `cliente_id`; no editar ni borrar. Mostrarlas y publicar solo con aprobación.
 - Informe técnico: documentar que cualquier usuario con sesión puede leer el nodo `usuario` (incluidos los correos)
   y las reservas de otros; y justificar el marcador de `usuario.clave` (D28).
+- Evaluar si exigir la verificación del correo al registrarse (Firebase no la verifica). **Decidir con el usuario** (D33).
 
 ## Pendientes abiertos
 - Con el profesor: D21 punto 3 (administrador vs is_admin) y punto 5 (ocupacion/cantidad).
-- Integrantes: Oliver Tejeda 24-SISN-1-042; David Matos 23-EIST-1-062. Faltan nombre del profesor y nombre
-  oficial de la asignatura.
+- Integrantes: Oliver Tejeda 24-SISN-1-042; David Matos 23-EIST-1-062. Profesor: Daniel Germán C. Elvin.
+  Falta solo el nombre oficial de la asignatura.
 
 ## Siguiente paso
-Fase 2: esperar el primer registro real del usuario (será el administrador). No crear cuentas de prueba en la base real.
+Fase 3: CRUD genérico + Usuarios, Administradores, Hoteles y Habitaciones. Sin escribir en la base real.
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
-Antes de subir se verificó que Secrets.cs y referencia-v1/ no están en el índice ni en ningún commit, y que la clave de API no aparece en el historial.
 Después de cada punto de control: commit y git push.
-Luego Fase 2 (acceso y navegación).
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.
