@@ -8,5 +8,55 @@
         <!-- Linea de los campos de texto en dorado (sin esto casi no se ve sobre Navy) -->
         <item name="colorControlNormal">@color/oro</item>
         <item name="android:windowBackground">@color/navy</item>
+        <!-- Dialogos propios: sin esto heredan el fondo Navy y los numeros quedan casi ilegibles. -->
+        <item name="android:datePickerDialogTheme">@style/DialogoFecha</item>
+        <item name="alertDialogTheme">@style/DialogoAurum</item>
+        <item name="android:alertDialogTheme">@style/DialogoAurumNativo</item>
+    </style>
+
+    <!-- Calendario (DatePicker): fondo Marfil, dias oscuros, cabecera y dia elegido en Oro con texto Navy. -->
+    <style name="DialogoFecha" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">@color/oro</item>
+        <item name="android:colorControlActivated">@color/oro</item>
+        <item name="android:colorBackground">@color/marfil</item>
+        <item name="android:windowBackground">@color/marfil</item>
+        <item name="android:textColorPrimary">@color/texto_oscuro</item>
+        <item name="android:textColorSecondary">@color/texto_gris</item>
+        <item name="android:textColorPrimaryInverse">@color/navy</item>
+        <item name="android:datePickerStyle">@style/CalendarioAurum</item>
+        <item name="android:buttonBarButtonStyle">@style/BotonDialogoNativo</item>
+    </style>
+
+    <style name="CalendarioAurum" parent="android:Widget.Material.Light.DatePicker">
+        <item name="android:headerBackground">@color/oro</item>
+        <item name="android:calendarTextColor">@color/texto_oscuro</item>
+    </style>
+
+    <!-- Dialogos de AppCompat (Picker y avisos): mismos colores claros, botones en Navy para buen contraste. -->
+    <style name="DialogoAurum" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorAccent">@color/oro</item>
+        <item name="colorControlActivated">@color/oro</item>
+        <item name="android:windowBackground">@color/marfil</item>
+        <item name="android:colorBackground">@color/marfil</item>
+        <item name="android:textColorPrimary">@color/texto_oscuro</item>
+        <item name="android:textColorSecondary">@color/texto_gris</item>
+        <item name="buttonBarButtonStyle">@style/BotonDialogo</item>
+    </style>
+
+    <style name="DialogoAurumNativo" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/oro</item>
+        <item name="android:colorBackground">@color/marfil</item>
+        <item name="android:textColorPrimary">@color/texto_oscuro</item>
+        <item name="android:buttonBarButtonStyle">@style/BotonDialogoNativo</item>
+    </style>
+
+    <style name="BotonDialogo" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="BotonDialogoNativo" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

@@ -22,7 +22,10 @@
         ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
       },
       "reserva": {
-        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true"
+        ".write": "auth != null && root.child('ReservasHotel/usuario/' + auth.uid + '/is_admin').val() === true && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true",
+        "$idreserva": {
+          ".write": "auth != null && !data.exists() && newData.exists() && root.child('ReservasHotel/usuario/' + auth.uid + '/is_active').val() === true && newData.child('cliente_id').val() === root.child('ReservasHotel/usuario/' + auth.uid + '/idusuario').val()"
+        }
       }
     }
   }

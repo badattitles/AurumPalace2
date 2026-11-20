@@ -220,4 +220,17 @@
 - El administrador puede eliminar reservas (no hay registros que dependan de ellas).
 - Regla de Firebase para clientes: propuesta en docs/reglas-firebase-propuesta-d29.json. Agrega bajo `reserva` un
   `$idreserva` que deja a un usuario activo CREAR (no cambiar ni borrar) una reserva cuyo cliente_id sea su idusuario.
-  NO publicada: espera la aprobacion del usuario.
+- **CAMBIO 9 - regla de reservas para clientes PUBLICADA** por el usuario el 20 nov 2026 a las 4:51 p.m. (Claude no
+  publico nada). Antes la probo con 4 simulaciones en el Rules Playground de Firebase:
+  1. Cliente crea una reserva a su nombre: PERMITIDO.
+  2. Cliente crea una reserva a nombre de otro: DENEGADO.
+  3. Cliente modifica una reserva existente: DENEGADO.
+  4. Administrador escribe en `reserva`: PERMITIDO.
+  Prueba real: el profesor creo la reserva #2 desde "Mis reservas" y el administrador la ve en Mantenimiento > Reservas.
+  docs/reglas-firebase.json queda igual a docs/reglas-firebase-propuesta-d29.json (lo publicado); la propuesta se
+  conserva como historial.
+- Limites conocidos (van al informe tecnico):
+  - Los ids se reutilizan tras borrar: el nuevo id es el mayor existente + 1, asi que si se borra el ultimo registro
+    su numero vuelve a usarse.
+  - Las reglas no validan precio ni cantidad: un cliente que escriba directo a Firebase (sin la app) podria guardar
+    un precio o una cantidad falsos. La app si los valida y recalcula el precio al grabar.

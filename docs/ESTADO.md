@@ -13,7 +13,8 @@ se rehace en Xamarin.
 **Fase 1 — Núcleo: TERMINADA** (viernes 20 nov; PC4 aprobado).
 **Fase 2 — Acceso: TERMINADA** (viernes 20 nov; PC4 aprobado).
 **Fase 3 — Mantenimientos I: TERMINADA** (vie 20 nov; PC4 aprobado).
-**Fase 4 — Mantenimientos II: EN CURSO** (vie 20 nov).
+**Fase 4 — Mantenimientos II: TERMINADA** (vie 20 nov; PC4 aprobado).
+**Fase 5 — Reportes y respaldo: por empezar** (espera el visto bueno del usuario).
 
 ## Plan hasta el 10 de diciembre (entrega CONFIRMADA)
 Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 pierde 1.
@@ -24,8 +25,8 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
 | jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; tema, fuentes, logo e iconos | PC2, PC3, PC4 | Hecho |
 | dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | Hecho |
 | mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Hecho (adelantada) |
-| sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | **En curso** (adelantada) |
-| mié 2 – vie 4 dic | Fase 5 Reportes y respaldo | Reporte con filtros (hotel, fechas, cliente), CSV, backup JSON; pantalla Inicio con indicadores; Integrantes | PC4 | **En curso** (adelantada) |
+| sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | Hecho (adelantada) |
+| mié 2 – vie 4 dic | Fase 5 Reportes y respaldo | Reporte con filtros (hotel, fechas, cliente), CSV, backup JSON; pantalla Inicio con indicadores; Integrantes | PC4 | Siguiente (adelantada) |
 | sáb 5 – dom 6 dic | Fase 6 Pulido | Reglas de Firebase por rol (incluye `reserva` de clientes, D29), `.validate`, datos demo, revisión de MVVM, pruebas. **Congelar funciones el 6** | PC4, permiso para reglas y datos demo | Pendiente |
 | lun 7 – mié 9 dic | Fase 7 Entrega | Informe técnico con capturas, repositorio GitHub, APK para teléfonos, ensayo | PC5 | Pendiente |
 | jue 10 dic | Entrega | — | — | — |
@@ -125,18 +126,24 @@ Hecho:
 - [x] 182 pruebas en verde, todas con Firebase simulado. Nada escrito en la base real.
 - [x] App instalada en el emulador; abre sin errores.
 
+- [x] **Regla de Firebase para "Mis reservas"** (D29, CAMBIO 9): publicada por el usuario el 20 nov a las 4:51 p.m.
+      tras 4 simulaciones (D35). docs/reglas-firebase.json actualizado con lo publicado. El profesor creó la reserva #2.
+- [x] PC4 aprobado (20 nov): tipo repetido y eliminar tipo con reservas, bloqueados; recuadro de precio y
+      disponibilidad OK; "No quedan habitaciones" OK; editar fechas recalcula (4 noches = RD$ 18,000). El usuario
+      borró las reservas de prueba #2 a #5.
+- [x] Calendario y Picker con tema propio (pedido para el inicio de la Fase 5): fondo Marfil, números oscuros,
+      cabecera y selección en Oro, botones Navy. Solo recursos Android (styles.xml, colors.xml).
+
 Pendiente:
-- [ ] **Regla de Firebase para "Mis reservas"** (D29): propuesta en docs/reglas-firebase-propuesta-d29.json.
-      NO publicada. Sin ella, cuando un cliente graba una reserva Firebase responde "No tienes permiso para esta operación.".
-      El usuario decide si se publica ahora (para probar el cliente en el PC4) o en la Fase 6.
-- [ ] PC4 de la Fase 4 en el emulador. Capturas pendientes de la Fase 3 y de la Fase 4.
+- [ ] Capturas pendientes de la Fase 3 y de la Fase 4 (se toman cuando el usuario deje la sesión abierta).
 
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
-- Reglas de `reserva` para clientes (D29): solo CREAR reservas nuevas con su propio `cliente_id`; no editar ni borrar. Mostrarlas y publicar solo con aprobación.
 - Informe técnico: documentar que cualquier usuario con sesión puede leer el nodo `usuario` (incluidos los correos)
   y las reservas de otros; y justificar el marcador de `usuario.clave` (D28).
+- Informe técnico (D35): los ids se reutilizan tras borrar (mayor + 1); un cliente que escriba directo a Firebase
+  podría poner precio o cantidad falsos (las reglas no lo validan; la app sí).
 - Evaluar si exigir la verificación del correo al registrarse (Firebase no la verifica). **Decidir con el usuario** (D33).
 - Pulido visual pedido en el PC4 de la Fase 3: (1) botones - / + del Stepper de estrellas sin estilo (grises): darles el estilo de la app; (2) el Picker muestra "CANCEL" en inglés (texto de Android; revisar en un teléfono en español); (3) desactivar el corrector ortográfico en Descripción del hotel.
 
@@ -146,7 +153,8 @@ Pendiente:
   Falta solo el nombre oficial de la asignatura.
 
 ## Siguiente paso
-Fase 4: esperar el PC4 del usuario y su decisión sobre la regla de "Mis reservas" (docs/reglas-firebase-propuesta-d29.json). Luego Fase 5: reportes, respaldo, indicadores de Inicio e Integrantes.
+Mostrar al usuario la captura del calendario y del Picker con el tema nuevo, y esperar su visto bueno.
+Luego Fase 5: reportes, respaldo, indicadores de Inicio e Integrantes.
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
 Después de cada punto de control: commit y git push.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

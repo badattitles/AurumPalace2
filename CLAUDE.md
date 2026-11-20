@@ -58,6 +58,7 @@ Especificacion: docs/ESPECIFICACION.md. referencia-v1/ es solo lectura: inspirat
 - Si usas global.json, fijalo en 9.0.321 (VS 2022 17.14 no soporta el SDK 10).
 - Rutas: Android SDK C:\Program Files (x86)\Android\android-sdk ; JDK C:\Program Files (x86)\Android\openjdk\jdk-17.0.14.
 - Emulador AurumPalace_API34 (Android 14). Si adb no ve dispositivos, detente y pide que lo abran.
+- En el emulador solo navegas y miras. No pulses botones que envien, graben o borren algo (incluido 'Olvidaste tu contrasena') sin permiso del usuario.
 
 ## Ciclo de cada tarea
 1. Lee docs/ESTADO.md para saber la fase y el siguiente paso.
