@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- InicioPage: saludo segun la hora y el rol. Los indicadores se agregan en la Fase 5. -->
+<!-- InicioPage: saludo segun la hora y el rol, y 3 indicadores en tarjetas Navy (hoteles activos, reservas
+     vigentes y llegadas de hoy). Los numeros se recalculan cada vez que la pagina aparece. -->
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
              x:Class="AurumPalace.Views.InicioPage"
              x:DataType="vm:InicioViewModel"
              Style="{StaticResource PaginaInterna}"
@@ -12,14 +14,44 @@
         <vm:InicioViewModel />
     </ContentPage.BindingContext>
 
-    <StackLayout VerticalOptions="Center" Padding="{StaticResource MargenPantalla}" Spacing="16">
-        <Image Source="{StaticResource LogoApp}"
-               WidthRequest="{StaticResource TamanoLogoAcceso}"
-               HeightRequest="{StaticResource TamanoLogoAcceso}"
-               HorizontalOptions="Center" />
-        <Label Text="{Binding SaludoTexto}" Style="{StaticResource TituloPagina}" />
-        <BoxView Style="{StaticResource FileteOro}" />
-        <Label Text="{Binding Rol}" Style="{StaticResource TextoPagina}" />
-        <Label Text="Abre el menú (☰) para ver las opciones." Style="{StaticResource TextoPagina}" />
-    </StackLayout>
+    <ContentPage.Behaviors>
+        <b:AlAparecerBehavior Comando="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <StackLayout VerticalOptions="Center" Padding="{StaticResource MargenPantalla}" Spacing="16">
+            <Image Source="{StaticResource LogoApp}"
+                   WidthRequest="{StaticResource TamanoLogoAcceso}"
+                   HeightRequest="{StaticResource TamanoLogoAcceso}"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding SaludoTexto}" Style="{StaticResource TituloPagina}" />
+            <BoxView Style="{StaticResource FileteOro}" />
+            <Label Text="{Binding Rol}" Style="{StaticResource TextoPagina}" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Frame Style="{StaticResource TarjetaIndicador}">
+                    <StackLayout Spacing="4">
+                        <Label Text="{Binding HotelesActivos}" Style="{StaticResource NumeroIndicador}" />
+                        <Label Text="Hoteles activos" Style="{StaticResource EtiquetaIndicador}" />
+                    </StackLayout>
+                </Frame>
+                <Frame Grid.Column="1" Style="{StaticResource TarjetaIndicador}">
+                    <StackLayout Spacing="4">
+                        <Label Text="{Binding ReservasVigentes}" Style="{StaticResource NumeroIndicador}" />
+                        <Label Text="{Binding EtiquetaVigentes}" Style="{StaticResource EtiquetaIndicador}" />
+                    </StackLayout>
+                </Frame>
+                <Frame Grid.Column="2" Style="{StaticResource TarjetaIndicador}">
+                    <StackLayout Spacing="4">
+                        <Label Text="{Binding LlegadasHoy}" Style="{StaticResource NumeroIndicador}" />
+                        <Label Text="{Binding EtiquetaLlegadas}" Style="{StaticResource EtiquetaIndicador}" />
+                    </StackLayout>
+                </Frame>
+            </Grid>
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                               Style="{StaticResource IndicadorOro}" />
+            <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" HorizontalTextAlignment="Center" />
+            <Label Text="Abre el menú (☰) para ver las opciones." Style="{StaticResource TextoPagina}" />
+        </StackLayout>
+    </ScrollView>
 </ContentPage>

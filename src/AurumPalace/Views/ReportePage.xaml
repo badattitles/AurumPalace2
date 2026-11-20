@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ReportePage: filtros arriba (hotel, rango de fechas opcional y cliente), totales en una tarjeta Navy
+     y la lista de reservas filtradas. "Exportar CSV" guarda el resultado y abre Compartir. Solo lee la base. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
+             x:Class="AurumPalace.Views.ReportePage"
+             x:DataType="vm:ReporteViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.BindingContext>
+        <vm:ReporteViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Behaviors>
+        <b:AlAparecerBehavior Comando="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <CollectionView ItemsSource="{Binding Filas}" SelectionMode="None" Margin="{StaticResource MargenLista}">
+        <CollectionView.Header>
+            <StackLayout Spacing="10" Padding="{StaticResource SeparacionFila}">
+                <Frame Style="{StaticResource TarjetaInterna}">
+                    <StackLayout Spacing="6">
+                        <Label Text="Hotel" Style="{StaticResource EtiquetaCampoInterna}" />
+                        <Picker Title="Elige el hotel" ItemsSource="{Binding OpcionesHotel}"
+                                SelectedIndex="{Binding IndiceHotel}" Style="{StaticResource SelectorInterno}" />
+
+                        <StackLayout Orientation="Horizontal">
+                            <Switch IsToggled="{Binding UsarFechas}" Style="{StaticResource InterruptorOro}" />
+                            <Label Text="Filtrar por fechas de estadía" Style="{StaticResource TextoInterruptor}" />
+                        </StackLayout>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" IsVisible="{Binding UsarFechas}">
+                            <StackLayout Spacing="2">
+                                <Label Text="Desde" Style="{StaticResource EtiquetaCampoInterna}" />
+                                <DatePicker Date="{Binding Desde}" Style="{StaticResource SelectorFecha}" />
+                            </StackLayout>
+                            <StackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Hasta" Style="{StaticResource EtiquetaCampoInterna}" />
+                                <DatePicker Date="{Binding Hasta}" Style="{StaticResource SelectorFecha}" />
+                            </StackLayout>
+                        </Grid>
+                        <Label Text="{Binding ErrorFechas}" Style="{StaticResource TextoErrorInterno}" />
+
+                        <Label Text="Cliente" Style="{StaticResource EtiquetaCampoInterna}" />
+                        <Entry Text="{Binding Cliente}" Placeholder="Nombre o usuario del cliente"
+                               Style="{StaticResource CampoInterno}" />
+                        <Button Text="Limpiar filtros" Command="{Binding LimpiarCommand}" Style="{StaticResource BotonSecundario}" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource TarjetaResumen}">
+                    <StackLayout Spacing="4">
+                        <Label Text="Totales" Style="{StaticResource TextoResumen}" />
+                        <Label Text="{Binding TextoTotales}" Style="{StaticResource TextoTotales}" />
+                    </StackLayout>
+                </Frame>
+                <Button Text="Exportar CSV" Command="{Binding ExportarCommand}" Style="{StaticResource BotonPrincipal}" />
+                <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                                   Style="{StaticResource IndicadorOro}" />
+                <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" />
+            </StackLayout>
+        </CollectionView.Header>
+        <CollectionView.EmptyView>
+            <Label Text="{Binding TextoVacio}" Style="{StaticResource TextoPagina}" Margin="{StaticResource MargenPantalla}" />
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:FilaMantenimiento">
+                <ContentView Padding="{StaticResource SeparacionFila}">
+                    <Frame Style="{StaticResource TarjetaFila}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <StackLayout Spacing="2">
+                                <Label Text="{Binding Titulo}" Style="{StaticResource TituloFila}" />
+                                <Label Text="{Binding Detalle}" Style="{StaticResource DetalleFila}" />
+                            </StackLayout>
+                            <Label Grid.Column="1" Text="{Binding Etiqueta}" Style="{StaticResource EtiquetaFila}" />
+                        </Grid>
+                    </Frame>
+                </ContentView>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

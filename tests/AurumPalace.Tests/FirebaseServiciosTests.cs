@@ -135,6 +135,38 @@ namespace AurumPalace.Tests
         }
 
         /// <summary>Arma el servicio de base de datos con una sesion ya iniciada (token-1).</summary>
+        /// <summary>Imita Java.Net.UnknownHostException: Android la lanza sin red y no es HttpRequestException.</summary>
+        private class ExcepcionDeRedAndroid : System.Exception
+        {
+            public ExcepcionDeRedAndroid() : base("Unable to resolve host") { }
+        }
+
+        [Fact]
+        public async Task SinRed_ExcepcionDeAndroid_DaMensajeDeConexionYNoCierraLaApp()
+        {
+            var falso = new ManejadorHttpFalso { Falla = new ExcepcionDeRedAndroid() };
+            var db = CrearBaseDatos(falso, out _);
+            var auth = new FirebaseAuthService(new HttpClient(falso), Opciones);
+
+            var errorDb = await Assert.ThrowsAsync<ErrorFirebaseException>(() => db.ObtenerTodosAsync<Hotel>(Nodos.Hotel));
+            var errorAuth = await Assert.ThrowsAsync<ErrorFirebaseException>(() => auth.IniciarSesionAsync("a@b.com", "secreta123"));
+
+            Assert.Equal(TraductorErroresFirebase.SinConexion, errorDb.Codigo);
+            Assert.Equal(TraductorErroresFirebase.SinConexion, errorAuth.Codigo);
+            Assert.Equal("No hay conexión a internet. Revisa la red e inténtalo de nuevo.", errorDb.MensajeUsuario);
+        }
+
+        [Fact]
+        public async Task SinRed_TiempoAgotado_SigueSiendoTiempoAgotado()
+        {
+            var falso = new ManejadorHttpFalso { Falla = new TaskCanceledException() };
+            var db = CrearBaseDatos(falso, out _);
+
+            var error = await Assert.ThrowsAsync<ErrorFirebaseException>(() => db.ObtenerTodosAsync<Hotel>(Nodos.Hotel));
+
+            Assert.Equal(TraductorErroresFirebase.TiempoAgotado, error.Codigo);
+        }
+
         private static FirebaseDbService CrearBaseDatos(ManejadorHttpFalso falso, out SesionService sesion)
         {
             var http = new HttpClient(falso);

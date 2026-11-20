@@ -44,7 +44,7 @@ namespace AurumPalace.Views
         private static Task Apilar(Page pagina) =>
             pagina == null ? Task.CompletedTask : Detalle?.PushAsync(pagina) ?? Task.CompletedTask;
 
-        /// <summary>Pagina de cada seccion. Las de fases futuras usan PendientePage por ahora.</summary>
+        /// <summary>Pagina de cada seccion del menu.</summary>
         private static Page CrearPagina(Seccion seccion)
         {
             switch (seccion)
@@ -54,11 +54,11 @@ namespace AurumPalace.Views
                 case Seccion.MisReservas:
                     return Lista(new ReservasViewModel(soloMias: true));
                 case Seccion.Reportes:
-                    return Pendiente("Reportes", "ic_report", 5);
+                    return new ReportePage();
                 case Seccion.Respaldo:
-                    return Pendiente("Respaldo", "ic_backup", 5);
+                    return new RespaldoPage();
                 case Seccion.Integrantes:
-                    return Pendiente("Integrantes", "ic_group", 5);
+                    return new IntegrantesPage();
                 default:
                     return new InicioPage();
             }
@@ -107,8 +107,5 @@ namespace AurumPalace.Views
         }
 
         private static Page Lista(ListaMantenimientoViewModel lista) => new ListaMantenimientoPage { BindingContext = lista };
-
-        private static Page Pendiente(string titulo, string icono, int fase) =>
-            new PendientePage { BindingContext = new PendienteViewModel(titulo, icono, fase) };
     }
 }

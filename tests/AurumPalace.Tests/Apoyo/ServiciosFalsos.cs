@@ -116,7 +116,28 @@ namespace AurumPalace.Tests.Apoyo
             return Task.CompletedTask;
         }
 
-        public Task<string> ObtenerTodoJsonAsync() => Task.FromResult(JsonConvert.SerializeObject(Nodos));
+        /// <summary>Toda la base como un solo JSON, igual que GET /ReservasHotel.json ("null" si esta vacia).</summary>
+        public Task<string> ObtenerTodoJsonAsync()
+        {
+            if (Nodos.Count == 0)
+            {
+                return Task.FromResult("null");
+            }
+
+            var raiz = new Newtonsoft.Json.Linq.JObject();
+            foreach (var nodo in Nodos)
+            {
+                var registros = new Newtonsoft.Json.Linq.JObject();
+                foreach (var r in nodo.Value)
+                {
+                    registros[r.Key] = Newtonsoft.Json.Linq.JToken.Parse(r.Value);
+                }
+
+                raiz[nodo.Key] = registros;
+            }
+
+            return Task.FromResult(raiz.ToString());
+        }
     }
 
     public class NavegacionFalsa : INavegacionService
@@ -148,6 +169,28 @@ namespace AurumPalace.Tests.Apoyo
         public Task VolverAsync()
         {
             Destinos.Add("Volver");
+            return Task.CompletedTask;
+        }
+    }
+
+    /// <summary>Archivos simulados: guarda el texto en memoria y anota lo compartido. No toca el disco.</summary>
+    public class ArchivosFalsos : IArchivoService
+    {
+        public Dictionary<string, (string Contenido, bool ConBom)> Guardados { get; } =
+            new Dictionary<string, (string, bool)>();
+
+        public List<string> Compartidos { get; } = new List<string>();
+
+        public Task<string> GuardarAsync(string carpeta, string nombre, string contenido, bool conBom)
+        {
+            var ruta = "/app/files/" + carpeta + "/" + nombre;
+            Guardados[ruta] = (contenido, conBom);
+            return Task.FromResult(ruta);
+        }
+
+        public Task CompartirAsync(string ruta, string titulo)
+        {
+            Compartidos.Add(ruta);
             return Task.CompletedTask;
         }
     }

@@ -59,7 +59,7 @@ App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar re
   - Mis reservas (ic_calendar) — para clientes (**obligatorio**, D29): el cliente crea y consulta solo sus propias reservas (`cliente_id` = su `idusuario`). Modificarlas o cancelarlas es solo del administrador (D29). El administrador gestiona todas desde Mantenimiento.
   - Reportes (ic_report) y Respaldo (ic_backup) — solo administradores.
   - Integrantes (ic_group): universidad, asignatura, sección, profesor, integrantes y tecnologías.
-    Integrantes: Oliver Tejeda (24-SISN-1-042) y David Matos (23-EIST-1-062). Profesor: Daniel Germán C. Elvin. Pendiente: nombre oficial de la asignatura.
+    Integrantes: Oliver Tejeda (24-SISN-1-042) y David Matos (23-EIST-1-062). Profesor: Daniel Germán C. Elvin. Sección 707. Pendientes: nombre de la universidad y nombre oficial de la asignatura.
   - Cerrar sesión (ic_logout), con confirmación.
 - La opción seleccionada se muestra en el panel de detalle dentro de una NavigationPage.
 

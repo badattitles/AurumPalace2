@@ -14,7 +14,7 @@ se rehace en Xamarin.
 **Fase 2 — Acceso: TERMINADA** (viernes 20 nov; PC4 aprobado).
 **Fase 3 — Mantenimientos I: TERMINADA** (vie 20 nov; PC4 aprobado).
 **Fase 4 — Mantenimientos II: TERMINADA** (vie 20 nov; PC4 aprobado).
-**Fase 5 — Reportes y respaldo: por empezar** (espera el visto bueno del usuario).
+**Fase 5 — Reportes y respaldo: EN CURSO** (vie 20 nov; código listo, falta el PC4).
 
 ## Plan hasta el 10 de diciembre (entrega CONFIRMADA)
 Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 pierde 1.
@@ -137,6 +137,29 @@ Hecho:
 Pendiente:
 - [ ] Capturas pendientes de la Fase 3 y de la Fase 4 (se toman cuando el usuario deje la sesión abierta).
 
+## Fase 5 — Reportes y respaldo (desde vie 20 nov)
+Hecho (D36):
+- [x] Inicio: 3 indicadores (hoteles activos, reservas vigentes, llegadas de hoy); el cliente ve solo los suyos.
+- [x] Reportes (administrador): filtros por hotel, rango de fechas (interruptor) y cliente; lista y totales
+      (reservas, noches, monto RD$); "Exportar CSV" guarda Reporte_aaaammdd_hhmm.csv y abre Compartir.
+- [x] Respaldo (administrador): "Crear respaldo" lee los 6 nodos y guarda ReservasHotel_aaaammdd_hhmm.json en la
+      carpeta privada de la app (/data/user/0/com.aurumpalace.reservas/files/Respaldos/); muestra cuántos registros
+      trae cada nodo; "Compartir" lo envía. Aviso en pantalla: lleva los correos. .gitignore bloquea esos archivos.
+- [x] Integrantes: proyecto, universidad y asignatura ("Pendiente de confirmar"), sección 707, profesor,
+      integrantes con matrícula y tecnologías.
+- [x] Corregido: sin internet la app se cerraba (excepción de Android no atrapada). Ahora muestra "No hay conexión".
+- [x] 220 pruebas en verde (Firebase y archivos simulados). Nada escrito en la base real.
+
+Pendiente:
+- [ ] **Restaurar respaldo: NO implementado (punto de control).** Propuesta para que el usuario decida:
+      (a) Recomendado: no hacerlo (la especificación lo permite) y explicarlo en el informe.
+      (b) Hacerlo solo para hotel, habitacion, administrador, TipoHabitacion y reserva (no usuario, porque
+          reescribiría roles y correos): elegir el archivo, mostrar qué se va a reemplazar, pedir confirmación
+          dos veces y escribir nodo por nodo. Se probaría solo con Firebase simulado; la prueba real la haría el usuario.
+- [ ] Universidad y nombre oficial de la asignatura (Integrantes y portada del informe).
+- [ ] PC4 de la Fase 5 en el emulador (el emulador debe tener internet).
+- [ ] Capturas para el informe: Inicio, Reportes, Respaldo (sin la ruta si muestra datos personales) e Integrantes.
+
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
@@ -146,15 +169,18 @@ Pendiente:
   podría poner precio o cantidad falsos (las reglas no lo validan; la app sí).
 - Evaluar si exigir la verificación del correo al registrarse (Firebase no la verifica). **Decidir con el usuario** (D33).
 - Pulido visual pedido en el PC4 de la Fase 3: (1) botones - / + del Stepper de estrellas sin estilo (grises): darles el estilo de la app; (2) el Picker muestra "CANCEL" en inglés (texto de Android; revisar en un teléfono en español); (3) desactivar el corrector ortográfico en Descripción del hotel.
+- Pulido visual pedido al aprobar el calendario y el Picker (20 nov): (4) el año "2026" de la cabecera del calendario sale
+  oro claro sobre oro (casi invisible) y se puede tocar (cambia de año): darle color Navy; (5) el título del Picker
+  ("Elige el hotel") sale gris claro: oscurecerlo un poco; (6) CANCEL / OK en inglés en el calendario y el Picker
+  (texto de Android): se revisa junto con la nota (2).
 
 ## Pendientes abiertos
 - Con el profesor: D21 punto 3 (administrador vs is_admin) y punto 5 (ocupacion/cantidad).
 - Integrantes: Oliver Tejeda 24-SISN-1-042; David Matos 23-EIST-1-062. Profesor: Daniel Germán C. Elvin.
-  Falta solo el nombre oficial de la asignatura.
+  Faltan el nombre de la universidad y el nombre oficial de la asignatura (hoy dicen "Pendiente de confirmar").
 
 ## Siguiente paso
-Mostrar al usuario la captura del calendario y del Picker con el tema nuevo, y esperar su visto bueno.
-Luego Fase 5: reportes, respaldo, indicadores de Inicio e Integrantes.
+Fase 5: esperar el PC4 del usuario y su decisión sobre "Restaurar respaldo" (opción a o b). Luego Fase 6 (pulido).
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
 Después de cada punto de control: commit y git push.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

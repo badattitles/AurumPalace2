@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- IntegrantesPage: datos academicos del proyecto (universidad, asignatura, seccion, profesor), integrantes
+     con matricula y tecnologias usadas. Los datos que faltan dicen "Pendiente de confirmar". -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.IntegrantesPage"
+             x:DataType="vm:IntegrantesViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.BindingContext>
+        <vm:IntegrantesViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Image Source="{StaticResource LogoApp}"
+                   WidthRequest="{StaticResource TamanoLogoAcceso}"
+                   HeightRequest="{StaticResource TamanoLogoAcceso}"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding Proyecto}" Style="{StaticResource TituloPagina}" />
+            <BoxView Style="{StaticResource FileteOro}" />
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="4">
+                    <Label Text="Universidad" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Label Text="{Binding Universidad}" Style="{StaticResource ValorDato}" />
+                    <Label Text="Asignatura" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Label Text="{Binding Asignatura}" Style="{StaticResource ValorDato}" />
+                    <Label Text="Sección" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Label Text="{Binding Seccion}" Style="{StaticResource ValorDato}" />
+                    <Label Text="Profesor" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Label Text="{Binding Profesor}" Style="{StaticResource ValorDato}" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Integrantes" Style="{StaticResource TituloSeccion}" />
+                    <StackLayout BindableLayout.ItemsSource="{Binding Integrantes}" Spacing="6">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:Integrante">
+                                <StackLayout Spacing="0">
+                                    <Label Text="{Binding Nombre}" Style="{StaticResource ValorDato}" />
+                                    <Label Text="{Binding Matricula}" Style="{StaticResource EtiquetaCampoInterna}" />
+                                </StackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Tecnologías" Style="{StaticResource TituloSeccion}" />
+                    <StackLayout BindableLayout.ItemsSource="{Binding Tecnologias}" Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding StringFormat='• {0}'}" Style="{StaticResource ValorDato}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,19 +1,31 @@
-# Último resumen (20 nov 2026)
+# Último resumen (20 nov 2026) — Fase 5
 
 ## Qué cambió
-- Fase 4 cerrada con el PC4 aprobado por el usuario.
-- Regla de "Mis reservas" (CAMBIO 9): la publicó el usuario el 20 nov a las 4:51 p.m. y quedó anotada en D35 con
-  las 4 simulaciones. docs/reglas-firebase.json ahora es igual a lo publicado. Claude no publicó nada.
-- Calendario y Picker con tema propio: fondo marfil, números oscuros, cabecera y día elegido en oro, botones en
-  azul marino. Capturas: docs/capturas/fase5-calendario.png y fase5-picker.png.
-- CLAUDE.md: nueva regla. En el emulador Claude solo navega y mira; no pulsa botones que envíen, graben o borren.
-- Notas para el informe (D35): los ids se reutilizan tras borrar; las reglas no validan precio ni cantidad.
-- 182 pruebas en verde.
+- **Inicio:** 3 números en tarjetas: hoteles activos, reservas vigentes y llegadas de hoy. El cliente ve solo los suyos.
+- **Reportes** (administrador): filtros por hotel, fechas de estadía (interruptor) y cliente; lista de reservas;
+  totales (reservas, noches, monto RD$); botón "Exportar CSV" que guarda el archivo y abre Compartir.
+- **Respaldo** (administrador): "Crear respaldo" descarga toda la base (solo lee) y guarda
+  ReservasHotel_aaaammdd_hhmm.json en la carpeta privada de la app; muestra cuántos registros tiene cada nodo;
+  "Compartir" lo envía. Avisa que lleva los correos. Nunca entra al repositorio (.gitignore).
+- **Integrantes:** proyecto, universidad y asignatura ("Pendiente de confirmar"), sección 707, profesor,
+  integrantes y tecnologías.
+- **Error corregido:** sin internet la app se cerraba; ahora muestra "No hay conexión a internet".
+- **Restaurar respaldo: no implementado.** Escribiría en la base real; espera la decisión del usuario.
+- 220 pruebas en verde, todas simuladas. Nada escrito en la base real.
 
-## Cómo probarlo
-1. Entra como administrador y ve a Mantenimiento > Reservas > "+ Agregar".
-2. Toca la fecha de Entrada: el calendario debe verse claro, con la cabecera en oro.
-3. Toca "Elige el hotel": la lista debe verse clara y legible.
+## Cómo probarlo (PC4)
+0. El emulador debe tener internet (hoy a las 6:26 p.m. lo perdió). Si no conecta: cierra el emulador y ábrelo
+   de nuevo desde Device Manager con "Cold Boot Now".
+1. Entra como administrador. En **Inicio** deben salir los 3 números.
+2. Menú > **Reportes**: debe salir la lista y los totales. Cambia el hotel, activa "Filtrar por fechas" y
+   escribe parte del nombre de un cliente: la lista y los totales cambian al momento.
+3. Toca **Exportar CSV**: se abre Compartir. Envíatelo a ti (correo o Drive) y ábrelo en Excel.
+4. Menú > **Respaldo** > **Crear respaldo**: debe salir el nombre del archivo y cuántos registros hay por nodo.
+   Toca **Compartir** y envíatelo a un lugar privado.
+5. Menú > **Integrantes**: revisa los datos.
+6. Entra con la cuenta del profesor: Inicio muestra "Tus reservas vigentes" y el menú no tiene Reportes ni Respaldo.
+7. Opcional: activa el modo avión del emulador y abre una lista: debe decir "No hay conexión" sin cerrarse.
 
 ## Qué sigue
-Esperar el visto bueno del usuario y empezar la Fase 5: reportes, respaldo, indicadores de Inicio e Integrantes.
+El usuario decide sobre "Restaurar respaldo" (a: no hacerlo, recomendado; b: hacerlo sin tocar usuarios).
+Luego Fase 6: pulido, reglas `.validate`, sesión guardada (D32) y las notas de pulido.

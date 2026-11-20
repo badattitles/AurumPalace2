@@ -234,3 +234,26 @@
     su numero vuelve a usarse.
   - Las reglas no validan precio ni cantidad: un cliente que escriba directo a Firebase (sin la app) podria guardar
     un precio o una cantidad falsos. La app si los valida y recalcula el precio al grabar.
+
+## D36 - Reportes, respaldo, Inicio e Integrantes (20 nov 2026)
+- Reporte de reservas: se leen los nodos una vez y se filtra en memoria (hotel, cliente y, si se activa el
+  interruptor, un rango de fechas). El rango usa la misma regla que la disponibilidad: cuenta la reserva si
+  duerme al menos una noche dentro de [desde, hasta]; la que sale el dia "desde" no cuenta. Totales: reservas,
+  noches y monto en RD$.
+- CSV: separado por comas, numeros con punto y fechas aaaa-mm-dd (no dependen del idioma del telefono), con marca
+  UTF-8 para que Excel lea los acentos. Un texto que empieza con = + - @ se guarda con un apostrofo delante para que
+  Excel no lo ejecute como formula. El CSV no lleva correos.
+- Respaldo: solo LEE ReservasHotel y guarda ReservasHotel_aaaammdd_hhmm.json en la carpeta PRIVADA de la app
+  (Android: /data/user/0/com.aurumpalace.reservas/files/Respaldos/; los CSV en .../files/Reportes/). Otras apps
+  no la ven y se borra al desinstalar. Para sacarlo del telefono se usa "Compartir". El respaldo SI lleva los
+  correos de los usuarios: .gitignore bloquea ReservasHotel_*.json y Reporte_*.csv para que nunca entren al repo.
+- Restaurar desde un respaldo: NO implementado. Escribiria en la base real (punto de control). La especificacion
+  permite recortarlo. Propuesta para que el usuario decida, en docs/ESTADO.md.
+- Inicio: "Hoteles activos" = hoteles con al menos un tipo de habitacion (el nodo hotel no tiene campo "activo").
+  "Reservas vigentes" = las que aun no terminan (salida despues de hoy: en curso o proximas). "Llegadas de hoy" =
+  entrada hoy. El cliente ve solo sus reservas en los dos ultimos.
+- Integrantes: universidad y asignatura muestran "Pendiente de confirmar" hasta tener los nombres oficiales.
+  Seccion 707 (del traspaso).
+- Error corregido (venia de la Fase 1): sin internet, Android lanza sus propias excepciones (por ejemplo
+  Java.Net.UnknownHostException) y no HttpRequestException; la app se cerraba (paso el 20 nov a las 6:26 p.m. en el
+  emulador). Ahora cualquier falla de red muestra "No hay conexión a internet...". Prueba automatica incluida.

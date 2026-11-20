@@ -102,13 +102,15 @@ namespace AurumPalace.Services
             {
                 return await _http.SendAsync(mensaje).ConfigureAwait(false);
             }
-            catch (HttpRequestException ex)
-            {
-                throw new ErrorFirebaseException(TraductorErroresFirebase.SinConexion, ex);
-            }
             catch (TaskCanceledException ex)
             {
                 throw new ErrorFirebaseException(TraductorErroresFirebase.TiempoAgotado, ex);
+            }
+            catch (Exception ex) when (!(ex is ErrorFirebaseException))
+            {
+                // Sin red, Android no lanza HttpRequestException sino sus propias excepciones
+                // (por ejemplo Java.Net.UnknownHostException). Sin este catch la app se cerraba.
+                throw new ErrorFirebaseException(TraductorErroresFirebase.SinConexion, ex);
             }
         }
     }

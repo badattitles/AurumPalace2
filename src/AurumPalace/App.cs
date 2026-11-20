@@ -46,6 +46,7 @@ namespace AurumPalace
             DependencyService.RegisterSingleton<IPreferenciasService>(new PreferenciasService());
             DependencyService.RegisterSingleton<INavegacionService>(new NavegacionService());
             DependencyService.RegisterSingleton<IDialogoService>(new DialogoService());
+            DependencyService.RegisterSingleton<IArchivoService>(new ArchivoService());
         }
     }
 }

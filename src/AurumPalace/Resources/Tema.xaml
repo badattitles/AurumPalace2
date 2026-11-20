@@ -59,6 +59,7 @@
     <Thickness x:Key="RellenoBotonCorto">18,0</Thickness>
     <x:Double x:Key="TamanoPrecio">26</x:Double>
     <x:String x:Key="FormatoFecha">dd/MM/yyyy</x:String>
+    <x:Double x:Key="TamanoNumeroIndicador">30</x:Double>
 
     <!-- Estilos -->
     <Style x:Key="PaginaMarca" TargetType="ContentPage">
@@ -399,6 +400,40 @@
     <Style x:Key="PrecioResumen" TargetType="Label">
         <Setter Property="FontFamily" Value="CinzelBold" />
         <Setter Property="FontSize" Value="{StaticResource TamanoPrecio}" />
+        <Setter Property="TextColor" Value="{StaticResource Oro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <!-- Inicio, Reportes, Respaldo e Integrantes (Fase 5) -->
+    <Style x:Key="TarjetaIndicador" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource Navy}" />
+        <Setter Property="BorderColor" Value="{StaticResource Oro}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="HasShadow" Value="False" />
+        <Setter Property="Padding" Value="10,14" />
+    </Style>
+    <Style x:Key="NumeroIndicador" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoNumeroIndicador}" />
+        <Setter Property="TextColor" Value="{StaticResource Oro}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="EtiquetaIndicador" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTextoPequeno}" />
+        <Setter Property="TextColor" Value="{StaticResource Champana}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="TituloSeccion" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
+        <Setter Property="TextColor" Value="{StaticResource Navy}" />
+    </Style>
+    <Style x:Key="ValorDato" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
+        <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+    </Style>
+    <Style x:Key="TextoTotales" TargetType="Label">
+        <Setter Property="FontFamily" Value="CinzelBold" />
+        <Setter Property="FontSize" Value="{StaticResource TamanoTexto}" />
         <Setter Property="TextColor" Value="{StaticResource Oro}" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>

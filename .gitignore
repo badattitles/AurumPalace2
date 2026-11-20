@@ -490,3 +490,9 @@ referencia-v1/
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# Respaldos y reportes exportados: llevan datos personales (correos de usuarios). Nunca al repositorio.
+ReservasHotel_*.json
+Reporte_*.csv
+Respaldos/
+Reportes/

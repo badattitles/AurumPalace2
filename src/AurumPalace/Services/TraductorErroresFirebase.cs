@@ -27,6 +27,18 @@ namespace AurumPalace.Services
         /// <summary>Codigo propio: ya existe ese nombre de usuario.</summary>
         public const string UsuarioRepetido = "USUARIO_REPETIDO";
 
+        /// <summary>Codigo propio: la base esta vacia y no hay nada que respaldar.</summary>
+        public const string RespaldoVacio = "RESPALDO_VACIO";
+
+        /// <summary>Codigo propio: Firebase devolvio algo que no es JSON valido.</summary>
+        public const string RespaldoInvalido = "RESPALDO_INVALIDO";
+
+        /// <summary>Codigo propio: no se pudo guardar o compartir un archivo en el telefono.</summary>
+        public const string ErrorArchivo = "ERROR_ARCHIVO";
+
+        /// <summary>Codigo propio: Android no pudo abrir la hoja de Compartir.</summary>
+        public const string ErrorCompartir = "ERROR_COMPARTIR";
+
         public const string MensajeGenerico = "Ocurrió un error inesperado. Inténtalo de nuevo.";
 
         private static readonly Dictionary<string, string> Mensajes = new Dictionary<string, string>
@@ -58,6 +70,10 @@ namespace AurumPalace.Services
             [SinPerfil] = "Tu cuenta no tiene datos de usuario. Habla con un administrador.",
             [CuentaInactiva] = "Tu cuenta está desactivada. Habla con un administrador.",
             [UsuarioRepetido] = "Ese nombre de usuario ya está en uso. Elige otro.",
+            [RespaldoVacio] = "La base de datos está vacía: no hay nada que respaldar.",
+            [RespaldoInvalido] = "Firebase devolvió datos que no se pueden leer. Inténtalo de nuevo.",
+            [ErrorArchivo] = "No se pudo guardar el archivo en el teléfono. Revisa el espacio libre e inténtalo de nuevo.",
+            [ErrorCompartir] = "No se pudo abrir Compartir. El archivo quedó guardado en el teléfono; inténtalo de nuevo.",
         };
 
         /// <summary>

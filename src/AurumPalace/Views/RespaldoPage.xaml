@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- RespaldoPage: aviso de datos personales, boton "Crear respaldo" (solo LEE Firebase y guarda un JSON en el
+     telefono), resumen de lo respaldado y boton "Compartir". Restaurar no esta incluido (D36). -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.RespaldoPage"
+             x:DataType="vm:RespaldoViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.BindingContext>
+        <vm:RespaldoViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Frame Style="{StaticResource CirculoIcono}">
+                <Image Source="ic_backup"
+                       WidthRequest="{StaticResource TamanoIconoMosaico}"
+                       HeightRequest="{StaticResource TamanoIconoMosaico}" />
+            </Frame>
+            <Label Text="Copia de seguridad de la base" Style="{StaticResource TituloPagina}" />
+            <Label Text="Descarga los 6 nodos de ReservasHotel y los guarda en un archivo JSON con la fecha y la hora."
+                   Style="{StaticResource TextoPagina}" />
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <Label Text="{Binding Aviso}" Style="{StaticResource TextoAvisoInterno}" />
+            </Frame>
+
+            <Button Text="Crear respaldo" Command="{Binding CrearCommand}" Style="{StaticResource BotonPrincipal}" />
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                               Style="{StaticResource IndicadorOro}" />
+            <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" />
+
+            <Frame Style="{StaticResource TarjetaResumen}" IsVisible="{Binding HayArchivo}">
+                <StackLayout Spacing="6">
+                    <Label Text="{Binding NombreArchivo}" Style="{StaticResource TextoTotales}" />
+                    <Label Text="{Binding Resumen}" Style="{StaticResource TextoResumen}" HorizontalTextAlignment="Start" />
+                    <Label Text="Guardado en la carpeta privada de la app:" Style="{StaticResource TextoResumen}" HorizontalTextAlignment="Start" />
+                    <Label Text="{Binding RutaArchivo}" Style="{StaticResource TextoResumen}" HorizontalTextAlignment="Start" />
+                </StackLayout>
+            </Frame>
+            <Button Text="Compartir" Command="{Binding CompartirCommand}" IsVisible="{Binding HayArchivo}"
+                    Style="{StaticResource BotonSecundario}" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

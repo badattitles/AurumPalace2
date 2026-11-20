@@ -18,6 +18,9 @@ namespace AurumPalace.Tests.Apoyo
         public List<(HttpMethod Metodo, string Url, string Cuerpo)> Peticiones { get; } =
             new List<(HttpMethod, string, string)>();
 
+        /// <summary>Si tiene valor, cada peticion lanza esta excepcion (imita una falla de red).</summary>
+        public System.Exception Falla { get; set; }
+
         public ManejadorHttpFalso Responder(HttpStatusCode codigo, string json)
         {
             _respuestas.Enqueue((codigo, json));
@@ -28,6 +31,11 @@ namespace AurumPalace.Tests.Apoyo
         {
             var cuerpo = peticion.Content == null ? null : await peticion.Content.ReadAsStringAsync();
             Peticiones.Add((peticion.Method, peticion.RequestUri.ToString(), cuerpo));
+
+            if (Falla != null)
+            {
+                throw Falla;
+            }
 
             var (codigo, json) = _respuestas.Dequeue();
             return new HttpResponseMessage(codigo) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
