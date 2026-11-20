@@ -10,7 +10,8 @@ se rehace en Xamarin.
 
 ## Fase actual
 **Fase 0 — Base Xamarin: TERMINADA** (jueves 19 nov; PC4 aprobado).
-**Fase 1 — Núcleo: en PC4** (PC2 y PC3 aprobados; falta que el usuario pruebe en el emulador).
+**Fase 1 — Núcleo: TERMINADA** (viernes 20 nov; PC4 aprobado).
+**Fase 2 — Acceso: por empezar** cuando el usuario confirme que vio el repositorio en GitHub.
 
 ## Plan hasta el 10 de diciembre (entrega CONFIRMADA)
 Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 pierde 1.
@@ -18,7 +19,7 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
 | Fechas | Fase | Resultado | Usuario | Estado |
 |---|---|---|---|---|
 | jue 19 nov | Fase 0 Base Xamarin | Especificación nueva, solución Xamarin, pantalla "Aurum Palace 2.0" en el emulador, ejecutar.ps1, pruebas | PC4 | Hecho |
-| jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; tema, fuentes, logo e iconos | PC2, PC3, PC4 | **PC4 pendiente** |
+| jue 19 – sáb 21 nov | Fase 1 Núcleo | Respuestas a preguntas abiertas; 6 modelos; servicios REST de Auth y Database; sesión; tema, fuentes, logo e iconos | PC2, PC3, PC4 | Hecho |
 | dom 22 – mar 24 nov | Fase 2 Acceso | StartPage animada, LoginRegisterPage con transición, recuperación, roles (is_admin, is_active), menú FlyoutPage, navegación | PC4 | Pendiente |
 | mié 25 – vie 27 nov | Fase 3 Mantenimientos I | CRUD genérico + Usuarios, Administradores, Hoteles, Habitaciones | PC4 | Pendiente |
 | sáb 28 nov – mar 1 dic | Fase 4 Mantenimientos II | Tipo de Habitación y Reservas: disponibilidad, ocupación, calculadora de precio, con pruebas. **"Mis reservas" para clientes** (D29) | PC4 | Pendiente |
@@ -55,7 +56,7 @@ Hecho:
       ic_bed/ic_door y "Ajustes"; la tabla correcta está en ESPECIFICACION.md, sección 6).
 
 Pendiente:
-- [ ] PC4: el usuario abre la app en el emulador y ve el logo en la bienvenida y el icono nuevo.
+- [x] PC4 (20 nov): el usuario vio la bienvenida y el icono en el emulador.
 - [x] Capturas de la Fase 1: docs/capturas/fase1-bienvenida.png y docs/capturas/fase1-icono-app.png (20 nov).
 
 Notas:
@@ -77,6 +78,8 @@ Notas:
   oficial de la asignatura.
 
 ## Siguiente paso
-PC4 de la Fase 1: el usuario revisa bienvenida e icono en el emulador y aprueba. NO empezar la Fase 2 hasta su aprobación.
+Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
+Antes de subir se verificó que Secrets.cs y referencia-v1/ no están en el índice ni en ningún commit, y que la clave de API no aparece en el historial.
+NO empezar la Fase 2 hasta que el usuario confirme que vio el repositorio en GitHub.
 Luego Fase 2 (acceso y navegación).
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.
