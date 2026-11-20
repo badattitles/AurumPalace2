@@ -1,3 +1,5 @@
+using System.Threading.Tasks;
+
 namespace AurumPalace.Services
 {
     /// <summary>
@@ -14,5 +16,17 @@ namespace AurumPalace.Services
 
         /// <summary>Muestra una seccion del menu en el panel de detalle.</summary>
         void MostrarSeccion(Seccion seccion);
+
+        /// <summary>Abre la lista de un mantenimiento, encima del menu de Mantenimiento.</summary>
+        Task AbrirMantenimientoAsync(Mantenimiento mantenimiento);
+
+        /// <summary>
+        /// Abre el formulario que corresponde al ViewModel recibido (nuevo o edicion). Recibe el ViewModel
+        /// ya preparado; la navegacion solo elige la pagina que lo muestra.
+        /// </summary>
+        Task AbrirFormularioAsync(object formulario);
+
+        /// <summary>Vuelve a la pantalla anterior (por ejemplo, del formulario a la lista).</summary>
+        Task VolverAsync();
     }
 }

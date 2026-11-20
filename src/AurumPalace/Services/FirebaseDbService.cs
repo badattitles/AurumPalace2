@@ -31,7 +31,7 @@ namespace AurumPalace.Services
         public async Task<Dictionary<string, T>> ObtenerTodosAsync<T>(string nodo)
         {
             var json = await EjecutarAsync(HttpMethod.Get, Ruta(nodo), null).ConfigureAwait(false);
-            return JsonFirebase.Leer<Dictionary<string, T>>(json) ?? new Dictionary<string, T>();
+            return JsonFirebase.LeerNodo<T>(json);
         }
 
         public async Task<T> ObtenerAsync<T>(string nodo, string clave) where T : class

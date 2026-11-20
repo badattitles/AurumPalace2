@@ -188,3 +188,20 @@
   NUNCA en el repositorio.
 - Las cuentas se recrearon el 20 nov porque los correos se escribieron mal: Firebase no verifica el correo al registrar.
 - Fase 6: evaluar si exigir la verificacion del correo (correo de confirmacion de Firebase). Se decide con el usuario.
+
+## D34 - Mantenimientos: CRUD generico y lectura de nodos como arreglo (20 nov 2026)
+- Dos clases base (ListaMantenimientoViewModel y FormularioMantenimientoViewModel), cada una en version no generica
+  (para que una sola pagina XAML se enlace a cualquier mantenimiento) y generica <T> (el trabajo con Firebase).
+  Cada mantenimiento solo dice como armar, validar y mostrar su registro. Una sola ListaMantenimientoPage para todos;
+  un formulario por entidad (sus campos son distintos) con la barra comun BotonesFormulario.
+- Las reglas viven fuera de los ViewModels: ValidadorMantenimientos y ReglasEliminacion (probadas con xUnit).
+- GRABAR lee el nodo antes de guardar: calcula el id nuevo (mayor + 1, D21) y revisa que el nombre no se repita.
+- Las listas se recargan cada vez que aparecen (AlAparecerBehavior), asi se ven los cambios al volver del formulario.
+- Exito: aviso con un boton y vuelta a la lista. Error: mensaje junto al campo o bajo el formulario.
+- Firebase devuelve un ARREGLO JSON ([null, {...}, {...}]) cuando las claves de un nodo son numeros seguidos
+  (1, 2, 3...). JsonFirebase.LeerNodo acepta arreglo u objeto y salta los null.
+- Usuarios: sin "+ Agregar" (una cuenta necesita contrasena; se crea en "Regístrate"). Correo de solo lectura.
+  Eliminar borra solo el registro del nodo usuario: la cuenta de Firebase Auth queda, pero ya no puede entrar
+  (sin perfil, D30). Por eso la app sugiere desactivar en vez de eliminar.
+- Hotel: el Picker muestra los administradores activos; al editar, tambien el que ya tenia aunque este inactivo,
+  y se puede guardar sin cambiarlo.

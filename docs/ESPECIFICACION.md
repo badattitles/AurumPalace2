@@ -138,7 +138,7 @@ Viven en clases probadas con xUnit, no en las vistas.
 6. **Acceso**: `is_active = false` no inicia sesión. Solo `is_admin = true` entra a Mantenimiento, Reportes y Respaldo.
 7. **Unicidad**: `usuario` y `correo` únicos; `nombre` de hotel único; `nombre` de habitación único;
    un solo TipoHabitacion por par hotel + habitación.
-8. Hotel: `categoria` de 1 a 5; teléfono con 7 a 15 dígitos. Precio del TipoHabitacion mayor que 0.
+8. Hotel: `categoria` de 1 a 5; teléfono con 7 a 15 dígitos (se permiten espacios, guiones, paréntesis y un "+" inicial); código postal opcional de 5 dígitos; administrador activo. Precio del TipoHabitacion mayor que 0.
 
 Descartado de la v1: check-in/check-out, ITBIS, cargo por servicio, configuración del hotel, categorías, huéspedes y los 4 roles.
 

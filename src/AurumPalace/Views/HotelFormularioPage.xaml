@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- HotelFormularioPage: datos del hotel, estrellas con un Stepper y el administrador en un Picker.
+     Al aparecer lee los administradores activos (AlAparecerBehavior -> CargarCommand). -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:views="clr-namespace:AurumPalace.Views"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
+             x:Class="AurumPalace.Views.HotelFormularioPage"
+             x:DataType="vm:HotelFormularioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.Behaviors>
+        <b:AlAparecerBehavior Comando="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Nombre" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Nombre}" Placeholder="Ej.: Aurum Palace Punta Cana" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorNombre}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Descripción (opcional)" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Editor Text="{Binding Descripcion}" Placeholder="Frente al mar, con spa..." Style="{StaticResource EditorInterno}" />
+                    <Label Text="{Binding ErrorDescripcion}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Categoría" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <StackLayout Orientation="Horizontal" Spacing="12">
+                        <Stepper Maximum="{Binding CategoriaMaxima}" Minimum="{Binding CategoriaMinima}"
+                                 Increment="1" Value="{Binding Categoria}" />
+                        <Label Text="{Binding Estrellas}" Style="{StaticResource ValorEstrellas}" />
+                    </StackLayout>
+                    <Label Text="{Binding ErrorCategoria}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Administrador" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Picker Title="Elige un administrador"
+                            ItemsSource="{Binding NombresAdministradores}"
+                            SelectedIndex="{Binding IndiceAdministrador}"
+                            Style="{StaticResource SelectorInterno}" />
+                    <Label Text="{Binding ErrorAdministrador}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Domicilio" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Domicilio}" Placeholder="Calle y número" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorDomicilio}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Localidad" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Localidad}" Placeholder="Ej.: Bávaro" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorLocalidad}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Provincia" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Provincia}" Placeholder="Ej.: La Altagracia" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorProvincia}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Código postal (opcional)" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding CodPostal}" Placeholder="5 dígitos" Keyboard="Numeric" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorCodPostal}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Teléfono" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Telefono}" Placeholder="Ej.: 809-555-0101" Keyboard="Telephone" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorTelefono}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+            <views:BotonesFormulario />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

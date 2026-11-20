@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ListaMantenimientoPage: UNA sola lista para todos los mantenimientos (especificacion 3.4).
+     Encabezado con icono, titulo, conteo y "+ Agregar"; buscador; y las filas. El ViewModel concreto
+     (Usuarios, Hoteles...) lo asigna NavegacionService. Cada vez que la pagina aparece se recarga
+     (AlAparecerBehavior), asi se ven los cambios al volver de un formulario. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
+             x:Class="AurumPalace.Views.ListaMantenimientoPage"
+             x:DataType="vm:ListaMantenimientoViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.Behaviors>
+        <b:AlAparecerBehavior Comando="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*" Padding="{StaticResource MargenLista}" RowSpacing="8">
+        <StackLayout Spacing="8">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <Frame Style="{StaticResource CirculoIcono}" VerticalOptions="Center">
+                    <Image Source="{Binding Icono}"
+                           WidthRequest="{StaticResource TamanoIconoLista}"
+                           HeightRequest="{StaticResource TamanoIconoLista}" />
+                </Frame>
+                <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label Text="{Binding Titulo}" Style="{StaticResource TituloFila}" />
+                    <Label Text="{Binding Conteo}" Style="{StaticResource TextoConteo}" />
+                </StackLayout>
+                <Button Grid.Column="2" Text="+ Agregar"
+                        Style="{StaticResource BotonPrincipal}"
+                        Padding="{StaticResource RellenoBotonCorto}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding PuedeAgregar}"
+                        Command="{Binding AgregarCommand}" />
+            </Grid>
+            <Label Text="{Binding Ayuda}" Style="{StaticResource TextoAyuda}" />
+            <SearchBar Text="{Binding Busqueda}" Placeholder="Buscar..." Style="{StaticResource Buscador}" />
+            <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" />
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                               Style="{StaticResource IndicadorOro}" />
+        </StackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Filas}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding FilaSeleccionada, Mode=TwoWay}">
+            <CollectionView.EmptyView>
+                <Label Text="{Binding TextoVacio}" Style="{StaticResource TextoPagina}" Margin="{StaticResource MargenPantalla}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:FilaMantenimiento">
+                    <ContentView Padding="{StaticResource SeparacionFila}">
+                        <Frame Style="{StaticResource TarjetaFila}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <StackLayout Spacing="2">
+                                    <Label Text="{Binding Titulo}" Style="{StaticResource TituloFila}" />
+                                    <Label Text="{Binding Detalle}" Style="{StaticResource DetalleFila}" />
+                                </StackLayout>
+                                <Label Grid.Column="1" Text="{Binding Etiqueta}" Style="{StaticResource EtiquetaFila}" />
+                            </Grid>
+                        </Frame>
+                    </ContentView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

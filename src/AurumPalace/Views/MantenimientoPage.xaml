@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- MantenimientoPage: los 6 mantenimientos del documento en mosaicos de 2 columnas (solo administradores).
+     Tocar un mosaico asigna OpcionSeleccionada y el ViewModel abre su lista. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.MantenimientoPage"
+             x:DataType="vm:MantenimientoViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.BindingContext>
+        <vm:MantenimientoViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+        <Label Text="Elige qué quieres administrar" Style="{StaticResource TextoPagina}" />
+        <CollectionView ItemsSource="{Binding Opciones}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding OpcionSeleccionada, Mode=TwoWay}">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:OpcionMantenimiento">
+                    <ContentView>
+                        <Frame Style="{StaticResource Mosaico}">
+                            <StackLayout Spacing="10">
+                                <Image Source="{Binding Icono}"
+                                       WidthRequest="{StaticResource TamanoIconoMosaico}"
+                                       HeightRequest="{StaticResource TamanoIconoMosaico}"
+                                       HorizontalOptions="Center" />
+                                <Label Text="{Binding Texto}" Style="{StaticResource TextoMosaico}" />
+                            </StackLayout>
+                        </Frame>
+                    </ContentView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+</ContentPage>

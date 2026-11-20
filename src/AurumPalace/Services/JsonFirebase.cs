@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -19,6 +20,41 @@ namespace AurumPalace.Services
         public static string Escribir(object valor) => JsonConvert.SerializeObject(valor, Opciones);
 
         public static T Leer<T>(string json) => JsonConvert.DeserializeObject<T>(json, Opciones);
+
+        /// <summary>
+        /// Lee un nodo completo como diccionario clave -> registro. Firebase devuelve un ARREGLO (no un objeto)
+        /// cuando las claves son numeros seguidos (1, 2, 3...), con null en las posiciones vacias: por ejemplo
+        /// [null, {hotel 1}, {hotel 2}]. Aqui se aceptan las dos formas y se saltan los null.
+        /// </summary>
+        public static Dictionary<string, T> LeerNodo<T>(string json)
+        {
+            var resultado = new Dictionary<string, T>();
+            var token = string.IsNullOrWhiteSpace(json) ? null : JToken.Parse(json);
+            var serializador = JsonSerializer.Create(Opciones);
+
+            if (token is JArray arreglo)
+            {
+                for (var i = 0; i < arreglo.Count; i++)
+                {
+                    if (arreglo[i].Type != JTokenType.Null)
+                    {
+                        resultado[i.ToString()] = arreglo[i].ToObject<T>(serializador);
+                    }
+                }
+            }
+            else if (token is JObject objeto)
+            {
+                foreach (var propiedad in objeto.Properties())
+                {
+                    if (propiedad.Value.Type != JTokenType.Null)
+                    {
+                        resultado[propiedad.Name] = propiedad.Value.ToObject<T>(serializador);
+                    }
+                }
+            }
+
+            return resultado;
+        }
 
         /// <summary>
         /// Saca el codigo de error de una respuesta de Firebase. Auth responde {"error":{"message":"CODIGO"}};

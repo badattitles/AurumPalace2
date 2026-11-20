@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- HabitacionFormularioPage: nombre y capacidad (1 a 10 personas con un Stepper). -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:views="clr-namespace:AurumPalace.Views"
+             x:Class="AurumPalace.Views.HabitacionFormularioPage"
+             x:DataType="vm:HabitacionFormularioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Nombre" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Nombre}" Placeholder="Ej.: Doble" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorNombre}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Capacidad" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <StackLayout Orientation="Horizontal" Spacing="12">
+                        <Stepper Maximum="{Binding CapacidadMaxima}" Minimum="{Binding CapacidadMinima}"
+                                 Increment="1" Value="{Binding Capacidad}" />
+                        <Label Text="{Binding TextoCapacidad}" Style="{StaticResource TextoInterruptor}" />
+                    </StackLayout>
+                    <Label Text="{Binding ErrorCapacidad}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+            <views:BotonesFormulario />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

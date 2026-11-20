@@ -9,5 +9,8 @@ namespace AurumPalace.Views
     {
         public Task<bool> ConfirmarAsync(string titulo, string mensaje, string aceptar, string cancelar) =>
             Application.Current.MainPage.DisplayAlert(titulo, mensaje, aceptar, cancelar);
+
+        public Task AvisarAsync(string titulo, string mensaje) =>
+            Application.Current.MainPage.DisplayAlert(titulo, mensaje, "Aceptar");
     }
 }

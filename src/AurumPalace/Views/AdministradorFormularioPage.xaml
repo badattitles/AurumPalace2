@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- AdministradorFormularioPage: nombre y si esta activo. Su ViewModel lo arma la lista. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:views="clr-namespace:AurumPalace.Views"
+             x:Class="AurumPalace.Views.AdministradorFormularioPage"
+             x:DataType="vm:AdministradorFormularioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Nombre" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Nombre}" Placeholder="Ej.: María Gómez" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorNombre}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <StackLayout Orientation="Horizontal">
+                        <Switch IsToggled="{Binding Activo}" Style="{StaticResource InterruptorOro}" />
+                        <Label Text="Activo (se puede asignar a hoteles)" Style="{StaticResource TextoInterruptor}" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+            <views:BotonesFormulario />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

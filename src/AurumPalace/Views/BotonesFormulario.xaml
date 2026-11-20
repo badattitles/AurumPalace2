@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- BotonesFormulario: barra comun a todos los formularios de mantenimiento (especificacion 3.4).
+     GRABAR solo en registros nuevos; ACTUALIZAR y ELIMINAR solo al editar; CANCELAR siempre.
+     Toma el ViewModel de la pagina que la contiene. -->
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             x:Class="AurumPalace.Views.BotonesFormulario"
+             x:DataType="vm:FormularioMantenimientoViewModel">
+
+    <StackLayout Spacing="10">
+        <Label Text="{Binding MensajeError}" Style="{StaticResource TextoErrorInterno}" HorizontalTextAlignment="Center" />
+        <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                           Style="{StaticResource IndicadorOro}" />
+        <Button Text="GRABAR" Style="{StaticResource BotonPrincipal}"
+                Command="{Binding GrabarCommand}" IsVisible="{Binding EsNuevo}" />
+        <Button Text="ACTUALIZAR" Style="{StaticResource BotonPrincipal}"
+                Command="{Binding ActualizarCommand}" IsVisible="{Binding EsEdicion}" />
+        <Button Text="ELIMINAR" Style="{StaticResource BotonPeligro}"
+                Command="{Binding EliminarCommand}" IsVisible="{Binding PuedeEliminar}" />
+        <Button Text="CANCELAR" Style="{StaticResource BotonSecundario}"
+                Command="{Binding CancelarCommand}" />
+    </StackLayout>
+</ContentView>

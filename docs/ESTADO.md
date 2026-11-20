@@ -92,6 +92,23 @@ Reglas del usuario para esta fase:
 - Las pruebas contra la base real las hace el usuario en el emulador en el PC4.
 - Commit y git push al cerrar cada punto de control.
 
+Hecho (vie 20 nov):
+- [x] CRUD genérico: ListaMantenimientoViewModel (buscador sin acentos, conteo, + Agregar, tocar para editar) y
+      FormularioMantenimientoViewModel (GRABAR / ACTUALIZAR / ELIMINAR con confirmación / CANCELAR, errores por campo,
+      aviso de éxito). Una sola ListaMantenimientoPage para todos y la barra BotonesFormulario reutilizable (D34).
+- [x] Menú de Mantenimiento con 6 mosaicos. Usuarios, Administradores, Hoteles y Habitaciones funcionan;
+      Tipo de habitación y Reservas muestran "llega en la Fase 4".
+- [x] Reglas: ValidadorMantenimientos (unicidad de nombres, categoría 1-5, capacidad 1-10, teléfono 7-15 dígitos,
+      código postal opcional de 5 dígitos, administrador activo; no desactivarse ni quitarse is_admin a sí mismo) y
+      ReglasEliminacion (admin con hoteles, hotel o habitación con tipos/reservas, usuario propio o con reservas).
+- [x] Corregido antes de que fallara: Firebase devuelve un ARREGLO cuando las claves son 1, 2, 3...; JsonFirebase.LeerNodo acepta las dos formas (D34).
+- [x] 139 pruebas en verde, todas con Firebase simulado. NO se escribió nada en la base real.
+- [x] App instalada en el emulador; abre sin errores. Las pantallas de Mantenimiento no se revisaron por dentro: hace falta iniciar sesión (lo hace el usuario).
+
+Pendiente:
+- [ ] PC4 de la Fase 3: el usuario prueba en el emulador los 4 mantenimientos contra la base real.
+- [ ] Capturas de Mantenimiento para el informe (después del PC4).
+
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
@@ -106,7 +123,7 @@ Reglas del usuario para esta fase:
   Falta solo el nombre oficial de la asignatura.
 
 ## Siguiente paso
-Fase 3: CRUD genérico + Usuarios, Administradores, Hoteles y Habitaciones. Sin escribir en la base real.
+Fase 3: esperar el PC4 del usuario (prueba los 4 mantenimientos en el emulador). Luego Fase 4: Tipo de habitación, Reservas y "Mis reservas".
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
 Después de cada punto de control: commit y git push.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

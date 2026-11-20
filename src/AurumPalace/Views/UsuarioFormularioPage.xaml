@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- UsuarioFormularioPage: datos y permisos de un usuario ya registrado. El correo es de solo lectura
+     (es el de su cuenta de Firebase Auth) y la contrasena no se toca aqui. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:views="clr-namespace:AurumPalace.Views"
+             x:Class="AurumPalace.Views.UsuarioFormularioPage"
+             x:DataType="vm:UsuarioFormularioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Label Text="{Binding Codigo}" Style="{StaticResource TextoConteo}" />
+            <Label Text="{Binding AvisoUnoMismo}" Style="{StaticResource TextoAvisoInterno}" />
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Correo (no se puede cambiar)" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Correo, Mode=OneWay}" Style="{StaticResource CampoLectura}" />
+
+                    <Label Text="Usuario" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Usuario}" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorUsuario}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Nombres" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Nombres}" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorNombres}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Apellidos" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding Apellidos}" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorApellidos}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <StackLayout Orientation="Horizontal">
+                        <Switch IsToggled="{Binding Activo}" Style="{StaticResource InterruptorOro}" />
+                        <Label Text="Cuenta activa (puede entrar)" Style="{StaticResource TextoInterruptor}" />
+                    </StackLayout>
+                    <Label Text="{Binding ErrorActivo}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <StackLayout Orientation="Horizontal">
+                        <Switch IsToggled="{Binding EsAdmin}" Style="{StaticResource InterruptorOro}" />
+                        <Label Text="Administrador de la app" Style="{StaticResource TextoInterruptor}" />
+                    </StackLayout>
+                    <Label Text="{Binding ErrorEsAdmin}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+            <views:BotonesFormulario />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

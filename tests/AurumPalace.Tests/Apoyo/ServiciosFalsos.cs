@@ -128,6 +128,28 @@ namespace AurumPalace.Tests.Apoyo
         public void IrAlMenu() => Destinos.Add("Menu");
 
         public void MostrarSeccion(Seccion seccion) => Destinos.Add(seccion.ToString());
+
+        /// <summary>Ultimo formulario abierto (el ViewModel que recibio la navegacion).</summary>
+        public object UltimoFormulario { get; private set; }
+
+        public Task AbrirMantenimientoAsync(Mantenimiento mantenimiento)
+        {
+            Destinos.Add("Lista:" + mantenimiento);
+            return Task.CompletedTask;
+        }
+
+        public Task AbrirFormularioAsync(object formulario)
+        {
+            UltimoFormulario = formulario;
+            Destinos.Add("Formulario");
+            return Task.CompletedTask;
+        }
+
+        public Task VolverAsync()
+        {
+            Destinos.Add("Volver");
+            return Task.CompletedTask;
+        }
     }
 
     public class PreferenciasFalsas : IPreferenciasService
@@ -144,6 +166,14 @@ namespace AurumPalace.Tests.Apoyo
         {
             Preguntas++;
             return Task.FromResult(Respuesta);
+        }
+
+        public List<string> Avisos { get; } = new List<string>();
+
+        public Task AvisarAsync(string titulo, string mensaje)
+        {
+            Avisos.Add(mensaje);
+            return Task.CompletedTask;
         }
     }
 }
