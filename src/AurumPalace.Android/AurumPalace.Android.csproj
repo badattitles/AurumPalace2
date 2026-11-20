@@ -73,6 +73,7 @@
     <AndroidResource Include="Resources\values\colors.xml" />
     <AndroidResource Include="Resources\values\styles.xml" />
     <AndroidResource Include="Resources\drawable\*.xml" />
+    <AndroidResource Include="Resources\drawable-anydpi-v26\*.xml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AurumPalace\AurumPalace.csproj">

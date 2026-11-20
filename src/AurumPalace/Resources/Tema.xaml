@@ -28,6 +28,9 @@
     <x:String x:Key="NombreApp">AURUM PALACE 2.0</x:String>
     <x:String x:Key="LemaApp">Sistema de Reservación Hotelera</x:String>
     <x:String x:Key="EstrellasApp">★ ★ ★ ★ ★</x:String>
+    <!-- Logo A "Corona" (aprobado en el PC3): dibujo vectorial logo_aurum del proyecto Android -->
+    <FileImageSource x:Key="LogoApp" File="logo_aurum" />
+    <x:Double x:Key="TamanoLogoBienvenida">132</x:Double>
     <x:Double x:Key="TamanoTituloMarca">34</x:Double>
     <x:Double x:Key="TamanoLema">20</x:Double>
     <x:Double x:Key="TamanoEstrellas">18</x:Double>
@@ -35,13 +38,6 @@
     <x:Double x:Key="AnchoFilete">120</x:Double>
     <x:Double x:Key="GrosorFilete">2</x:Double>
     <Thickness x:Key="MargenPantalla">32</Thickness>
-    <Thickness x:Key="MargenMuestra">20</Thickness>
-    <x:Double x:Key="TamanoTituloSeccion">16</x:Double>
-    <x:Double x:Key="TamanoLogoMuestra">96</x:Double>
-    <x:Double x:Key="AnchoLogoMuestra">108</x:Double>
-    <x:Double x:Key="TamanoIconoMuestra">36</x:Double>
-    <x:Double x:Key="AnchoIconoMuestra">86</x:Double>
-    <x:Double x:Key="TamanoTextoIcono">11</x:Double>
 
     <!-- Estilos -->
     <Style x:Key="PaginaMarca" TargetType="ContentPage">
@@ -75,25 +71,5 @@
         <Setter Property="HeightRequest" Value="{StaticResource GrosorFilete}" />
         <Setter Property="WidthRequest" Value="{StaticResource AnchoFilete}" />
         <Setter Property="HorizontalOptions" Value="Center" />
-    </Style>
-
-    <!-- Pantalla de muestra de diseno (PC3) -->
-    <Style x:Key="TituloSeccion" TargetType="Label">
-        <Setter Property="FontFamily" Value="CinzelBold" />
-        <Setter Property="FontSize" Value="{StaticResource TamanoTituloSeccion}" />
-        <Setter Property="TextColor" Value="{StaticResource OroClaro}" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
-    </Style>
-    <Style x:Key="TextoMuestra" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource TamanoTextoIcono}" />
-        <Setter Property="TextColor" Value="{StaticResource Champana}" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
-    </Style>
-    <Style x:Key="TarjetaMuestra" TargetType="Frame">
-        <Setter Property="BackgroundColor" Value="{StaticResource NavyMedio}" />
-        <Setter Property="BorderColor" Value="{StaticResource NavyClaro}" />
-        <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="HasShadow" Value="False" />
-        <Setter Property="Padding" Value="10" />
     </Style>
 </ResourceDictionary>

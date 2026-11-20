@@ -20,6 +20,7 @@ App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar re
   - `Behaviors/`: animaciones (Behaviors y TriggerActions), para no poner código en las vistas.
   - `Resources/`: colores, estilos y textos de marca.
 - Proyecto `AurumPalace.Android` (Xamarin.Android, compila contra Android 13 / API 33).
+  Se prueba en el emulador (Android 14) y en el teléfono de David Matos (Android 13, API 33).
 - Proyecto `AurumPalace.Tests` (xUnit): prueba modelos, validaciones, calculadora y reglas.
 - Firebase por API REST con `HttpClient` (sin SDK), como en la v1:
   - Login `accounts:signInWithPassword`, registro `accounts:signUp`, recuperación `accounts:sendOobCode`,
@@ -55,9 +56,10 @@ App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar re
 - Panel lateral fijo con encabezado (logo, nombre y rol del usuario) y estas opciones con iconos:
   - Inicio (ic_home): saludo según la hora y 3 indicadores: hoteles activos, reservas vigentes, llegadas de hoy.
   - Mantenimiento (ic_settings) — **solo `is_admin = true`**: abre el menú de los 6 mantenimientos.
-  - Mis reservas (ic_calendar) — para clientes. **Extra opcional** (está en la lista de recortes). El administrador gestiona todas las reservas desde Mantenimiento.
+  - Mis reservas (ic_calendar) — para clientes (**obligatorio**, D29): el cliente crea y consulta solo sus propias reservas (`cliente_id` = su `idusuario`). Si puede modificarlas o cancelarlas está **por decidir**. El administrador gestiona todas desde Mantenimiento.
   - Reportes (ic_report) y Respaldo (ic_backup) — solo administradores.
-  - Integrantes (ic_user): universidad, asignatura, sección, profesor, integrantes y tecnologías.
+  - Integrantes (ic_group): universidad, asignatura, sección, profesor, integrantes y tecnologías.
+    Integrantes: Oliver Tejeda (24-SISN-1-042) y David Matos (23-EIST-1-062). Pendiente: nombre del profesor y nombre oficial de la asignatura.
   - Cerrar sesión (ic_logout), con confirmación.
 - La opción seleccionada se muestra en el panel de detalle dentro de una NavigationPage.
 
@@ -74,7 +76,7 @@ Todos siguen el mismo patrón (inspirado en la v1, con un ViewModel base genéri
 | 3 | Hoteles | ic_hotel | nombre, descripcion, categoria (1–5 estrellas), domicilio, localidad, provincia, codpostal, telefono, administrador | El administrador se elige en un Picker con los administradores activos. |
 | 4 | Habitaciones | ic_bed | nombre, capacidad (1–10) | Es el **tipo genérico** de habitación (Sencilla, Doble, Suite…), compartido por los hoteles. |
 | 5 | Tipo de Habitación | ic_door | hotel, habitacion, descripcion, precio, numhabitaciones (1–255) | Asocia un hotel con una habitación. Hotel y habitación no se cambian al editar (son la clave). |
-| 6 | Reservas | ic_calendar | hotel, tipo de habitación, fechainicio, fechafin, ocupacion, cantidad, nombretomador, cliente | El precio lo calcula la app (sección 5). Muestra la disponibilidad antes de grabar. |
+| 6 | Reservas | ic_calendar | hotel, tipo de habitación, fechainicio, fechafin, ocupacion, cantidad, nombretomador, cliente | El precio lo calcula la app (sección 5). Muestra la disponibilidad antes de grabar. Desde "Mis reservas", el cliente es siempre el usuario con sesión. |
 
 ### 3.5 Reportes y respaldo
 - **Reporte de reservas**: filtros por hotel, rango de fechas (se cruza con la estadía) y cliente
@@ -103,13 +105,16 @@ Convenciones:
 
 ### 4.1 Campo `usuario.clave`
 No se guarda la contraseña real: la gestiona Firebase Auth. En `clave` se guarda el marcador fijo
-`"gestionada por Firebase Auth"`. Se explica al profesor y en el informe técnico.
+`"gestionada por Firebase Auth"`. **Decidido (D28)**: nunca la contraseña ni un hash, porque cualquier
+usuario con sesión puede leer el nodo `usuario`. El documento del profesor no lo especifica; es una decisión
+nuestra por seguridad y se justifica en el informe técnico.
 
 ### 4.2 Reglas de seguridad de la base (se publican en la Fase 6, con permiso del usuario)
 - Leer: cualquier usuario autenticado.
 - Escribir en `administrador`, `hotel`, `habitacion`, `TipoHabitacion` y en `usuario` de otros:
   solo si el usuario actual tiene `is_admin = true`.
-- `reserva`: el administrador escribe cualquiera; un cliente solo las suyas (solo si se hace el extra "Mis reservas").
+- `reserva`: el administrador escribe cualquiera; un cliente solo reservas con su propio `cliente_id` (D29).
+  Se propone al llegar a esa fase y se publica solo con permiso del usuario.
 - Es posible porque el registro de `usuario` se guarda bajo la clave del uid (D21).
 
 ## 5. Reglas de negocio (sección 14.3)
@@ -142,8 +147,11 @@ Descartado de la v1: check-in/check-out, ITBIS, cargo por servicio, configuraci�
   OroOscuro `#9C7A12`, Marfil `#FAF7F0` (fondo), Champaña `#EADFC3`, texto oscuro `#1C1C28`, gris `#6B7280`,
   éxito `#2E7D5B`, peligro `#B3261E`, advertencia `#C77D1A`.
 - Fuentes: Cinzel (títulos) y Playfair Display Italic (lemas), licencia SIL OFL.
-- Iconos vectoriales de Android: ic_hotel, ic_bed, ic_door, ic_calendar, ic_user, ic_admin, ic_report,
-  ic_backup, ic_home, ic_settings, ic_logout.
+- Logo: opción A "Corona" (aprobado en el PC3, D26), también como icono de la app.
+- Iconos vectoriales de Android (D26): ic_home (Inicio), ic_settings (Mantenimiento), ic_user (Usuarios),
+  ic_admin (Administradores), ic_hotel (Hoteles), ic_bed (Habitaciones), ic_door (Tipo de Habitación),
+  ic_calendar (Reservas y Mis reservas), ic_report (Reportes), ic_backup (Respaldo), ic_group (Integrantes),
+  ic_logout (Cerrar sesión).
 - Todos los colores, tamaños y textos de marca viven en `Resources/` (ningún color en C# ni en una vista).
 
 ## 7. Entregables (documento, sección 5)
@@ -165,8 +173,8 @@ Descartado de la v1: check-in/check-out, ITBIS, cargo por servicio, configuraci�
 1. Usuario de Firebase Auth ↔ `idusuario`: el registro va en `usuario/<uid>`; `idusuario` es un número consecutivo. **Decidido.**
 2. Ids bigint: mayor id existente + 1. **Decidido.**
 3. `administrador` = personas que dirigen hoteles (FK de hotel); `is_admin` = permiso dentro de la app. **[CONFIRMAR CON EL PROFESOR]**
-4. El administrador gestiona todas las reservas desde Mantenimiento. "Mis reservas" para clientes es un extra opcional. **[CONFIRMAR CON EL PROFESOR]**
+4. **Cambió (confirmado por el profesor, D29):** las reservas las crean clientes y administradores. El cliente crea y consulta solo las suyas; el administrador gestiona todas desde Mantenimiento. Modificar o cancelar por el cliente: **por decidir**.
 5. `ocupacion` = personas por habitación; `cantidad` = habitaciones reservadas. **[CONFIRMAR CON EL PROFESOR]**
 6. El primer usuario registrado queda con `is_admin = true`; los demás, con `false`. **Decidido.**
 
-Siguen pendientes: fecha exacta de entrega (se asume 10 de diciembre) y datos de Integrantes.
+Entrega confirmada: 10 de diciembre de 2026. Pendientes: puntos 3 y 5 con el profesor; nombre del profesor y de la asignatura.

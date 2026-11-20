@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono adaptable de la app (Android 8 o superior): fondo Navy y el logo A "Corona" al frente. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/navy" />
+    <foreground android:drawable="@drawable/ic_launcher_frente" />
+</adaptive-icon>

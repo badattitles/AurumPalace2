@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icono provisional de la app: corona dorada sobre fondo Navy (vectorial, sin imagenes PNG). -->
+<!-- Icono de la app para Android 5 a 7: circulo Navy con el logo A "Corona".
+     En Android 8 o superior se usa drawable-anydpi-v26/ic_launcher.xml (icono adaptable). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
         android:width="48dp"
         android:height="48dp"
         android:viewportWidth="108"
         android:viewportHeight="108">
     <path android:fillColor="@color/navy"
-          android:pathData="M54,4 A50,50 0 1,1 53.9,4 Z" />
-    <path android:fillColor="@color/oro"
-          android:pathData="M24,72 L24,40 L39,55 L54,30 L69,55 L84,40 L84,72 Z" />
-    <path android:fillColor="@color/oro"
-          android:pathData="M24,78 L84,78 L84,84 L24,84 Z" />
+          android:pathData="M54,2 A52,52 0 1,1 53.9,2 Z" />
+    <group android:translateX="12" android:translateY="12" android:scaleX="0.7" android:scaleY="0.7">
+        <path android:strokeColor="@color/oro" android:strokeWidth="4"
+              android:pathData="M60,6 A54,54 0 1,1 59.9,6 Z" />
+        <path android:fillColor="@color/oro"
+              android:pathData="M30,80 L24,46 L42,60 L60,36 L78,60 L96,46 L90,80 Z" />
+        <path android:fillColor="@color/oro"
+              android:pathData="M30,85 L90,85 L90,93 L30,93 Z" />
+        <path android:fillColor="@color/oro"
+              android:pathData="M20,46 A4,4 0 1,1 28,46 A4,4 0 1,1 20,46 Z M56,34 A4,4 0 1,1 64,34 A4,4 0 1,1 56,34 Z M92,46 A4,4 0 1,1 100,46 A4,4 0 1,1 92,46 Z" />
+        <path android:fillColor="@color/navy"
+              android:pathData="M56,70 A4,4 0 1,1 64,70 A4,4 0 1,1 56,70 Z M40,72 A3,3 0 1,1 46,72 A3,3 0 1,1 40,72 Z M74,72 A3,3 0 1,1 80,72 A3,3 0 1,1 74,72 Z" />
+    </group>
 </vector>

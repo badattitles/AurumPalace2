@@ -1,7 +1,7 @@
 namespace AurumPalace.ViewModels
 {
     /// <summary>
-    /// ViewModel de la pantalla de bienvenida (StartPage). En la Fase 0 solo informa el estado de la base;
+    /// ViewModel de la pantalla de bienvenida (StartPage). Por ahora solo informa el estado del proyecto;
     /// en la Fase 2 tendra el comando que lleva a LoginRegisterPage al terminar la animacion de entrada.
     /// </summary>
     public class StartViewModel : VistaModeloBase
@@ -11,7 +11,7 @@ namespace AurumPalace.ViewModels
         public StartViewModel()
         {
             Titulo = "Bienvenida";
-            Estado = "Fase 0 · Base Xamarin.Forms lista";
+            Estado = "Fase 1 · Núcleo listo";
         }
 
         /// <summary>Texto de estado que se muestra bajo la marca.</summary>

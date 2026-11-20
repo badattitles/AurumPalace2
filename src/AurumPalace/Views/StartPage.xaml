@@ -14,6 +14,10 @@
     </ContentPage.BindingContext>
 
     <StackLayout VerticalOptions="Center" Padding="{StaticResource MargenPantalla}" Spacing="16">
+        <Image Source="{StaticResource LogoApp}"
+               WidthRequest="{StaticResource TamanoLogoBienvenida}"
+               HeightRequest="{StaticResource TamanoLogoBienvenida}"
+               HorizontalOptions="Center" />
         <Label Text="{StaticResource EstrellasApp}" Style="{StaticResource EstrellasMarca}" />
         <Label Text="{StaticResource NombreApp}" Style="{StaticResource TituloMarca}" />
         <BoxView Style="{StaticResource FileteOro}" />

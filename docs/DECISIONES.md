@@ -91,7 +91,7 @@
 - **Ids bigint:** el mayor id existente del nodo + 1 (sin nodos extra de contadores).
 - **`administrador` vs `is_admin`** *(confirmar con el profesor)*: `administrador` son las personas que dirigen
   hoteles (FK de hotel); `is_admin` es el permiso para entrar a Mantenimiento, Reportes y Respaldo.
-- **Reservas** *(confirmar con el profesor)*: el administrador gestiona todas desde Mantenimiento.
+- **Reservas** — *REEMPLAZADO por D29 (20 nov 2026)*: el administrador gestiona todas desde Mantenimiento.
   "Mis reservas" para clientes es un extra opcional (está en la lista de recortes).
 - **`ocupacion` y `cantidad`** *(confirmar con el profesor)*: `ocupacion` = personas por habitación (≤ capacidad);
   `cantidad` = habitaciones reservadas (la suma no supera `numhabitaciones`).
@@ -128,3 +128,28 @@
 ## D27 - Resumen de cada tarea en docs/ULTIMO_RESUMEN.md (19 nov 2026)
 - Pedido por el usuario: el resumen final de cada tarea se escribe tambien en docs/ULTIMO_RESUMEN.md
   (reemplaza al anterior). Agregado como paso 7 del ciclo en CLAUDE.md.
+
+## D26 (actualizacion, 20 nov 2026) - PC3 aprobado
+- Logo: opcion A "Corona", confirmado con David Matos. Se usa en la bienvenida (`logo_aurum`) y como icono de la
+  app (icono adaptable en Android 8+). Las opciones B y C quedan sin usar.
+- Iconos aprobados con 3 ajustes: Habitaciones = ic_bed; Tipo de Habitacion = ic_door; ic_settings = Mantenimiento
+  (no hay pantalla de ajustes); nuevo ic_group para Integrantes (distinto de ic_user).
+- Se retiro la pantalla temporal de muestra; la app vuelve a abrir en la bienvenida.
+
+## D14 (actualizacion, 20 nov 2026) - Entrega confirmada
+- La entrega es el 10 de diciembre de 2026 (confirmado por el usuario).
+
+## D28 - usuario.clave guarda un marcador fijo (20 nov 2026) - decision del usuario
+- `clave` guarda siempre el texto fijo "gestionada por Firebase Auth". Nunca la contrasena ni un hash.
+- Por que: cualquier usuario con sesion puede leer el nodo `usuario`; un hash ahi podria atacarse fuera de linea.
+  La contrasena real la guarda y verifica Firebase Authentication.
+- El documento del profesor no lo especifica: es decision nuestra por seguridad y se justifica en el informe.
+
+## D29 - Reservas: las crean clientes y administradores (20 nov 2026) - confirmado por el profesor
+- REEMPLAZA el punto 4 de D21.
+- El cliente crea y consulta solo sus propias reservas (`cliente_id` = su `idusuario`) en la pantalla "Mis reservas".
+- El administrador gestiona todas desde Mantenimiento.
+- POR DECIDIR: si el cliente puede modificar o cancelar sus reservas.
+- Impacto: (a) las reglas del nodo `reserva` deberan dejar que un cliente escriba solo reservas con su propio
+  `cliente_id` (checkpoint: se propone en su fase y NO se publica sin aprobacion); (b) "Mis reservas" pasa de
+  extra opcional a obligatoria y sale de la lista de recortes.
