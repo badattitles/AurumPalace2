@@ -153,3 +153,9 @@
 - Impacto: (a) las reglas del nodo `reserva` deberan dejar que un cliente escriba solo reservas con su propio
   `cliente_id` (checkpoint: se propone en su fase y NO se publica sin aprobacion); (b) "Mis reservas" pasa de
   extra opcional a obligatoria y sale de la lista de recortes.
+
+## D29 (actualizacion, 20 nov 2026) - Alcance del cliente en reservas - decision del usuario
+- El cliente SOLO crea y consulta sus propias reservas. Modificar y cancelar es solo del administrador.
+- Reglas (Fase 6, se muestran y se publican solo con aprobacion): un cliente puede crear una reserva nueva con su
+  propio `cliente_id`, pero no cambiar ni borrar una que ya existe.
+- "Mis reservas" es lista + alta; sin editar ni eliminar. Se descarta el medio dia extra que costaba editar/cancelar.

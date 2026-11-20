@@ -40,7 +40,7 @@ Ajustado el 20 nov por D29 (reservas de clientes): Fase 4 gana 1 día y Fase 6 p
   **Checkpoint: se prepara en la Fase 6 y NO se publica sin aprobación.**
 - Total: **1 a 1,5 días**. La entrega no se mueve: sale del margen de la Fase 6 (pasa de 3 a 2 días) y de la
   lista de recortes (queda un recorte menos de reserva).
-- Si se decide que el cliente puede modificar o cancelar: medio día más (y reglas para editar solo las suyas).
+- Decidido (20 nov): el cliente solo crea y consulta; modificar y cancelar es solo del administrador. No hay medio día extra.
 
 ## Fase 1 — detalle
 Hecho:
@@ -56,28 +56,27 @@ Hecho:
 
 Pendiente:
 - [ ] PC4: el usuario abre la app en el emulador y ve el logo en la bienvenida y el icono nuevo.
-- [ ] Capturas de la Fase 1 en docs/capturas/ (bienvenida e icono), cuando el emulador esté abierto.
+- [x] Capturas de la Fase 1: docs/capturas/fase1-bienvenida.png y docs/capturas/fase1-icono-app.png (20 nov).
 
 Notas:
 - La app MAUI vieja (`com.aurumpalace.hotel`) se desinstaló del emulador.
 - Zona horaria del emulador: República Dominicana (UTC-4). Las fechas de reserva se manejan en hora local.
 - Teléfono de prueba de David Matos: Android 13 (API 33). Coincide con el máximo del proyecto.
-- Logos B y C (`logo_opcion_b.xml`, `logo_opcion_c.xml`) quedan sin usar; borrarlos requiere permiso del usuario.
+- Logos B y C borrados con permiso del usuario (20 nov); quedan en el historial de git.
 
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
-- Reglas de `reserva` para clientes (D29): solo su propio `cliente_id`. Mostrarlas y publicar solo con aprobación.
+- Reglas de `reserva` para clientes (D29): solo CREAR reservas nuevas con su propio `cliente_id`; no editar ni borrar. Mostrarlas y publicar solo con aprobación.
 - Informe técnico: documentar que cualquier usuario con sesión puede leer el nodo `usuario` (incluidos los correos)
   y las reservas de otros; y justificar el marcador de `usuario.clave` (D28).
 
 ## Pendientes abiertos
 - Con el profesor: D21 punto 3 (administrador vs is_admin) y punto 5 (ocupacion/cantidad).
-- Por decidir: si el cliente puede modificar o cancelar sus reservas (D29).
 - Integrantes: Oliver Tejeda 24-SISN-1-042; David Matos 23-EIST-1-062. Faltan nombre del profesor y nombre
   oficial de la asignatura.
 
 ## Siguiente paso
-PC4 de la Fase 1: el usuario abre el emulador, ejecuta .\ejecutar.ps1 y revisa bienvenida e icono.
+PC4 de la Fase 1: el usuario revisa bienvenida e icono en el emulador y aprueba. NO empezar la Fase 2 hasta su aprobación.
 Luego Fase 2 (acceso y navegación).
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

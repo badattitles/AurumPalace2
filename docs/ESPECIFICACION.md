@@ -56,7 +56,7 @@ App Android, hecha en **Xamarin.Forms** con **MVVM estricto**, para gestionar re
 - Panel lateral fijo con encabezado (logo, nombre y rol del usuario) y estas opciones con iconos:
   - Inicio (ic_home): saludo según la hora y 3 indicadores: hoteles activos, reservas vigentes, llegadas de hoy.
   - Mantenimiento (ic_settings) — **solo `is_admin = true`**: abre el menú de los 6 mantenimientos.
-  - Mis reservas (ic_calendar) — para clientes (**obligatorio**, D29): el cliente crea y consulta solo sus propias reservas (`cliente_id` = su `idusuario`). Si puede modificarlas o cancelarlas está **por decidir**. El administrador gestiona todas desde Mantenimiento.
+  - Mis reservas (ic_calendar) — para clientes (**obligatorio**, D29): el cliente crea y consulta solo sus propias reservas (`cliente_id` = su `idusuario`). Modificarlas o cancelarlas es solo del administrador (D29). El administrador gestiona todas desde Mantenimiento.
   - Reportes (ic_report) y Respaldo (ic_backup) — solo administradores.
   - Integrantes (ic_group): universidad, asignatura, sección, profesor, integrantes y tecnologías.
     Integrantes: Oliver Tejeda (24-SISN-1-042) y David Matos (23-EIST-1-062). Pendiente: nombre del profesor y nombre oficial de la asignatura.
@@ -113,7 +113,7 @@ nuestra por seguridad y se justifica en el informe técnico.
 - Leer: cualquier usuario autenticado.
 - Escribir en `administrador`, `hotel`, `habitacion`, `TipoHabitacion` y en `usuario` de otros:
   solo si el usuario actual tiene `is_admin = true`.
-- `reserva`: el administrador escribe cualquiera; un cliente solo reservas con su propio `cliente_id` (D29).
+- `reserva`: el administrador escribe cualquiera; un cliente solo crea reservas nuevas con su propio `cliente_id`; no edita ni borra (D29).
   Se propone al llegar a esa fase y se publica solo con permiso del usuario.
 - Es posible porque el registro de `usuario` se guarda bajo la clave del uid (D21).
 
@@ -173,7 +173,7 @@ Descartado de la v1: check-in/check-out, ITBIS, cargo por servicio, configuraci�
 1. Usuario de Firebase Auth ↔ `idusuario`: el registro va en `usuario/<uid>`; `idusuario` es un número consecutivo. **Decidido.**
 2. Ids bigint: mayor id existente + 1. **Decidido.**
 3. `administrador` = personas que dirigen hoteles (FK de hotel); `is_admin` = permiso dentro de la app. **[CONFIRMAR CON EL PROFESOR]**
-4. **Cambió (confirmado por el profesor, D29):** las reservas las crean clientes y administradores. El cliente crea y consulta solo las suyas; el administrador gestiona todas desde Mantenimiento. Modificar o cancelar por el cliente: **por decidir**.
+4. **Cambió (confirmado por el profesor, D29):** las reservas las crean clientes y administradores. El cliente crea y consulta solo las suyas; el administrador gestiona todas desde Mantenimiento. Modificar y cancelar: solo el administrador.
 5. `ocupacion` = personas por habitación; `cantidad` = habitaciones reservadas. **[CONFIRMAR CON EL PROFESOR]**
 6. El primer usuario registrado queda con `is_admin = true`; los demás, con `false`. **Decidido.**
 
