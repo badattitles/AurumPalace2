@@ -205,3 +205,19 @@
   (sin perfil, D30). Por eso la app sugiere desactivar en vez de eliminar.
 - Hotel: el Picker muestra los administradores activos; al editar, tambien el que ya tenia aunque este inactivo,
   y se puede guardar sin cambiarlo.
+
+## D35 - Reservas y tipos de habitacion (20 nov 2026)
+- Los precios se muestran en pesos dominicanos: "RD$ 4,500.00". En la base se guarda solo el numero (decimal).
+  El precio se escribe con punto o coma decimal.
+- Una sola lista (ReservasViewModel) sirve para Mantenimiento > Reservas (todas, administrador) y para "Mis reservas"
+  (solo las del cliente, sin abrirlas para editar). Un solo formulario para los dos; en modo cliente el cliente_id es
+  siempre el de la sesion y no hay ACTUALIZAR ni ELIMINAR (D29).
+- Al grabar se vuelven a leer las reservas y el tipo: la disponibilidad se revisa con datos frescos y el precio se
+  recalcula con el precio vigente. Una reserva vieja se puede editar sin tocar su entrada (la regla "no en el pasado"
+  aplica al crear o al cambiar la entrada).
+- Personas y habitaciones se eligen con Picker (1 a capacidad, 1 a numhabitaciones) y no con Stepper: un Stepper de
+  Xamarin.Forms falla si el maximo es igual al minimo (por ejemplo, un tipo con 1 sola habitacion).
+- El administrador puede eliminar reservas (no hay registros que dependan de ellas).
+- Regla de Firebase para clientes: propuesta en docs/reglas-firebase-propuesta-d29.json. Agrega bajo `reserva` un
+  `$idreserva` que deja a un usuario activo CREAR (no cambiar ni borrar) una reserva cuyo cliente_id sea su idusuario.
+  NO publicada: espera la aprobacion del usuario.

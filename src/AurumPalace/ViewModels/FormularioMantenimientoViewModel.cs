@@ -171,7 +171,9 @@ namespace AurumPalace.ViewModels
                     AsignarIdNuevo(registro, todos);
                 }
 
-                var otros = todos.Where(t => t.ClaveFirebase != registro.ClaveFirebase).ToList();
+                // Al crear se compara con TODOS: con claves compuestas (TipoHabitacion "3_5") un registro nuevo
+                // podria tener la misma clave que uno existente y lo pisaria sin avisar.
+                var otros = EsNuevo ? todos : todos.Where(t => t.ClaveFirebase != registro.ClaveFirebase).ToList();
                 if (!AsignarErrores(await ValidarAsync(registro, otros)))
                 {
                     return;

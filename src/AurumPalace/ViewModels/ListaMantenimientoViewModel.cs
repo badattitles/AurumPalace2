@@ -34,6 +34,9 @@ namespace AurumPalace.ViewModels
         /// <summary>False en Usuarios: las cuentas nuevas se crean desde la pantalla de registro.</summary>
         public virtual bool PuedeAgregar => true;
 
+        /// <summary>False en "Mis reservas": el cliente solo consulta sus reservas, no las cambia (D29).</summary>
+        public virtual bool PuedeEditar => true;
+
         /// <summary>Texto de ayuda bajo el encabezado (null = sin ayuda).</summary>
         public virtual string Ayuda => null;
 
@@ -119,7 +122,11 @@ namespace AurumPalace.ViewModels
 
         internal async Task EditarAsync(FilaMantenimiento fila)
         {
-            await Navegacion.AbrirFormularioAsync(CrearFormularioDe(fila.Entidad));
+            if (PuedeEditar)
+            {
+                await Navegacion.AbrirFormularioAsync(CrearFormularioDe(fila.Entidad));
+            }
+
             FilaSeleccionada = null;
         }
 

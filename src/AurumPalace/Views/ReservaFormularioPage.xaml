@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ReservaFormularioPage: la usan el administrador (Mantenimiento > Reservas) y el cliente (Mis reservas).
+     Arriba se elige hotel, tipo y fechas; el resumen Navy muestra en vivo noches, disponibilidad y el precio
+     que calcula la app. El Picker de cliente solo lo ve el administrador. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:views="clr-namespace:AurumPalace.Views"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
+             x:Class="AurumPalace.Views.ReservaFormularioPage"
+             x:DataType="vm:ReservaFormularioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.Behaviors>
+        <b:AlAparecerBehavior Comando="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Hotel" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Picker Title="Elige el hotel" ItemsSource="{Binding NombresHoteles}"
+                            SelectedIndex="{Binding IndiceHotel}" Style="{StaticResource SelectorInterno}" />
+
+                    <Label Text="Tipo de habitación" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Picker Title="Elige el tipo" ItemsSource="{Binding NombresTipos}"
+                            SelectedIndex="{Binding IndiceTipo}" Style="{StaticResource SelectorInterno}" />
+                    <Label Text="{Binding ErrorTipo}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <StackLayout Spacing="2">
+                            <Label Text="Entrada" Style="{StaticResource EtiquetaCampoInterna}" />
+                            <DatePicker Date="{Binding FechaInicio}" MinimumDate="{Binding FechaMinima}"
+                                        Style="{StaticResource SelectorFecha}" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Salida" Style="{StaticResource EtiquetaCampoInterna}" />
+                            <DatePicker Date="{Binding FechaFin}" MinimumDate="{Binding FechaMinima}"
+                                        Style="{StaticResource SelectorFecha}" />
+                        </StackLayout>
+                    </Grid>
+                    <Label Text="{Binding ErrorFechaInicio}" Style="{StaticResource TextoErrorInterno}" />
+                    <Label Text="{Binding ErrorFechaFin}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <StackLayout Spacing="2">
+                            <Label Text="Personas por habitación" Style="{StaticResource EtiquetaCampoInterna}" />
+                            <Picker Title="Personas" ItemsSource="{Binding OpcionesOcupacion}"
+                                    SelectedIndex="{Binding IndiceOcupacion}" Style="{StaticResource SelectorInterno}" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Habitaciones" Style="{StaticResource EtiquetaCampoInterna}" />
+                            <Picker Title="Cantidad" ItemsSource="{Binding OpcionesCantidad}"
+                                    SelectedIndex="{Binding IndiceCantidad}" Style="{StaticResource SelectorInterno}" />
+                        </StackLayout>
+                    </Grid>
+                    <Label Text="{Binding ErrorOcupacion}" Style="{StaticResource TextoErrorInterno}" />
+                    <Label Text="{Binding ErrorCantidad}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource TarjetaResumen}">
+                <StackLayout Spacing="4">
+                    <Label Text="{Binding TextoNoches}" Style="{StaticResource TextoResumen}" />
+                    <Label Text="{Binding TextoPrecio}" Style="{StaticResource PrecioResumen}" />
+                    <Label Text="{Binding DetallePrecio}" Style="{StaticResource TextoResumen}" />
+                    <Label Text="{Binding TextoDisponibles}" Style="{StaticResource TextoResumen}" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <StackLayout IsVisible="{Binding EligeCliente}" Spacing="6">
+                        <Label Text="Cliente" Style="{StaticResource EtiquetaCampoInterna}" />
+                        <Picker Title="Elige el cliente" ItemsSource="{Binding NombresClientes}"
+                                SelectedIndex="{Binding IndiceCliente}" Style="{StaticResource SelectorInterno}" />
+                        <Label Text="{Binding ErrorCliente}" Style="{StaticResource TextoErrorInterno}" />
+                    </StackLayout>
+
+                    <Label Text="A nombre de" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding NombreTomador}" Placeholder="Nombre de quien reserva" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorNombreTomador}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+            <views:BotonesFormulario />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

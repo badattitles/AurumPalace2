@@ -45,6 +45,12 @@ namespace AurumPalace.Services
                 : null;
         }
 
+        /// <summary>Un tipo de habitacion con reservas no se borra (las reservas apuntan a su par hotel + habitacion).</summary>
+        public static string TipoHabitacion(TipoHabitacion t, IEnumerable<Reserva> reservas) =>
+            reservas.Any(r => r.hotel_id == t.hotel_id && r.habitacion_id == t.habitacion_id)
+                ? "No se puede eliminar: este tipo de habitación tiene reservas."
+                : null;
+
         /// <summary>Nadie se borra a si mismo, ni se borra un usuario que tiene reservas.</summary>
         public static string Usuario(Usuario u, string uidActual, IEnumerable<Reserva> reservas)
         {

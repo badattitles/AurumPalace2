@@ -52,7 +52,7 @@ namespace AurumPalace.Views
                 case Seccion.Mantenimiento:
                     return new MantenimientoPage();
                 case Seccion.MisReservas:
-                    return Pendiente("Mis reservas", "ic_calendar", 4);
+                    return Lista(new ReservasViewModel(soloMias: true));
                 case Seccion.Reportes:
                     return Pendiente("Reportes", "ic_report", 5);
                 case Seccion.Respaldo:
@@ -78,9 +78,9 @@ namespace AurumPalace.Views
                 case Mantenimiento.Habitaciones:
                     return Lista(new HabitacionesViewModel());
                 case Mantenimiento.TiposHabitacion:
-                    return Pendiente("Tipo de habitación", "ic_door", 4);
+                    return Lista(new TiposHabitacionViewModel());
                 default:
-                    return Pendiente("Reservas", "ic_calendar", 4);
+                    return Lista(new ReservasViewModel(soloMias: false));
             }
         }
 
@@ -95,6 +95,10 @@ namespace AurumPalace.Views
                     return new AdministradorFormularioPage { BindingContext = administrador };
                 case HotelFormularioViewModel hotel:
                     return new HotelFormularioPage { BindingContext = hotel };
+                case TipoHabitacionFormularioViewModel tipo:
+                    return new TipoHabitacionFormularioPage { BindingContext = tipo };
+                case ReservaFormularioViewModel reserva:
+                    return new ReservaFormularioPage { BindingContext = reserva };
                 case HabitacionFormularioViewModel habitacion:
                     return new HabitacionFormularioPage { BindingContext = habitacion };
                 default:

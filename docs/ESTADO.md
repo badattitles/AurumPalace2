@@ -111,6 +111,26 @@ Pendiente:
 - [x] Datos creados por el usuario en la base real (Jaime Jorge, Aurum Palace Punta Cana...) se quedan como datos de demostración.
 - [x] Capturas: docs/capturas/fase3-mantenimiento.png y fase3-lista-hoteles.png. Faltan el formulario de hotel y las listas de Habitaciones y Administradores (la sesión se cerró al tomarlas; se toman en el PC4 de la Fase 4). La lista de Usuarios no se captura para el repo porque muestra los correos de acceso.
 
+
+## Fase 4 — Mantenimientos II (desde vie 20 nov)
+Hecho:
+- [x] Tipo de habitación: hotel + habitación en Picker (clave compuesta; no se cambian al editar), precio por noche
+      (acepta "4500.50" o "4500,50"), cantidad 1-255. No se repite el par ni se pisa uno existente. No se elimina con reservas.
+- [x] Reservas (administrador): lista de todas (la más reciente primero, con estado Próxima / En curso / Terminada),
+      crear, editar y eliminar. El formulario muestra en vivo noches, habitaciones libres y el precio calculado.
+- [x] "Mis reservas" (cliente, D29): solo sus reservas; puede crear (a su nombre, sin elegir cliente); no edita ni elimina.
+- [x] ReglasReserva: noches, cruce de fechas (el día de salida queda libre), disponibilidad, ocupación ≤ capacidad,
+      calculadora (noches × precio × habitaciones, 2 decimales), entrada no en el pasado. Se valida con las reservas
+      recién leídas y el precio se recalcula con el precio vigente al grabar.
+- [x] 182 pruebas en verde, todas con Firebase simulado. Nada escrito en la base real.
+- [x] App instalada en el emulador; abre sin errores.
+
+Pendiente:
+- [ ] **Regla de Firebase para "Mis reservas"** (D29): propuesta en docs/reglas-firebase-propuesta-d29.json.
+      NO publicada. Sin ella, cuando un cliente graba una reserva Firebase responde "No tienes permiso para esta operación.".
+      El usuario decide si se publica ahora (para probar el cliente en el PC4) o en la Fase 6.
+- [ ] PC4 de la Fase 4 en el emulador. Capturas pendientes de la Fase 3 y de la Fase 4.
+
 ## Notas para la Fase 6
 - Reglas `.validate` básicas: tipos y rangos (categoria 1-5, capacidad 1-10, precio > 0, fechas ISO,
   is_active/is_admin booleanos). Mostrarlas y publicar solo con aprobación.
@@ -126,7 +146,7 @@ Pendiente:
   Falta solo el nombre oficial de la asignatura.
 
 ## Siguiente paso
-Fase 4: Tipo de habitación, Reservas (disponibilidad, ocupación, calculadora) y "Mis reservas" para clientes. Sin escribir en la base real.
+Fase 4: esperar el PC4 del usuario y su decisión sobre la regla de "Mis reservas" (docs/reglas-firebase-propuesta-d29.json). Luego Fase 5: reportes, respaldo, indicadores de Inicio e Integrantes.
 Respaldo en GitHub privado (20 nov): https://github.com/badattitles/AurumPalace2 (rama main y etiqueta maui-fase0-respaldo).
 Después de cada punto de control: commit y git push.
 Las reglas de seguridad se muestran al usuario y se publican solo con su aprobación.

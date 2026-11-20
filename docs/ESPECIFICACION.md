@@ -127,7 +127,7 @@ Viven en clases probadas con xUnit, no en las vistas.
    `numhabitaciones` del TipoHabitacion.
 3. **Ocupación**: `ocupacion` (personas por habitación) va de 1 a `capacidad` de la habitación.
    `cantidad` (habitaciones reservadas) es al menos 1. **[CONFIRMAR CON EL PROFESOR]**
-4. **Calculadora de precio**: `precio = noches × TipoHabitacion.precio × cantidad`, redondeado a 2 decimales.
+4. **Calculadora de precio**: `precio = noches × TipoHabitacion.precio × cantidad`, redondeado a 2 decimales. Se muestra en pesos dominicanos (RD$, D35).
 5. **No eliminar**:
    - un hotel con tipos de habitación o reservas;
    - una habitación con tipos de habitación o reservas;

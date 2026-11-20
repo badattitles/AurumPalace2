@@ -112,6 +112,54 @@ namespace AurumPalace.Services
             return errores;
         }
 
+        public const string CampoHotel = "hotel_id";
+        public const string CampoHabitacion = "habitacion_id";
+        public const string CampoPrecio = "precio";
+        public const string CampoNumHabitaciones = "numhabitaciones";
+        public const int NumHabitacionesMinimo = 1;
+        public const int NumHabitacionesMaximo = 255;
+
+        /// <summary>
+        /// TipoHabitacion: hotel y habitacion existentes, un solo registro por par hotel + habitacion (es la
+        /// clave compuesta), precio mayor que 0 y de 1 a 255 habitaciones (tinyint del documento).
+        /// </summary>
+        public static Dictionary<string, string> ValidarTipoHabitacion(
+            TipoHabitacion t, IEnumerable<TipoHabitacion> otros, IEnumerable<Hotel> hoteles, IEnumerable<Habitacion> habitaciones)
+        {
+            var errores = new Dictionary<string, string>();
+
+            if (!hoteles.Any(h => h.idhotel == t.hotel_id))
+            {
+                errores[CampoHotel] = "Elige el hotel.";
+            }
+
+            if (!habitaciones.Any(h => h.idhabitacion == t.habitacion_id))
+            {
+                errores[CampoHabitacion] = "Elige la habitación.";
+            }
+            else if (otros.Any(o => o.hotel_id == t.hotel_id && o.habitacion_id == t.habitacion_id))
+            {
+                errores[CampoHabitacion] = "Ese hotel ya tiene ese tipo de habitación. Edita el existente.";
+            }
+
+            if ((t.descripcion ?? "").Trim().Length > LargoMaximoDescripcion)
+            {
+                errores[CampoDescripcion] = $"La descripción admite hasta {LargoMaximoDescripcion} caracteres.";
+            }
+
+            if (t.precio <= 0)
+            {
+                errores[CampoPrecio] = "El precio por noche debe ser mayor que 0.";
+            }
+
+            if (t.numhabitaciones < NumHabitacionesMinimo || t.numhabitaciones > NumHabitacionesMaximo)
+            {
+                errores[CampoNumHabitaciones] = $"La cantidad de habitaciones va de {NumHabitacionesMinimo} a {NumHabitacionesMaximo}.";
+            }
+
+            return errores;
+        }
+
         /// <summary>
         /// Usuario: las mismas reglas del registro (usuario de 3 a 20 sin espacios y unico; nombres y
         /// apellidos de al menos 2 letras). Ademas, quien edita su propio registro no puede desactivarse

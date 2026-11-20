@@ -21,7 +21,7 @@ namespace AurumPalace.ViewModels
 
     /// <summary>
     /// Menu de Mantenimiento (solo administradores): los 6 CRUD del documento en mosaicos.
-    /// Tocar uno abre su lista; Tipo de habitación y Reservas llegan en la Fase 4.
+    /// Tocar uno abre su lista.
     /// </summary>
     public class MantenimientoViewModel : VistaModeloBase
     {

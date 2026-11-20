@@ -1,38 +1,40 @@
 # Último resumen — viernes 20 de noviembre de 2026
 
-## Tarea: Fase 2 cerrada y Fase 3 (Mantenimientos I) lista para tu PC4
+## Tarea: Fase 3 cerrada y Fase 4 (Tipo de habitación, Reservas, Mis reservas) lista para tu PC4
 
 ### Qué cambió
-- Fase 2 cerrada (PC4 aprobado). Profesor y cuentas reales anotados en D33, sin contraseñas.
-- Menú "Mantenimiento" con 6 mosaicos. Funcionan: Usuarios, Administradores, Hoteles y Habitaciones.
-  Tipo de habitación y Reservas dicen "llega en la Fase 4".
-- Cada lista tiene buscador (no importan acentos ni mayúsculas), conteo de registros y "+ Agregar".
-  Tocar una fila abre su formulario.
-- Formularios con GRABAR (nuevo), ACTUALIZAR y ELIMINAR (al editar) y CANCELAR. Los errores salen debajo de cada campo.
+- Fase 3 cerrada. Capturas: docs/capturas/fase3-mantenimiento.png y fase3-lista-hoteles.png.
+  Faltan el formulario de hotel y las listas de Habitaciones y Administradores (se cerró la sesión al tomarlas).
+- Tus 3 notas de pulido quedan anotadas para la Fase 6: botones del Stepper, "CANCEL" del Picker y el corrector en Descripción.
+- Tipo de habitación: qué habitaciones tiene cada hotel, su precio por noche (en RD$) y cuántas hay.
+- Reservas (administrador): crear, editar y eliminar.
+  El formulario muestra en vivo las noches, cuántas habitaciones quedan libres y el precio calculado.
+- Mis reservas (cliente): ve solo sus reservas y puede hacer una nueva a su nombre. No puede cambiarlas ni borrarlas.
 - Reglas:
-  - No se repiten nombres de hotel, de habitación ni de usuario.
-  - Hotel: de 1 a 5 estrellas, teléfono de 7 a 15 dígitos y un administrador activo.
-  - Habitación: capacidad de 1 a 10 personas.
-  - No se elimina un administrador que tiene hoteles, ni un hotel o una habitación que ya se usan.
-  - Tampoco puedes eliminarte, desactivarte ni quitarte el permiso de administrador a ti mismo.
-- Usuarios no tiene "+ Agregar": las cuentas nuevas se crean con "Regístrate".
-  Eliminar un usuario borra sus datos y ya no podrá entrar. Mejor desactivarlo.
-- 139 pruebas en verde, todas con Firebase simulado. NO escribí nada en la base real.
+  - No se vende más de lo que queda en esas fechas. El día de salida queda libre para otra entrada.
+  - Las personas por habitación no pasan de la capacidad.
+  - La entrada no puede ser en el pasado.
+  - Precio = noches × precio × habitaciones.
+- 182 pruebas en verde, todas con Firebase simulado. NO escribí nada en la base real.
 
-### Cómo probarlo en el emulador (PC4 de la Fase 3)
-1. Abre la app y entra con tu cuenta de administrador.
-2. Menú (☰) > Mantenimiento.
-3. Administradores > "+ Agregar": escribe un nombre y toca GRABAR. Debe decir "Administrador guardado." y volver a la lista.
-4. Habitaciones > "+ Agregar": "Doble", capacidad 2, GRABAR. Prueba grabar otra "doble": debe decir que ya existe.
-5. Hoteles > "+ Agregar": llena los datos, elige el administrador y las estrellas, GRABAR.
-   Prueba un teléfono corto (por ejemplo "123"): debe salir el error debajo.
-6. En la lista de Hoteles, escribe parte del nombre en el buscador: debe filtrar.
-7. Abre el administrador del paso 3 y toca ELIMINAR: no debe dejarte (tiene un hotel).
-8. Usuarios: abre tu cuenta e intenta apagar "Cuenta activa" y ACTUALIZAR: no debe dejarte.
-   El botón ELIMINAR no aparece en tu cuenta.
-9. Opcional: edita un hotel o una habitación (ACTUALIZAR) y elimina algo que no se use.
+### Importante: regla de Firebase para "Mis reservas" (NO publicada)
+Hoy Firebase solo deja grabar reservas al administrador.
+Si el cliente intenta reservar, verá "No tienes permiso para esta operación.".
+La regla propuesta está en docs/reglas-firebase-propuesta-d29.json. Agrega una sola cosa:
+un usuario activo puede CREAR una reserva nueva solo con su propio cliente_id; no puede cambiarla ni borrarla.
+Tú decides si la publico ahora (para probar el cliente en este PC4) o en la Fase 6.
+
+### Cómo probarlo en el emulador (PC4 de la Fase 4), con tu cuenta de administrador
+1. Mantenimiento > Tipo de habitación > "+ Agregar": elige hotel y habitación, precio 4500 y 5 habitaciones. GRABAR.
+2. Intenta crear otra vez el mismo par hotel + habitación: debe decir que ya existe.
+3. Mantenimiento > Reservas > "+ Agregar": elige hotel, tipo y fechas. Mira el recuadro azul: noches, precio y habitaciones libres.
+4. Elige el cliente (Daniel Germán) y GRABAR. Debe decir "Reserva guardada.".
+5. Haz otra reserva con las mismas fechas y más habitaciones de las que quedan: debe decir cuántas quedan.
+6. Abre la reserva desde la lista, cambia la salida y ACTUALIZAR: el precio cambia.
+7. Mantenimiento > Tipo de habitación: intenta eliminar el tipo que tiene reservas. No debe dejarte.
+8. Opcional, con la cuenta del profesor: "Mis reservas" muestra solo sus reservas.
+   Hacer una nueva solo funcionará si publicamos la regla.
 
 ### Qué sigue
-- Tú: dime qué viste (o el mensaje exacto si algo falla). Los datos que crees quedan en la base real.
-- Yo: con tu aprobación cierro el PC4, tomo capturas y sigo con la Fase 4
-  (Tipo de habitación, Reservas y "Mis reservas").
+- Tú: dime qué viste y si publico la regla de "Mis reservas" ahora o en la Fase 6.
+- Yo: con tu aprobación cierro el PC4, tomo capturas y sigo con la Fase 5 (reportes, respaldo, indicadores e Integrantes).

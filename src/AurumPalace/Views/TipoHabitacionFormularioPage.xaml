@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- TipoHabitacionFormularioPage: hotel + habitacion (la clave: no se cambian al editar), descripcion,
+     precio por noche y cuantas habitaciones de ese tipo tiene el hotel. Al aparecer lee los Picker. -->
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AurumPalace.ViewModels"
+             xmlns:views="clr-namespace:AurumPalace.Views"
+             xmlns:b="clr-namespace:AurumPalace.Behaviors"
+             x:Class="AurumPalace.Views.TipoHabitacionFormularioPage"
+             x:DataType="vm:TipoHabitacionFormularioViewModel"
+             Style="{StaticResource PaginaInterna}"
+             Title="{Binding Titulo}">
+
+    <ContentPage.Behaviors>
+        <b:AlAparecerBehavior Comando="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource MargenLista}" Spacing="12">
+            <Frame Style="{StaticResource TarjetaInterna}">
+                <StackLayout Spacing="6">
+                    <Label Text="Hotel" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Picker Title="Elige el hotel" ItemsSource="{Binding NombresHoteles}"
+                            SelectedIndex="{Binding IndiceHotel}" IsEnabled="{Binding EsNuevo}"
+                            Style="{StaticResource SelectorInterno}" />
+                    <Label Text="{Binding ErrorHotel}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Habitación" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Picker Title="Elige la habitación" ItemsSource="{Binding NombresHabitaciones}"
+                            SelectedIndex="{Binding IndiceHabitacion}" IsEnabled="{Binding EsNuevo}"
+                            Style="{StaticResource SelectorInterno}" />
+                    <Label Text="{Binding ErrorHabitacion}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Descripción (opcional)" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Editor Text="{Binding Descripcion}" Placeholder="Vista al mar, balcón..." Style="{StaticResource EditorInterno}" />
+                    <Label Text="{Binding ErrorDescripcion}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Precio por noche" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="{Binding SimboloMoneda}" Style="{StaticResource TextoInterruptor}" />
+                        <Entry Text="{Binding Precio}" Placeholder="4500.00" Keyboard="Numeric"
+                               Style="{StaticResource CampoInterno}" HorizontalOptions="FillAndExpand" />
+                    </StackLayout>
+                    <Label Text="{Binding ErrorPrecio}" Style="{StaticResource TextoErrorInterno}" />
+
+                    <Label Text="Cantidad de habitaciones de este tipo" Style="{StaticResource EtiquetaCampoInterna}" />
+                    <Entry Text="{Binding NumHabitaciones}" Placeholder="1 a 255" Keyboard="Numeric" Style="{StaticResource CampoInterno}" />
+                    <Label Text="{Binding ErrorNumHabitaciones}" Style="{StaticResource TextoErrorInterno}" />
+                </StackLayout>
+            </Frame>
+            <views:BotonesFormulario />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
