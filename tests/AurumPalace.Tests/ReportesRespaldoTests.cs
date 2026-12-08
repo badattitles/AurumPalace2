@@ -366,14 +366,15 @@ namespace AurumPalace.Tests
         }
 
         [Fact]
-        public void Integrantes_DatosConfirmadosYPendientesClaros()
+        public void Integrantes_DatosOficiales()
         {
             var vm = new IntegrantesViewModel();
 
             Assert.Equal("Daniel Germán C. Elvin", vm.Profesor);
-            Assert.Equal("707", vm.Seccion);
-            Assert.Equal(IntegrantesViewModel.Pendiente, vm.Universidad);
-            Assert.Equal(IntegrantesViewModel.Pendiente, vm.Asignatura);
+            Assert.Equal("0707", vm.Seccion);
+            Assert.Equal("Universidad Organización & Método (O&M)", vm.Universidad);
+            Assert.Equal("Programación de Dispositivos Móviles [506146]", vm.Asignatura);
+            Assert.DoesNotContain("Pendiente", vm.Universidad + vm.Asignatura);
             Assert.Contains(vm.Integrantes, i => i.Nombre == "Oliver Tejeda" && i.Matricula == "24-SISN-1-042");
             Assert.Contains(vm.Integrantes, i => i.Nombre == "David Matos" && i.Matricula == "23-EIST-1-062");
         }

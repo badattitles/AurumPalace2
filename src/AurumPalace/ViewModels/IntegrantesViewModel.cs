@@ -17,22 +17,18 @@ namespace AurumPalace.ViewModels
 
     /// <summary>
     /// Pantalla Integrantes (especificacion 3.3): universidad, asignatura, seccion, profesor, integrantes
-    /// y tecnologias. Son datos fijos del proyecto. Universidad y asignatura aun no estan confirmadas:
-    /// se muestra un texto provisional claro (Pendiente) hasta tenerlas.
+    /// y tecnologias. Son datos fijos del proyecto, confirmados por el usuario el 8 de diciembre de 2026.
     /// </summary>
     public class IntegrantesViewModel : VistaModeloBase
     {
-        /// <summary>Texto provisional mientras falte un dato oficial.</summary>
-        public const string Pendiente = "Pendiente de confirmar";
-
         public IntegrantesViewModel()
         {
             Titulo = "Integrantes";
         }
 
-        public string Universidad => Pendiente;
-        public string Asignatura => Pendiente;
-        public string Seccion => "707";
+        public string Universidad => "Universidad Organización & Método (O&M)";
+        public string Asignatura => "Programación de Dispositivos Móviles [506146]";
+        public string Seccion => "0707";
         public string Profesor => "Daniel Germán C. Elvin";
         public string Proyecto => "Sistema de Reservación Hotelera (Aurum Palace 2.0)";
 

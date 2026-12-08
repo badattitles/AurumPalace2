@@ -278,3 +278,26 @@
   reservas."; los mantenimientos dicen su TextoVacio o "Nada coincide con «...»." si es por el buscador.
 - Pruebas: ListasSinCierreTests reproduce las dos secuencias (fechas y hotel) y la del buscador, y una prueba revisa
   que ninguna pagina use EmptyView ni ningun ViewModel use ObservableCollection.
+
+## D38 - Formato de entrega y cierre del proyecto (8 dic 2026) - decision del usuario
+- **Fechas (REEMPLAZAN D14):** el portal cierra el martes 8 de diciembre de 2026 a las 11:59 p.m. y permite UN SOLO
+  envio. Evaluacion presencial el miercoles 9 de diciembre.
+- **Lo que pide el portal:** (1) codigo fuente + JSON del proyecto comprimidos en WinRAR (.rar); (2) hoja de
+  presentacion en PDF. El informe tecnico con portada lo preparo el usuario aparte (PDF).
+- **Contenido del .rar:**
+  - `AurumPalace2/`: el codigo de HEAD sacado con `git archive` (asi no lleva bin, obj, .vs ni referencia-v1).
+  - `Secrets.cs` copiado SOLO dentro del .rar, en su ruta (`src/AurumPalace/Configuracion/`), para que el profesor
+    pueda compilar sin configurar nada. Nunca entra a git.
+  - El JSON exportado de Firebase (lo pone el usuario) y el PDF del informe.
+  - Antes de comprimir se compila la copia por si sola (MSBuild de VS 2022, Debug) y luego se borran sus bin y obj.
+- **Carpeta de trabajo `Entrega/`:** dentro del proyecto pero en `.gitignore` (lleva Secrets.cs y el JSON con los
+  correos de los usuarios).
+- **Repositorio GitHub:** pasa a publico (lo hace el usuario). No lleva Secrets.cs: se comprobo el 8 dic que nunca entro
+  al historial (ninguna rama ni etiqueta). Tampoco lleva referencia-v1/ ni respaldos.
+- **Por que Secrets.cs va en el .rar:** sin el, la app no compila (falta la clase con ApiKey y DatabaseUrl). Riesgo
+  aceptado: quien tenga el .rar puede crear cuentas en el proyecto Firebase y, con sesion, leer la base (reglas D35).
+  La ApiKey web de Firebase no es una contrasena; la proteccion son las reglas.
+- **Funciones congeladas el 8 dic.** Fase 6 (pulido) cancelada: no se tocan las reglas de Firebase; las notas de
+  pulido, `.validate`, restaurar respaldo (D36) y sesion guardada (D32) quedan como mejoras futuras en el informe.
+- Ultimo cambio de codigo: datos oficiales en Integrantes (universidad "Universidad Organización & Método (O&M)",
+  asignatura "Programación de Dispositivos Móviles [506146]", seccion "0707"). Reemplaza la nota de Integrantes de D36.

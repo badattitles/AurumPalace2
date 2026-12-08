@@ -1,24 +1,23 @@
-# Último resumen (20 nov 2026) — Fase 5, corrección del PC4
+# Último resumen (8 dic 2026) — Cierre de la Fase 5 y plan de entrega
 
 ## Qué cambió
-- **Corregido:** Reportes se cerraba al desactivar "Filtrar por fechas" (y al cambiar de hotel después de no
-  encontrar nada). Causa: la lista pasaba de vacía a llena agregando filas una por una, y la CollectionView de
-  Android (con su "vista de lista vacía") fallaba en ese cambio. Ahora la lista se reemplaza entera de una vez y el
-  mensaje de lista vacía es una etiqueta propia (D37).
-- **Mismo arreglo** en todas las listas de Mantenimiento y en "Mis reservas" (tenían el mismo patrón con el buscador).
-- **Mensajes nuevos:** "No hay reservas en esas fechas.", "No hay reservas con esos filtros.", "Todavía no hay
-  reservas." y, en los mantenimientos, "Nada coincide con «...»." al buscar.
-- **Fase 6 (nota 7):** al pulsar ENTRAR o REGISTRARME, ocultar el teclado y mostrar el error encima del botón.
-- 227 pruebas en verde, todas simuladas.
+- **Fase 5 terminada:** PC4 aprobado por el usuario hoy en el emulador (Reportes sin cierres tras más de 10 cambios
+  del filtro de fechas y de hotel; Respaldo crea el JSON; la cuenta del profesor no ve Mantenimiento, Reportes ni
+  Respaldo).
+- **Integrantes con datos oficiales:** "Universidad Organización & Método (O&M)", "Programación de Dispositivos
+  Móviles [506146]", sección "0707". La prueba se actualizó; 227 pruebas en verde y la app compila.
+- **Fase 6 cancelada:** funciones congeladas. Las reglas de Firebase no se tocan; el pulido queda como mejora futura.
+- **Plan de entrega (D38):** .rar con el código + Secrets.cs (solo en el .rar) + JSON exportado de Firebase.
+  `Entrega/` agregado al `.gitignore`.
+- Fechas nuevas: el portal cierra hoy 8 dic a las 11:59 p.m. (un solo envío); evaluación presencial el 9 dic.
 
 ## Cómo probarlo
-1. Entra como administrador > Menú > **Reportes**.
-2. Activa "Filtrar por fechas" (el mes actual no tiene reservas): debe decir "No hay reservas en esas fechas.".
-3. Desactívalo: vuelven las reservas y la app NO se cierra. Repite 3 o 4 veces.
-4. Elige un hotel sin reservas y luego "Todos los hoteles": tampoco se cierra.
-5. Mantenimiento > Hoteles: busca "zzz" (dice "Nada coincide con «zzz».") y borra la búsqueda: vuelven todos.
-6. Sigue con los pasos del PC4 de la Fase 5 (CSV, Respaldo, Integrantes, cuenta del profesor).
+1. Abre la app en el emulador e inicia sesión.
+2. Menú > **Integrantes**.
+3. Debe decir: Universidad Organización & Método (O&M); Programación de Dispositivos Móviles [506146]; sección 0707.
 
 ## Qué sigue
-Terminar el PC4 de la Fase 5 y decidir "Restaurar respaldo" (a: no hacerlo, recomendado; b: sin tocar usuarios).
-Luego Fase 6.
+1. Claude prepara `Entrega\AurumPalace2\` (código limpio + Secrets.cs) y comprueba que compila sola.
+2. El usuario pone en `Entrega\` el JSON exportado de Firebase y el PDF del informe.
+3. Claude crea el .rar cuando el usuario lo pida; el usuario lo sube al portal con la hoja de presentación en PDF.
+4. El usuario pasa el repositorio de GitHub a público.

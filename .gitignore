@@ -496,3 +496,6 @@ ReservasHotel_*.json
 Reporte_*.csv
 Respaldos/
 Reportes/
+
+# Carpeta de entrega al portal: lleva Secrets.cs y el JSON exportado de Firebase (con correos). Nunca al repositorio (D38).
+Entrega/
